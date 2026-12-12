@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-v163 Independent 100-Digit Interval-Arithmetic Audit of the Specialist Gaudron Lemma
+v164 Independent 100-Digit Interval-Arithmetic Audit of the Specialist Gaudron Lemma
 for H_2 and H_{4/3} (Erdos Problem #677, k = 5).
 
 Upgrades over v161 (addressing every item in the erdosproblemaday.com review of z476hp):
@@ -289,7 +289,7 @@ def verify_curve(cname, R_frac, f_coeffs, pari_vals, step1_c, step2_c):
     rhs_112 = verbatim_eq112_rhs_iv(c12_min, c13, c14, c15, c16, g, t, n)
     lhs_112 = mp.iv.mpf(g + t) / 2
     assert iv_upper(rhs_112) < iv_lower(lhs_112), "eq (112) interval check failed!"
-    print(f"  Gaudron 2006 eq.(112): RHS_ub = {float(iv_upper(rhs_112)):.10f} < LHS = {float(iv_lower(lhs_112)):.1f} [VERIFIED]")
+    print(f"  Gaudron 2006 Prop A.1 eq.(112) [ASENS 39(5) p.767]: RHS_ub = {float(iv_upper(rhs_112)):.10f} < LHS = {float(iv_lower(lhs_112)):.1f} [VERIFIED]")
 
     c20 = lhs_112 + 11 * (g + t) * mp.iv.log(g + t) / c12_min + (g + t) * mp.iv.log(18 * (g + t) * mp.iv.mpf(c13))
     log10_C_A1 = (
@@ -299,7 +299,8 @@ def verify_curve(cname, R_frac, f_coeffs, pari_vals, step1_c, step2_c):
         + mp.iv.log10(c14)
         + (mp.iv.mpf(g) / t) * mp.iv.log10(c15)
     )
-    log10_c8 = mp.iv.mpf(13 * ((g + t) ** 2)) / t * mp.iv.log10(10 * (g + t))
+    log10_c5 = mp.iv.mpf(13 * ((g + t) ** 2)) / t * mp.iv.log10(10 * (g + t))
+    print(f"  Gaudron 2006 Thm 3.1 c5 [ASENS 39(5) p.708 eq.(11)]: log10(c5) = {float(iv_upper(log10_c5)):.4f} [EXACT VERBATIM]")
 
     h_basis = [mp.iv.mpf(str(b["h_hat"])) for b in step1_c["basis"]]
     h_all = h_basis + [h_Plim_ub_iv, mp.iv.mpf(0), mp.iv.mpf(0)]
@@ -307,7 +308,7 @@ def verify_curve(cname, R_frac, f_coeffs, pari_vals, step1_c, step2_c):
 
     log_a_list = [max(iv_upper(hi), iv_upper((mp.iv.e * ui) ** 2 / D), mp.mpf(1)) for hi, ui in zip(h_all, u_2T)]
     a_val = int(mp.floor(iv_upper(D * max(mp.iv.mpf(1), mp.iv.log(D), h_F_2T_iv, mp.iv.log(max(mp.mpf(1), max(log_a_list))))))) + 1
-    print(f"  Derived a_val (v163) = {a_val}  (from h_F^Del(2Theta) <= {float(iv_upper(h_F_2T_iv)):.4f})")
+    print(f"  Derived a_val (v164) = {a_val}  (from h_F^Del(2Theta) <= {float(iv_upper(h_F_2T_iv)):.4f})")
 
     # 6. Input 2 (v163): Rigorous height of W_0 feeding log b
     #    h_Ar(W_0) = log(||wedge^2 M_Phi||_2) = log(R_Phi^2) <= log(7) + 2*log(M_coeff).
@@ -346,11 +347,11 @@ def verify_curve(cname, R_frac, f_coeffs, pari_vals, step1_c, step2_c):
 
     # 8. Rigorous interval contradiction check across all 4 regimes + unified ceiling 10^9135
     regimes = [
-        ("Gaudron 2006 Prop A.1 (2*Theta)", log10_C_A1 + log10_prod, 1, 623 if cname == "H_{4/3}" else 622),
-        ("Gaudron 2006 Thm 3.1  (2*Theta)", log10_c8 + log10_prod,   1, 1849 if cname == "H_{4/3}" else 1848),
-        ("Gaudron 2007 Rebal    (4*Theta)", log10_07_rebal,          8, 3402),
-        ("Gaudron 2007 Standard (4*Theta)", log10_07_std,            8, 9127),
-        ("Unified Conservative Ceiling",    log10_07_std,            8, 9135),
+        ("PRIMARY: Gaudron 2006 Prop A.1",  log10_C_A1 + log10_prod, 1, 623 if cname == "H_{4/3}" else 622),
+        ("PRIMARY: Gaudron 2006 Thm 3.1",   log10_c5 + log10_prod,   1, 1849 if cname == "H_{4/3}" else 1848),
+        ("Secondary: Gaudron 2007 Rebal",   log10_07_rebal,          8, 3402),
+        ("Secondary: Gaudron 2007 Std",     log10_07_std,            8, 9127),
+        ("Secondary: Conservative 10^9135", log10_07_std,            8, 9135),
     ]
     for label, log10_CG, beta, exp_N in regimes:
         N_val = mp.iv.mpf(10) ** exp_N

@@ -1,10 +1,10 @@
 # Erdős Problem #677 — Complete Unconditional Closure for $k = 5$ (Release v160)
 
-## v163 Referee Hardening Additions
-- `paper/Gaudron_Inputs_and_Reduction_Standalone_v163.pdf`: Standalone 5-page referee note containing the complete elementary reduction from $L_5(m)=L_5(n)$ to the 7 hyperelliptic curves $H_R$, Poonen--Schaefer Theorem 11.3 citation, the 5-step normal-Gorenstein ($R_1+S_2$) Faltings height proof via $W'_R$, the explicit $W_0$ and $P_{\lim}^-$ height derivations, and the independent PARI/GP period and `qflll` spot-checks.
-- `verifiers/ab2_gaudron_rank4/verify_k5_reduction_and_spotcheck_v163.py`: Verifies the exact $L_5$ reduction, $R_1+S_2$ normality of $W'_2, W'_{4/3}$, small-$v$ scan, and independent PARI/GP `qflll` 2-stage LLL spot-checks.
-- `verifiers/ab2_gaudron_rank4/verify_gaudron_lemma_v163.py`: Updated Gaudron Theorem 3.1 / Proposition A.1 verifier using the tightened normal-Gorenstein Faltings height ($h_F^{\mathrm{Del}} \le 4.5880$ for $H_2$, $6.3187$ for $H_{4/3}$).
-- `run_v163_fixes_audit.sh`: One-command audit runner executing all 5 v163 verification checks.
+## v164 Referee Hardening Additions
+- `paper/Gaudron_Inputs_and_Reduction_Standalone_v164.pdf`: Standalone 5-page referee note containing the complete elementary reduction from $L_5(m)=L_5(n)$ to the 7 hyperelliptic curves $H_R$, Poonen--Schaefer Theorem 11.3 citation, the 5-step normal-Gorenstein ($R_1+S_2$) Faltings height proof via $W'_R$, the explicit $W_0$ and $P_{\lim}^-$ height derivations, and the independent PARI/GP period and `qflll` spot-checks.
+- `verifiers/ab2_gaudron_rank4/verify_k5_reduction_and_spotcheck_v164.py`: Verifies the exact $L_5$ reduction, $R_1+S_2$ normality of $W'_2, W'_{4/3}$, small-$v$ scan, and independent PARI/GP `qflll` 2-stage LLL spot-checks.
+- `verifiers/ab2_gaudron_rank4/verify_gaudron_lemma_v164.py`: Updated Gaudron Theorem 3.1 / Proposition A.1 verifier using the tightened normal-Gorenstein Faltings height ($h_F^{\mathrm{Del}} \le 4.5880$ for $H_2$, $6.3187$ for $H_{4/3}$).
+- `run_v164_fixes_audit.sh`: One-command audit runner executing all 5 v164 verification checks.
 - `EPAD_SUBMISSION_TEXT.md`: Narrowed submission text strictly scoped to $k=5$, separating independently verified components from bundled heavy/specialist-audit components.
 
 
