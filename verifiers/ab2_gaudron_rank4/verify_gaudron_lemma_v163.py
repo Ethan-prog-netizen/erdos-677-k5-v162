@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-v162 Independent 100-Digit Interval-Arithmetic Audit of the Specialist Gaudron Lemma
+v163 Independent 100-Digit Interval-Arithmetic Audit of the Specialist Gaudron Lemma
 for H_2 and H_{4/3} (Erdos Problem #677, k = 5).
 
 Upgrades over v161 (addressing every item in the erdosproblemaday.com review of z476hp):
@@ -222,7 +222,7 @@ def verbatim_eq112_rhs_iv(c12_int, c13, c14, c15, c16, g, t, n):
 
 def verify_curve(cname, R_frac, f_coeffs, pari_vals, step1_c, step2_c):
     print("=" * 80)
-    print(f"100-DIGIT INTERVAL AUDIT OF GAUDRON LEMMA (v162): {cname} (R = {R_frac})")
+    print(f"100-DIGIT INTERVAL AUDIT OF GAUDRON LEMMA (v163): {cname} (R = {R_frac})")
 
     r, g0, n, g, t, D = 4, 2, 7, 14, 2, 5
     aj = step2_c["periods_and_aj_60d"]
@@ -252,9 +252,12 @@ def verify_curve(cname, R_frac, f_coeffs, pari_vals, step1_c, step2_c):
     C_0_ub = iv_upper(C_0)
     print(f"  Archimedean bound: -ln||Lambda||_2 >= {float(iv_lower(alpha_quad)):.10f} * ||n||_inf^2 - ({float(C_0_ub):.6f})")
 
-    # 3. Input 1 (v162): Rigorous Faltings height bound from PARI/GP Vol(dx/2y, x dx/2y)
+    # 3. Input 1 (v163): Rigorous Faltings height bound from PARI/GP Vol(dx/2y, x dx/2y)
     #    Conservative lower bound on Vol (subtracting 1e-40 margin) gives strict upper bound on h_F.
-    vol_pari = mp.iv.mpf(pari_vals["Vol(dx/2y, x dx/2y)"]) - mp.iv.mpf("1e-40")
+    # Normal Gorenstein model W'_R: z^2 + s_6 x^3 z = g_R(x) (R_1 + S_2 at all primes incl. p=2,3)
+    # has global canonical differentials dx/(2z + s_6 x^3) = dx/y and x dx/y,
+    # with Vol(dx/y, x dx/y) = 16 * Vol(dx/2y, x dx/2y).
+    vol_pari = 16 * (mp.iv.mpf(pari_vals["Vol(dx/2y, x dx/2y)"]) - mp.iv.mpf("1e-40"))
     h_F_fal_iv = -mp.iv.mpf("0.5") * mp.iv.log(vol_pari)
     h_F_del_iv = h_F_fal_iv + 2 * mp.iv.log(2 * mp.iv.pi)  # Deligne normalization (dominates Fal & Pazuki h_F^+)
     h_F_2T_iv = h_F_del_iv + mp.iv.log(2)
@@ -264,7 +267,7 @@ def verify_curve(cname, R_frac, f_coeffs, pari_vals, step1_c, step2_c):
         f"h_F^Del(2Theta) <= {float(iv_upper(h_F_2T_iv)):.6f}"
     )
 
-    # 4. Input 3 (v162): Rigorous canonical height bound on P_lim^- via Kummer + delta_polys
+    # 4. Input 3 (v163): Rigorous canonical height bound on P_lim^- via Kummer + delta_polys
     plim_res = compute_rigorous_plim_height(cname, R_frac, f_coeffs, step1_c)
     h_Plim_ub_iv = plim_res["h_hat_ub_iv"]
     print(
@@ -304,9 +307,9 @@ def verify_curve(cname, R_frac, f_coeffs, pari_vals, step1_c, step2_c):
 
     log_a_list = [max(iv_upper(hi), iv_upper((mp.iv.e * ui) ** 2 / D), mp.mpf(1)) for hi, ui in zip(h_all, u_2T)]
     a_val = int(mp.floor(iv_upper(D * max(mp.iv.mpf(1), mp.iv.log(D), h_F_2T_iv, mp.iv.log(max(mp.mpf(1), max(log_a_list))))))) + 1
-    print(f"  Derived a_val (v162) = {a_val}  (from h_F^Del(2Theta) <= {float(iv_upper(h_F_2T_iv)):.4f})")
+    print(f"  Derived a_val (v163) = {a_val}  (from h_F^Del(2Theta) <= {float(iv_upper(h_F_2T_iv)):.4f})")
 
-    # 6. Input 2 (v162): Rigorous height of W_0 feeding log b
+    # 6. Input 2 (v163): Rigorous height of W_0 feeding log b
     #    h_Ar(W_0) = log(||wedge^2 M_Phi||_2) = log(R_Phi^2) <= log(7) + 2*log(M_coeff).
     #    Check log b + a <= 3 * D * ln(||n||_inf) for ||n||_inf >= 10^600.
     N_test = mp.iv.mpf(10) ** 600
@@ -381,7 +384,7 @@ def main():
     verify_curve("H_2", Fraction(2, 1), [9, 32, 0, -100, 0, 32, 36], pari_parsed["H_2"], s1["H_2"], s2["H_2"])
     verify_curve("H_{4/3}", Fraction(4, 3), [81, 192, 0, -600, 0, 192, 144], pari_parsed["H_{4/3}"], s1["H_{4/3}"], s2["H_{4/3}"])
     print("=" * 80)
-    print("ALL v162 INDEPENDENT PARI/GP + 100-DIGIT MPMATH.IV GAUDRON AUDITS PASSED 100%!")
+    print("ALL v163 INDEPENDENT PARI/GP + 100-DIGIT MPMATH.IV GAUDRON AUDITS PASSED 100%!")
 
 
 if __name__ == "__main__":

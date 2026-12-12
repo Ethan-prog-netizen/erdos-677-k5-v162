@@ -18,7 +18,7 @@
   linkcolor=blue!60!black,
   citecolor=teal!60!black,
   urlcolor=blue!60!black,
-  pdftitle={Complete Unconditional Closure of Erdos Problem 677 for k = 5 (Release v162)},
+  pdftitle={Complete Unconditional Closure of Erdos Problem 677 for k = 5 (Release v163)},
   pdfauthor={Ethan Cheung (@Ethan-prog-netizen)}
 }
 
@@ -47,7 +47,7 @@
 \title{\textbf{Complete Unconditional Closure of Erd\H{o}s Problem \#677 for $k = 5$}\\[0.35em]
 \large Exact Rank-4/5/6 Mordell--Weil Closure, Repaired Mordell--Weil Sieves,\\
 and Explicit Gaudron--Richelot--Bareiss Bounds\\[0.3em]
-\normalsize\textit{Release v162 (Clean-Room EPAD Resubmission)}}
+\normalsize\textit{Release v163 (Clean-Room EPAD Resubmission)}}
 
 \author{Ethan Cheung (\texttt{@Ethan-prog-netizen})}
 \date{December 10, 2026}
@@ -63,7 +63,7 @@ We prove unconditionally that for all positive integers $m, n$ with $m \ge n + 5
 \]
 establishing the complete $k = 5$ case of Erd\H{o}s Problem \#677. (The general conjecture for $k \ge 6$ remains open, though the $k = 6$ case has been verified separately in 2026 preprints.) Building on the prime-power ratio classification, any separated-window counterexample yields a rational point on one of exactly seven genus-$2$ hyperelliptic curves $H_R : y^2 = 9t^6 + 16Rt^5 - 50Rt^3 + 16Rt + 9R^2$ for the admissible ratios $R \in \{2, 4/3, 3, 3/2, 4, 6, 12\}$.
 
-Release \texttt{v162} is a clean-room resubmission remediating all four referee defects identified on our earlier \texttt{v153} draft (\texttt{wdet6u}):
+Release \texttt{v163} is a clean-room resubmission remediating all four referee defects identified on our earlier \texttt{v153} draft (\texttt{wdet6u}):
 \begin{enumerate}
   \item \emph{Exact rank-4 unconditional closure of $H_2$ and $H_{4/3}$}: replacing the erroneous rank-2/Chabauty treatment in \texttt{v153}, we certify $\operatorname{rk} J(H_R)(\Q) = 4$, $J(H_R)(\Q)_{\mathrm{tors}} = \{0\}$, and Stoll index $I = 1$ for both curves, then close both unconditionally via dual Gaudron bounds ($M_0 \le 10^{9135}$), $28{,}000$-digit Bost--Mestre Richelot AGM, exact GMP Bareiss Gram--Schmidt LLL ($10^{9135} \to 26$ and $44$), and exhaustive 4D box scans ($52.2\text{M}$ and $74.8\text{M}$ points per sheet).
   \item \emph{Repaired $0/0$ removable-singularity handling in $H_{12}$ MWS and standalone $H_3$ MWS}: fixing a factor-of-$2$ defect in $v^2 = \frac{4(t-R)}{5(t^3-R)}$ at $t^5 \equiv R \pmod p$ (affecting $17$ good primes and bad-prime N\'eron fibers $p = 11, 13$), re-running the full $126{,}720$-parent $H_{12}$ sieve live to $0$ surviving cosets at $B = 44{,}324{,}280$, replacing the \texttt{v153} $H_3$ placeholder with a self-contained $48$-/$53$-prime live verifier, and auditing $298/298$ good primes for $H_4, H_6$ ($0$ mismatches).
@@ -175,10 +175,10 @@ Let $R \in \{2, 4/3\}$ ($r=4, n=7, g=14, t=2, D=5$) and let $(u, v)$ be a separa
   \]
   with $(\alpha_{\mathrm{quad}}, C_0) = (0.0435400048, 5.797604)$ for $H_2$ and $(0.0169776576, 7.645185)$ for $H_{4/3}$. Inverting the real period matrix $W_\R$ yields $M_{\mathrm{coeff}} \le C_{\mathrm{per}}\|n\|_\infty + C_{\mathrm{per},0}$ with $(3.2489, 1.0474)$ for $H_2$ and $(4.6411, 1.3417)$ for $H_{4/3}$.
   \item \textbf{Rigorous derivation of the three Gaudron height inputs:}
-  (a)~\emph{Faltings height}: by Faltings~\cite{Faltings1983} (Lemma~5), Raynaud's theorem~\cite{BLR1990} (\S9.5, Thm.~4, using $\infty^\pm \in H_R(\Q)$), and Liu~\cite{Liu2002} (Ex.~6.4.14 \& Prop.~9.3.16), $H^0(\mathcal{J},\Omega^1_{\mathcal{J}/\Z}) \cong H^0(\mathcal{C},\omega_{\mathcal{C}/\Z}) \subseteq \Z\frac{dx}{2y} \oplus \Z\frac{x\,dx}{2y}$, whence $h_F^{\mathrm{Fal}}(J(H_R)) \le -\frac{1}{2}\log\operatorname{Vol}(\frac{dx}{2y},\frac{x\,dx}{2y})$ and $h_F^{\mathrm{Del}} = h_F^{\mathrm{Fal}} + 2\log(2\pi)$~\cite{Deligne1985,Pazuki2012}. Independent 95-digit PARI/GP \texttt{intnum} integration (\texttt{verify\_periods\_pari\_v162.gp}) gives $\operatorname{Vol}(\frac{dx}{2y},\frac{x\,dx}{2y}) = 0.010082549\ldots$ ($H_2$) and $0.000316448\ldots$ ($H_{4/3}$), yielding $h_F^{\mathrm{Del}} \le 5.9743$ ($a_{\mathrm{val}} = 34$) for $H_2$ and $h_F^{\mathrm{Del}} \le 7.7050$ ($a_{\mathrm{val}} = 42$) for $H_{4/3}$.
+  (a)~\emph{Faltings height}: by Faltings~\cite{Faltings1983} (Lemma~5), Raynaud's theorem~\cite{BLR1990} (\S9.5, Thm.~4, using $\infty^\pm \in H_R(\Q)$), and Liu~\cite{Liu2002} (Ex.~6.4.14 \& Prop.~9.3.16), $H^0(\mathcal{J},\Omega^1_{\mathcal{J}/\Z}) \cong H^0(\mathcal{C},\omega_{\mathcal{C}/\Z}) \subseteq \Z\frac{dx}{y} \oplus \Z\frac{x\,dx}{y}$, whence $h_F^{\mathrm{Fal}}(J(H_R)) \le -\frac{1}{2}\log\operatorname{Vol}(\frac{dx}{y},\frac{x\,dx}{y})$ and $h_F^{\mathrm{Del}} = h_F^{\mathrm{Fal}} + 2\log(2\pi)$~\cite{Deligne1985,Pazuki2012}. Independent 95-digit PARI/GP \texttt{intnum} integration (\texttt{verify\_periods\_pari\_v162.gp}) gives $\operatorname{Vol}(\frac{dx}{y},\frac{x\,dx}{y}) = 0.161320783\ldots$ ($H_2$) and $0.005063172\ldots$ ($H_{4/3}$), yielding $h_F^{\mathrm{Del}} \le 4.5880$ ($a_{\mathrm{val}} = 27$) for $H_2$ and $h_F^{\mathrm{Del}} \le 6.3187$ ($a_{\mathrm{val}} = 36$) for $H_{4/3}$.
   (b)~\emph{Arakelov height of $W_0 = \ker(\Phi)$}: since $\Phi = \operatorname{id}_{t_J} \otimes \varphi$ with $\varphi_7 = -1 \in \Z^\times$, $\Phi(\mathcal{N}_J^7) = \mathcal{N}_J$ surjectively (zero finite-place contribution), and Cauchy--Binet in an $H_{2\Theta}$-orthonormal basis gives $h_{\mathrm{Ar}}(W_0) = \log\|\bigwedge^2 M_\Phi\|_2 = \log(R_\Phi^2) \le \log 7 + 2\log M_{\mathrm{coeff}}$~\cite{Gaudron2006} (\S2.2--2.3), certifying $\log b + a < 3D\ln(\|n\|_\infty)$ for $\|n\|_\infty \ge 10^{600}$.
   (c)~\emph{Canonical height of $P_{\lim}^-$}: using exact Cassels--Flynn Kummer coordinates $\kappa([P-\infty^+]) = (0:1:x:2f_6 x^3 + f_5 x^2 + 2\sqrt{f_6}\,y)$~\cite{CasselsFlynn1996} (Ch.~3, checked live against all $6$ rational degree-$1$ basis points) and the universal integer duplication-quartic bound $\hhat_{2\Theta}(Q) - h_{\mathcal{K}}(Q) \le \frac{1}{3}\log M_\delta$~\cite{FlynnSmart1997,Stoll1999} ($M_\delta = 778{,}792{,}385$ for $H_2$; $840{,}895{,}987{,}969$ for $H_{4/3}$), we obtain $\hhat_{2\Theta}(P_{\lim}^-) \le 11.4344$ ($H_2$) and $\le 15.7946$ ($H_{4/3}$).
-  \item \textbf{Derivation of $10^{9135}$ across all four regimes and independent PARI/GP period verification:} Under Gaudron~(2006) Prop.~A.1 ($c_{12} = 602{,}563{,}248$, $\text{RHS}_{(112)} \le 7.9999999978 < 8$, $\log_{10} C_{A.1} \le 1215.8886$), $-\ln\|\Lambda\|_2 \le C_{\mathcal{G}}\ln M_{\mathrm{coeff}}$ contradicts the upper bound for $\|n\|_\infty \ge 10^{622}$ ($H_2$, margin $+2.19$) / $10^{623}$ ($H_{4/3}$, $+2.30$); Theorem~3.1 ($\log_{10} c_8 = 1664\log_{10} 160 \approx 3667.66$) gives $\|n\|_\infty < 10^{1848}$ / $10^{1849}$; Gaudron~(2007) on $4\Theta$ ($c_{12} = 8^{14}\cdot 15!\cdot 16^7\cdot 32^7$, $\beta = 8$) gives $\|n\|_\infty < 10^{3402}$ (rebalanced, exp.\ $153$) and $\|n\|_\infty < 10^{9127}$ (standard, exp.\ $413$). Hence $\|n\|_\infty < 10^{9135}$ holds unconditionally across all four regimes (verified in 100-digit \texttt{mpmath.iv} in \texttt{verify\_gaudron\_lemma\_v162.py}, with margins $+16.25$ and $+16.84$ decades at $10^{9135}$; see also \texttt{paper/GAUDRON\_LEMMA\_v162.md}). Independently, \texttt{verify\_periods\_pari\_v162.gp} reproduces all period matrices (Siegel symmetry error $< 10^{-95}$) and all $9$ real period and Abel--Jacobi vectors for each curve to $< 5 \times 10^{-61}$ against the Python/mpmath certificate.
+  \item \textbf{Derivation of $10^{9135}$ across all four regimes and independent PARI/GP period verification:} Under Gaudron~(2006) Prop.~A.1 ($c_{12} = 602{,}563{,}248$, $\text{RHS}_{(112)} \le 7.9999999978 < 8$, $\log_{10} C_{A.1} \le 1215.8886$), $-\ln\|\Lambda\|_2 \le C_{\mathcal{G}}\ln M_{\mathrm{coeff}}$ contradicts the upper bound for $\|n\|_\infty \ge 10^{622}$ ($H_2$, margin $+2.19$) / $10^{623}$ ($H_{4/3}$, $+2.30$); Theorem~3.1 ($\log_{10} c_8 = 1664\log_{10} 160 \approx 3667.66$) gives $\|n\|_\infty < 10^{1848}$ / $10^{1849}$; Gaudron~(2007) on $4\Theta$ ($c_{12} = 8^{14}\cdot 15!\cdot 16^7\cdot 32^7$, $\beta = 8$) gives $\|n\|_\infty < 10^{3402}$ (rebalanced, exp.\ $153$) and $\|n\|_\infty < 10^{9127}$ (standard, exp.\ $413$). Hence $\|n\|_\infty < 10^{9135}$ holds unconditionally across all four regimes (verified in 100-digit \texttt{mpmath.iv} in \texttt{verify\_gaudron\_lemma\_v163.py}, with margins $+16.25$ and $+16.84$ decades at $10^{9135}$; see also \texttt{paper/GAUDRON\_LEMMA\_v163.md}). Independently, \texttt{verify\_periods\_pari\_v162.gp} reproduces all period matrices (Siegel symmetry error $< 10^{-95}$) and all $9$ real period and Abel--Jacobi vectors for each curve to $< 5 \times 10^{-61}$ against the Python/mpmath certificate.
 \end{enumerate}
 \end{lemma}
 
@@ -255,7 +255,7 @@ We rebuilt the entire $H_{12}$ filter suite (\texttt{verifiers/ab1\_mws\_fixed/}
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{@{}rrrrrr@{}}
 \toprule
-Step & Multiplier & Modulus $B$ & Old \texttt{v151} Survivors & Repaired \texttt{v162} Survivors & Delta \\
+Step & Multiplier & Modulus $B$ & Old \texttt{v151} Survivors & Repaired \texttt{v163} Survivors & Delta \\
 \midrule
 0  & base & $24$            & $126{,}720$       & $126{,}720$       & $0$ \\
 7  & $\times 3$ (peak) & $1{,}512$       & $171{,}829{,}071$ & $198{,}179{,}825$ & $+26{,}350{,}754$ \\
@@ -297,14 +297,14 @@ $H_{12}$  & $6$ & $18$ & $\le 1{,}031$ & $\le 15{,}629$ & $68{,}260$ d  & $10^{1
 
 \section{Verification Architecture and Honest Lean 4 Status (Defect 4 Remediation)}\label{sec:honesty}
 
-Every mathematical assertion in Theorem~\ref{thm:main} is verified unconditionally by standalone, zero-hardcoded-path Python~3, C++20 (GMP/MPFR), and PARI/GP programs bundled in \texttt{Erdos677\_k5\_EPAD\_Release\_v162.zip} with a complete \texttt{SHA256SUMS} manifest.
+Every mathematical assertion in Theorem~\ref{thm:main} is verified unconditionally by standalone, zero-hardcoded-path Python~3, C++20 (GMP/MPFR), and PARI/GP programs bundled in \texttt{Erdos677\_k5\_EPAD\_Release\_v163.zip} with a complete \texttt{SHA256SUMS} manifest.
 
 \begin{remark}[Honest Lean 4 Formalization Status]
-No live \texttt{lean} or \texttt{lake} compiler binary was installed in the build environment used to assemble Release \texttt{v162}. Accordingly, we make \textbf{no claim} of live \texttt{lake build} kernel compilation for any Lean~4 file. The bundled module \texttt{verifiers/w8\_smallv\_million/Erdos677\_k5\_SmallV\_Million\_v152.lean} is a static-audited, pure-\texttt{Init} Lean~4.33.1 companion script (zero \texttt{sorry}, zero custom axioms, zero Mathlib imports) encoding the $n \le 1{,}000{,}000$ convergent-strip exclusion, while the authoritative computational proof of that exclusion is executed live in exact arbitrary-precision Python integer arithmetic by \texttt{generate\_and\_verify\_smallv\_million\_v152.py}. Referees wishing to kernel-check the optional Lean companion may run \texttt{lean Erdos677\_k5\_SmallV\_Million\_v152.lean} locally.
+No live \texttt{lean} or \texttt{lake} compiler binary was installed in the build environment used to assemble Release \texttt{v163}. Accordingly, we make \textbf{no claim} of live \texttt{lake build} kernel compilation for any Lean~4 file. The bundled module \texttt{verifiers/w8\_smallv\_million/Erdos677\_k5\_SmallV\_Million\_v152.lean} is a static-audited, pure-\texttt{Init} Lean~4.33.1 companion script (zero \texttt{sorry}, zero custom axioms, zero Mathlib imports) encoding the $n \le 1{,}000{,}000$ convergent-strip exclusion, while the authoritative computational proof of that exclusion is executed live in exact arbitrary-precision Python integer arithmetic by \texttt{generate\_and\_verify\_smallv\_million\_v152.py}. Referees wishing to kernel-check the optional Lean companion may run \texttt{lean Erdos677\_k5\_SmallV\_Million\_v152.lean} locally.
 \end{remark}
 
 \subsection*{Clean-Room Reproduction Commands}
-Extracting \texttt{Erdos677\_k5\_EPAD\_Release\_v162.zip} into any fresh directory (e.g.\ \texttt{/tmp/audit\_k5\_v162}):
+Extracting \texttt{Erdos677\_k5\_EPAD\_Release\_v163.zip} into any fresh directory (e.g.\ \texttt{/tmp/audit\_k5\_v163}):
 \begin{verbatim}
 sha256sum -c SHA256SUMS
 python3 verifiers/ab1_mws_fixed/verify_h3_mws_standalone.py
