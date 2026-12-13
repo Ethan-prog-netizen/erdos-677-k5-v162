@@ -1,10 +1,10 @@
-# Erdős Problem #677 (k = 5) — Revision v164 (Line-by-Line Gaudron 2006 Verification & Scoped Response to `z476hp`)
+# Erdős Problem #677 (k = 5) — Revision v165.1 (Line-by-Line Gaudron 2006 Verification & Scoped Response to `z476hp`)
 
 **Author:** Ethan Cheung Wang (`@Ethan-prog-netizen`, `cheungethan59@gmail.com`)  
-**Scope:** Strictly $k = 5$ (supersedes `z476hp` and `v163`).  
+**Scope:** Strictly $k = 5$ (supersedes `z476hp` and `v164`).  
 **Short Standalone Referee Note (5–6 pages):** `paper/Gaudron_Inputs_and_Reduction_Standalone_v164.pdf`  
 **Full Manuscript:** `paper/Erdos677_k5_Complete_Closure_v163.pdf`  
-**One-Command Audit (~35 s, 7/7 checks):** `./run_v164_fixes_audit.sh`
+**One-Command Audit (~3 min, 17/17 checks + optional `--heavy-h2-h43` 28,000d C++20 AGM/LLL/box run):** `./run_v165_complete_audit.sh`
 
 ## Claim Scope (Explicitly Separated by Verification Level)
 - **Independently Verified & Line-by-Line Checked Against Published Texts:**
@@ -20,3 +20,9 @@
   5. **Independent numerical & local-filter verifications:** 95-digit PARI/GP `intnum` periods (`< 5e-61`), independent PARI/GP `qflll` final-stage LLL spot-checks (`10^6 -> 33 -> 24.72` for $H_2$; `10^6 -> 53 -> 41.77` for $H_{4/3}$), exact integer small-$v$ exclusion ($v \le 500$) across all 7 ratios, and 298/298 exact affine-locus MWS local-filter verification for $H_4$ and $H_6$ ($p \le 2000$).
 - **Bundled Full-Closure Components Open for Heavy Independent Re-Run:**
   - Independent re-execution of the multi-hour C++20 $28{,}000$-digit AGM/LLL runs, 4D box scans, and full $H_{3/2}, H_4, H_6, H_{12}$ Mordell–Weil sieve runs.
+
+
+## v165.1 Updates
+- Bundled all 39 previously external `wave_v147`–`wave_v151` data files.
+- Fixed path lookup in `ab5_step1c_stoll_index1.py` (Stoll index-1 unconditionally closes all odd primes >= 7 for H_2 and H_{4/3}).
+- Expanded `run_v165_complete_audit.sh` to 17/17 live checks (including Stoll index-1, End(J)=Z for all 7 curves, H_3 live MWS, H_12 151-prime filter audit, and all 5 higher-rank curve audits) plus `--heavy-h2-h43` (compiles & runs 28,000-digit Richelot AGM + 6D exact-GS LLL + 254M-point 4D box scans for H_2 and H_{4/3} in ~86 s, matching bundled 28k-digit JSONs bit-for-bit).

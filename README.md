@@ -51,7 +51,7 @@ $$\operatorname{lcm}(m+1, m+2, m+3, m+4, m+5) \ne \operatorname{lcm}(n+1, n+2, n
 
 ## Clean-Room Quick Verification Commands
 
-Prerequisites: `python3 >= 3.10`, `mpmath`, `g++ >= 12` (with `libgmp-dev`, `libmpfr-dev`, `libmpc-dev` for optional C++ rebuilds), and `gp` (PARI/GP, optional for re-running `.gp` scripts).
+Prerequisites: `python3 >= 3.10`, `mpmath`, `sympy`, `numpy`, `g++ >= 12` (with `libgmp-dev`, `libmpfr-dev`, `libmpc-dev` for optional C++ rebuilds), and `gp` (PARI/GP, optional for re-running `.gp` scripts).
 
 ```bash
 # 1. Verify SHA-256 checksums of all release files

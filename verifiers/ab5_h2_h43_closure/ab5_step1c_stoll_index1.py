@@ -1139,9 +1139,14 @@ int main() {{
 
 
 def main():
-    with open(os.path.join(SCRIPT_DIR, "ab5_step1_mw_heights_cert.json")) as f:
+    def _find_cert(name):
+        for cand in (os.path.join(SCRIPT_DIR, name), os.path.join(SCRIPT_DIR, "..", "..", "certificates", name)):
+            if os.path.exists(cand):
+                return cand
+        raise FileNotFoundError(name)
+    with open(_find_cert("ab5_step1_mw_heights_cert.json")) as f:
         s1 = json.load(f)
-    with open(os.path.join(SCRIPT_DIR, "ab5_step1b_prime_saturation_cert.json")) as f:
+    with open(_find_cert("ab5_step1b_prime_saturation_cert.json")) as f:
         s1b = json.load(f)
 
     out = {}
