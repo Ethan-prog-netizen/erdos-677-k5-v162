@@ -1,0 +1,396 @@
+{
+  "metadata": {
+    "mission": "Wave v150 Wall-1 Kill Agent K6: Exact Effective Height Upper Bound M_0 Audit",
+    "problem": "Erdos Problem #677 (k = 5, R in {3/2, 3, 4, 6, 12})",
+    "author": "Ethan Cheung (@Ethan-prog-netizen)",
+    "date": "2026-12-09",
+    "exact_Plim_identity": "At t_lim = R^(1/5), 9 t^6 + 16 R t^5 - 50 R t^3 + 16 R t + 9 R^2 = (5 t^3 (t^2 - 1))^2, so y_lim in Q(R^(1/5)) and D = [K:Q] = 5 (NOT 10) for all 5 curves.",
+    "bibliographic_clarifications": {
+      "Gaudron_Remond_2014": "Comment. Math. Helv. 89 (2014), 343-403: explicit period theorem and minimal isogeny degrees (NOT a multi-logarithm linear form lower bound).",
+      "Gaudron_Remond_2020_check": "No 2020 Gaudron-Remond paper titled 'Formes lineaires de logarithmes sur les varietes abeliennes' exists; actual multi-log papers are Gaudron (2005) Invent. Math. 162, Gaudron (2006) Ann. Sci. ENS 39, Gaudron (2007) J. Number Theory 127 (arXiv:math/0410082), Bosser-Gaudron (2019) Canad. J. Math. 71 (1-log only), and Ballay (2019) Diss. Math. 543.",
+      "David_Hirata_Kohno_2009": "J. Reine Angew. Math. 628 (2009), 37-89: applies strictly to g = 1 elliptic curves (NOT g = 2 abelian surfaces).",
+      "Bosser_Gaudron_2019_Thm1_2": "Single-logarithm bound log ||u|| >= -(196 g)^(3g+3) D max{1, h_F(A), h_hat(p)}. For g=2, D=5, constant is 1.073e24. Because RHS is linear in h_hat(p) and archimedean upper bound is (2/3) h_hat(p), it holds trivially for all v and CANNOT produce any upper bound M_0."
+    }
+  },
+  "curves": {
+    "H_{3/2}": {
+      "R": "3/2",
+      "rank_r": 5,
+      "lattice_dim_r_plus_2": 7,
+      "field_degree_D": 5,
+      "lambda_min_H": 0.04773787504651431,
+      "alpha_archimedean": 0.03182525003100954,
+      "disc_abs_log10": 22.7629,
+      "h_F_upper_bound": 9.2413,
+      "h_tlim": 0.219722,
+      "bosser_gaudron_2019_1log_const": "1.0928e+24",
+      "david_1995_g1_rank_matched": {
+        "k_pts": 6,
+        "log10_C": 225.03,
+        "log10_M0": 117.1,
+        "lll_digits_needed": 460
+      },
+      "david_1995_dim_matched_G_2rp2": {
+        "G_dim": 14,
+        "log10_C": 989.34,
+        "log10_M0": 503.31,
+        "lll_digits_needed": 1812
+      },
+      "gaudron_2007_sec4_codim2": {
+        "G_dim": 16,
+        "codim_t": 2,
+        "beta_logB": 9.5,
+        "log10_c12": 34.334,
+        "log10_C0": 40.151,
+        "log10_C_eff": 16202.48,
+        "log10_M0": 8122.28,
+        "lll_digits_needed": 28478
+      },
+      "gaudron_2007_sec4_codim1": {
+        "G_dim": 16,
+        "codim_t": 1,
+        "beta_logB": 18.0,
+        "log10_c12": 34.334,
+        "log10_C0": 40.151,
+        "log10_C_eff": 16223.457,
+        "log10_M0": 8150.94,
+        "lll_digits_needed": 28579
+      },
+      "inductive_subvariety_worst_case": {
+        "G_dim": 16,
+        "log10_of_log10_M0": 61.52,
+        "approx_log10_M0_str": "10^61.52",
+        "feasible": false
+      },
+      "M_final_v149": 13
+    },
+    "H_3": {
+      "R": "3",
+      "rank_r": 4,
+      "lattice_dim_r_plus_2": 6,
+      "field_degree_D": 5,
+      "lambda_min_H": 0.04206651939949453,
+      "alpha_archimedean": 0.028044346266329685,
+      "disc_abs_log10": 20.5411,
+      "h_F_upper_bound": 8.7298,
+      "h_tlim": 0.219722,
+      "bosser_gaudron_2019_1log_const": "1.0928e+24",
+      "david_1995_g1_rank_matched": {
+        "k_pts": 5,
+        "log10_C": 168.8,
+        "log10_M0": 88.51,
+        "lll_digits_needed": 316
+      },
+      "david_1995_dim_matched_G_2rp2": {
+        "G_dim": 12,
+        "log10_C": 739.99,
+        "log10_M0": 377.64,
+        "lll_digits_needed": 1183
+      },
+      "gaudron_2007_sec4_codim2": {
+        "G_dim": 14,
+        "codim_t": 2,
+        "beta_logB": 8.5,
+        "log10_c12": 29.632,
+        "log10_C0": 34.847,
+        "log10_C_eff": 12319.893,
+        "log10_M0": 6178.37,
+        "lll_digits_needed": 18586
+      },
+      "gaudron_2007_sec4_codim1": {
+        "G_dim": 14,
+        "codim_t": 1,
+        "beta_logB": 16.0,
+        "log10_c12": 29.632,
+        "log10_C0": 34.847,
+        "log10_C_eff": 12338.187,
+        "log10_M0": 6203.11,
+        "lll_digits_needed": 18660
+      },
+      "inductive_subvariety_worst_case": {
+        "G_dim": 14,
+        "log10_of_log10_M0": 53.87,
+        "approx_log10_M0_str": "10^53.87",
+        "feasible": false
+      },
+      "M_final_v149": null
+    },
+    "H_4": {
+      "R": "4",
+      "rank_r": 5,
+      "lattice_dim_r_plus_2": 7,
+      "field_degree_D": 5,
+      "lambda_min_H": 0.053810249220832836,
+      "alpha_archimedean": 0.035873499480555224,
+      "disc_abs_log10": 22.6764,
+      "h_F_upper_bound": 9.2214,
+      "h_tlim": 0.277259,
+      "bosser_gaudron_2019_1log_const": "1.0928e+24",
+      "david_1995_g1_rank_matched": {
+        "k_pts": 6,
+        "log10_C": 225.02,
+        "log10_M0": 117.06,
+        "lll_digits_needed": 460
+      },
+      "david_1995_dim_matched_G_2rp2": {
+        "G_dim": 14,
+        "log10_C": 989.31,
+        "log10_M0": 503.28,
+        "lll_digits_needed": 1812
+      },
+      "gaudron_2007_sec4_codim2": {
+        "G_dim": 16,
+        "codim_t": 2,
+        "beta_logB": 9.5,
+        "log10_c12": 34.334,
+        "log10_C0": 40.151,
+        "log10_C_eff": 16202.475,
+        "log10_M0": 8122.25,
+        "lll_digits_needed": 28478
+      },
+      "gaudron_2007_sec4_codim1": {
+        "G_dim": 16,
+        "codim_t": 1,
+        "beta_logB": 18.0,
+        "log10_c12": 34.334,
+        "log10_C0": 40.151,
+        "log10_C_eff": 16223.448,
+        "log10_M0": 8150.91,
+        "lll_digits_needed": 28579
+      },
+      "inductive_subvariety_worst_case": {
+        "G_dim": 16,
+        "log10_of_log10_M0": 61.52,
+        "approx_log10_M0_str": "10^61.52",
+        "feasible": false
+      },
+      "M_final_v149": 18
+    },
+    "H_6": {
+      "R": "6",
+      "rank_r": 6,
+      "lattice_dim_r_plus_2": 8,
+      "field_degree_D": 5,
+      "lambda_min_H": 0.07377628794638685,
+      "alpha_archimedean": 0.0491841919642579,
+      "disc_abs_log10": 25.3171,
+      "h_F_upper_bound": 9.7904,
+      "h_tlim": 0.358352,
+      "bosser_gaudron_2019_1log_const": "1.0928e+24",
+      "david_1995_g1_rank_matched": {
+        "k_pts": 7,
+        "log10_C": 290.02,
+        "log10_M0": 150.0,
+        "lll_digits_needed": 650
+      },
+      "david_1995_dim_matched_G_2rp2": {
+        "G_dim": 16,
+        "log10_C": 1278.3,
+        "log10_M0": 648.74,
+        "lll_digits_needed": 2645
+      },
+      "gaudron_2007_sec4_codim2": {
+        "G_dim": 18,
+        "codim_t": 2,
+        "beta_logB": 10.5,
+        "log10_c12": 39.129,
+        "log10_C0": 45.548,
+        "log10_C_eff": 20657.471,
+        "log10_M0": 10352.37,
+        "lll_digits_needed": 41460
+      },
+      "gaudron_2007_sec4_codim1": {
+        "G_dim": 18,
+        "codim_t": 1,
+        "beta_logB": 20.0,
+        "log10_c12": 39.129,
+        "log10_C0": 45.548,
+        "log10_C_eff": 20681.165,
+        "log10_M0": 10385.02,
+        "lll_digits_needed": 41591
+      },
+      "inductive_subvariety_worst_case": {
+        "G_dim": 18,
+        "log10_of_log10_M0": 69.16,
+        "approx_log10_M0_str": "10^69.16",
+        "feasible": false
+      },
+      "M_final_v149": 24
+    },
+    "H_{12}": {
+      "R": "12",
+      "rank_r": 6,
+      "lattice_dim_r_plus_2": 8,
+      "field_degree_D": 5,
+      "lambda_min_H": 0.10558370381186306,
+      "alpha_archimedean": 0.07038913587457538,
+      "disc_abs_log10": 29.6183,
+      "h_F_upper_bound": 10.8199,
+      "h_tlim": 0.496981,
+      "bosser_gaudron_2019_1log_const": "1.0928e+24",
+      "david_1995_g1_rank_matched": {
+        "k_pts": 7,
+        "log10_C": 290.67,
+        "log10_M0": 150.25,
+        "lll_digits_needed": 651
+      },
+      "david_1995_dim_matched_G_2rp2": {
+        "G_dim": 16,
+        "log10_C": 1279.74,
+        "log10_M0": 649.38,
+        "lll_digits_needed": 2648
+      },
+      "gaudron_2007_sec4_codim2": {
+        "G_dim": 18,
+        "codim_t": 2,
+        "beta_logB": 10.5,
+        "log10_c12": 39.129,
+        "log10_C0": 45.548,
+        "log10_C_eff": 20657.719,
+        "log10_M0": 10352.42,
+        "lll_digits_needed": 41460
+      },
+      "gaudron_2007_sec4_codim1": {
+        "G_dim": 18,
+        "codim_t": 1,
+        "beta_logB": 20.0,
+        "log10_c12": 39.129,
+        "log10_C0": 45.548,
+        "log10_C_eff": 20681.662,
+        "log10_M0": 10385.19,
+        "lll_digits_needed": 41591
+      },
+      "inductive_subvariety_worst_case": {
+        "G_dim": 18,
+        "log10_of_log10_M0": 69.16,
+        "approx_log10_M0_str": "10^69.16",
+        "feasible": false
+      },
+      "M_final_v149": 19
+    }
+  },
+  "direct_equation_methods_audit": {
+    "Runge_method": {
+      "applicable": false,
+      "reason": "Leading homogeneous form u^5 - R v^5 is irreducible over Q for all R in {3/2, 3, 4, 6, 12} (single Galois orbit at infinity)."
+    },
+    "Bilu_Tichy_2000": {
+      "applicable": false,
+      "reason": "Ineffective finiteness criterion (relies on Siegel's 1929 theorem on integral points); provides no explicit bound on log v."
+    },
+    "Berczes_Evertse_Gyory_2013_and_Brindza_Bugeaud": {
+      "applicable": false,
+      "reason": "Effective Baker-method bounds for hyperelliptic/superelliptic equations y^m = f(x) require x to be S-integral (bounded denominator). On H_R, t = (u+2)/(v+2) in Q has unbounded denominator v+2, so S-integral bounds do NOT apply. Moreover, F(u) = R F(v) is neither Thue (lower-order terms -5(u^3-Rv^3)+4(u-Rv) = O(v^3)) nor a Kummer/superelliptic cover (genus-6 curve C_R has Galois group S_5)."
+    },
+    "Chabauty_Coleman": {
+      "applicable": false,
+      "reason": "Requires Mordell-Weil rank r < g = 2; all 5 curves have r in {4, 5, 6} >= 4."
+    },
+    "Quadratic_Chabauty": {
+      "applicable": false,
+      "reason": "Requires r < g + rho(J(H_R)) - 1. Because End(J(H_R)) = Z, the Neron-Severi rank is rho(J) = 1, giving threshold g + rho - 1 = 2, whereas r in {4, 5, 6} >= 4 > 2. Standard QC fails on H_R unless an etale cover / Prym satisfies r(Prym) < dim(Prym) + rho(Prym) - 1."
+    }
+  },
+  "lll_feasibility_table": [
+    {
+      "scenario": "v149 certified",
+      "log10_M0": 150,
+      "step1_digits": 650,
+      "step1_bits": 2160,
+      "M1_after_step1": 167.6,
+      "est_flint_fplll_time": "0.05 s",
+      "est_ram_mb": 0.33,
+      "verdict": "FEASIBLE (C++/FLINT/fplll)"
+    },
+    {
+      "scenario": "David-dim-matched (H_32)",
+      "log10_M0": 650,
+      "step1_digits": 2650,
+      "step1_bits": 8804,
+      "M1_after_step1": 348.9,
+      "est_flint_fplll_time": "1.68 s",
+      "est_ram_mb": 1.343,
+      "verdict": "FEASIBLE (C++/FLINT/fplll)"
+    },
+    {
+      "scenario": "David-dim-matched (H_6)",
+      "log10_M0": 950,
+      "step1_digits": 3850,
+      "step1_bits": 12790,
+      "M1_after_step1": 421.8,
+      "est_flint_fplll_time": "4.50 s",
+      "est_ram_mb": 1.952,
+      "verdict": "FEASIBLE (C++/FLINT/fplll)"
+    },
+    {
+      "scenario": "Single-exp ceiling (10^4)",
+      "log10_M0": 10000,
+      "step1_digits": 40050,
+      "step1_bits": 133044,
+      "M1_after_step1": 1368.5,
+      "est_flint_fplll_time": "18.8 min",
+      "est_ram_mb": 20.301,
+      "verdict": "FEASIBLE (C++/FLINT/fplll)"
+    },
+    {
+      "scenario": "Gaudron07 sec4 (H_32, t=2)",
+      "log10_M0": 8100,
+      "step1_digits": 32450,
+      "step1_bits": 107797,
+      "M1_after_step1": 1231.6,
+      "est_flint_fplll_time": "11.7 min",
+      "est_ram_mb": 16.449,
+      "verdict": "FEASIBLE (C++/FLINT/fplll)"
+    },
+    {
+      "scenario": "Gaudron07 sec4 (H_6, t=2)",
+      "log10_M0": 10400,
+      "step1_digits": 41650,
+      "step1_bits": 138359,
+      "M1_after_step1": 1395.6,
+      "est_flint_fplll_time": "20.5 min",
+      "est_ram_mb": 21.112,
+      "verdict": "FEASIBLE (C++/FLINT/fplll)"
+    },
+    {
+      "scenario": "Gaudron07 sec4 (H_6, t=1)",
+      "log10_M0": 10400,
+      "step1_digits": 41650,
+      "step1_bits": 138359,
+      "M1_after_step1": 1395.6,
+      "est_flint_fplll_time": "20.5 min",
+      "est_ram_mb": 21.112,
+      "verdict": "FEASIBLE (C++/FLINT/fplll)"
+    },
+    {
+      "scenario": "Hypothetical 10^5",
+      "log10_M0": 100000,
+      "step1_digits": 400050,
+      "step1_bits": 1328938,
+      "M1_after_step1": 4327.6,
+      "est_flint_fplll_time": "2.0 days",
+      "est_ram_mb": 202.78,
+      "verdict": "BORDERLINE/HEAVY"
+    },
+    {
+      "scenario": "Infeasibility wall (10^20)",
+      "log10_M0": "10^20",
+      "step1_digits": "4e20",
+      "step1_bits": "1.3e21",
+      "M1_after_step1": "~10^10",
+      "est_flint_fplll_time": "> 10^32 s (exceeds age of universe)",
+      "est_ram_mb": "> 10^14 MB (exceeds observable universe atoms)",
+      "verdict": "INFEASIBLE"
+    },
+    {
+      "scenario": "Inductive worst-case (10^60)",
+      "log10_M0": "10^60",
+      "step1_digits": "4e60",
+      "step1_bits": "1.3e61",
+      "M1_after_step1": "~10^30",
+      "est_flint_fplll_time": "> 10^112 s (exceeds age of universe)",
+      "est_ram_mb": "> 10^54 MB (exceeds observable universe atoms)",
+      "verdict": "INFEASIBLE"
+    }
+  ]
+}

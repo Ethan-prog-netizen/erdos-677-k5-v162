@@ -1,0 +1,649 @@
+{
+  "metadata": {
+    "mission": "Wave v150 Wall-1 Kill Agent K16: Publication-Grade Explicit Constant Appendix Part 1 (c_1..c_18) for Gaudron (2007)",
+    "problem": "Erdos Problem #677 (k = 5, R in {3/2, 3, 4, 6, 12})",
+    "author": "Ethan Cheung (@Ethan-prog-netizen)",
+    "date": "2026-12-09",
+    "precision_digits": 60,
+    "primary_source": "E. Gaudron (2007), Etude du cas rationnel de la theorie des formes lineaires de logarithmes, J. Number Theory 127(2):220-261, arXiv:math/0410082v2 (36 pp., audited verbatim).",
+    "key_audit_discoveries": [
+      "DISCOVERY-1 (CRITICAL BUG IN K9 & K13): Gaudron (2007) Lemme 3.7 Eq. (22) (p. 14) has c_12 = 8^g * deg(G_0 x G) * prod deg(G_i), NOT 8*g * deg(G_0 x G) * prod deg(G_i). K9 and K13 misread the superscript 8^g as 8*g, understating c_12 by 10.59 to 14.10 orders of magnitude.",
+      "DISCOVERY-2 (PROP 3.4 c_11^2 SHARPENED BY 14-18 OOM): Via Segre-Veronese embedding + Bertini's degree bound (deg X >= codim X + 1), c_10 = 2^d + d is proved from first principles with zero black-box constants. Combined with exact dimension cancellation (2^d + d)*2^{r_tilde} <= 3*2^g (since d + r_tilde = g + 1) and the 1/lambda_tilde! denominator in binom(T_1 + lambda_tilde, lambda_tilde), (c_11_eff)^2 drops to 10^{33.38} (g=14), 10^{38.18} (g=16), 10^{42.99} (g=18) for T>=1 (and 10^{28.80}, 10^{32.90}, 10^{37.00} for T>=10^6), strictly dominated by c_12_exact by >10 orders of magnitude.",
+      "DISCOVERY-3 (3*Theta IN P^8 STRICTLY SUPERIOR): By Lange & Ruppert (1985, Prop. 2.2-2.3), BOTH 4*Theta (P^15) and 3*Theta (P^8) admit complete systems of biquadratic addition laws with c_8 = 2 exact, while 3*Theta reduces deg(A) from 32 to 18 and shrinks c_12_exact by 3.50 to 4.50 orders of magnitude.",
+      "DISCOVERY-4 (EXACT BOST-RAYNAUD c_17 <= 3): Since G = A^{r+3} and H = ker(phi) are defined over k_0 = Q (e = 1 < p - 1 for all p >= 3), Raynaud Thm 4.7 gives chi_H <= sum_{p | 2*disc(H_R)} (log p)/(p - 1) <= 2.20 < 3 = c_17 = c_18 for ALL FIVE curves (no factor of g!).",
+      "DISCOVERY-5 (SIEGEL FUNDAMENTAL DOMAIN c_9 FIX): Minkowski reduction on F_2 gives lambda_min(Y) >= sqrt(3)/4 (not sqrt(3)/2 as in K9), yielding exact upper growth c_9_upper = 4*pi*L/sqrt(3) (29.03 for 4*Theta, 21.77 for 3*Theta)."
+    ]
+  },
+  "verbatim_catalog_c1_c18": {
+    "c_1": {
+      "section": "Sec 1 (Introduction)",
+      "page": 3,
+      "statement_ref": "Eq. (1)",
+      "role": "Output expository constant for V = {0} (Liouville-type lower bound log ||u||_{v0} >= -c_1 max{1, h(p)}). Derived from Thm 1.2 (c_4) with t = g, b = e; NOT an input to C_0.",
+      "enters_C0": false
+    },
+    "c_2": {
+      "section": "Sec 1 (Introduction)",
+      "page": 3,
+      "statement_ref": "Eq. (2)",
+      "role": "Prior-art non-rational bound constant in log d_{v0}(u, V) >= -c_2 max{1, h(p)}^{g/t + eps}. Expository only; NOT used in the proof of Thm 1.2/1.3.",
+      "enters_C0": false
+    },
+    "c_3": {
+      "section": "Sec 1 (Introduction)",
+      "page": 3,
+      "statement_ref": "Theoreme 1.1, Eq. (3)",
+      "role": "Output theorem constant in log d_{v0}(u, V) >= -c_3 (log b)^{1+(g+1)/t} max{1, h(p)}^{g/t}. Corollary of Thm 1.2 via c_4 and c_5; NOT an input to C_0.",
+      "enters_C0": false
+    },
+    "c_4": {
+      "section": "Sec 1.2 (Resultats)",
+      "page": 6,
+      "statement_ref": "Theoreme 1.2, Eqs. (4)-(5)",
+      "role": "Main archimedean output constant: log d_{v0}(u, V) >= -c_4 U_0 with subgroup avoidance up to c_4*a. By Sec 4.1.1 (p. 18) & Sec 4.6 (p. 34), c_4 = max{(g+1) C_0^6, C_0^{25g+3}} = C_0^{25g+3}.",
+      "enters_C0": false
+    },
+    "c_5": {
+      "section": "Sec 1.2 (Resultats)",
+      "page": 6,
+      "statement_ref": "Remark below Eq. (5)",
+      "role": "Height-multiplication constant h(s*p_i) <= c_5 * s^{rho_i} * max{1, h(p_i)} (rho_i = 2 on abelian varieties). Used to deduce Thm 1.1 from Thm 1.2 and to bound max_{0<=s<=(g+1)C_0^6 a} h(s*p_i) in U_0 (K13 Bug #1); NOT an input to C_0.",
+      "enters_C0": false
+    },
+    "c_6": {
+      "section": "Sec 1.2 (Resultats)",
+      "page": 6,
+      "statement_ref": "Eq. (6)",
+      "role": "Specialized n = 1 corollary constant after optimizing free parameter e. Output only; NOT an input to C_0.",
+      "enters_C0": false
+    },
+    "c_7": {
+      "section": "Sec 1.2 (Resultats)",
+      "page": 7,
+      "statement_ref": "Theoreme 1.3, Eq. (7)",
+      "role": "Main ultrametric (p-adic) output constant. By Sec 4.1.2 (p. 19) & Sec 4.6 (p. 34), c_7 = max{(g+1) C_0^6, c_37 C_0^{25g+3}}. Unused for archimedean v_0 = inf.",
+      "enters_C0": false
+    },
+    "c_8": {
+      "section": "Sec 3.1 (Donnees supplementaires) & Sec 4.2.2",
+      "page": "9, 24",
+      "statement_ref": "Eq. (11) & Prop. 4.11 Eq. (41)",
+      "role": "Uniform upper bound on the bidegree (in X and in Y separately) of the bihomogeneous addition-law polynomials A_{x,j}^{(i)}(X, Y) on G_i -> P^{N_i}. By Lange-Ruppert (1985, Prop. 2.2-2.3), c_8 = 2 EXACTLY for BOTH 4*Theta (P^15) and 3*Theta (P^8).",
+      "enters_C0": true
+    },
+    "c_9": {
+      "section": "Sec 3.1 (Donnees supplementaires)",
+      "page": 10,
+      "statement_ref": "Eq. (12)",
+      "role": "Archimedean theta-function analytic growth constant: -c_9(1+||z||_v)^{rho_i} <= log max_j |theta_{v,i,j}(z)| <= c_9(1+||z||_v)^{rho_i} for rho_i = 2.",
+      "enters_C0": true
+    },
+    "c_10": {
+      "section": "Sec 3.3 (Rang d'un systeme d'equations lineaires)",
+      "page": 12,
+      "statement_ref": "Hilbert function bound above Eq. (16)",
+      "role": "Multiprojective Hilbert function constant: dim (C_{v0}[P]/I(G'))_{2D} <= c_10 * H(G'; D'_0, ..., D'_n). Proved unconditionally via Segre-Veronese + Bertini degree bound: c_10 = 2^d + d <= 2^{g+1} + g + 1.",
+      "enters_C0": true
+    },
+    "c_11": {
+      "section": "Sec 3.3 (Rang d'un systeme d'equations lineaires)",
+      "page": 12,
+      "statement_ref": "Eq. (16) & Proposition 3.4",
+      "role": "Rank-bound constant in Eq. (16): rho <= c_11 * T_1^{lambda'} * card((Sigma_q(S_1)+G'(k))/G'(k)) * H(G'; D'). In Prop. 3.4 (S_1=S_0, T_1=2(g+1)T), combined with Lemma 3.3 and Hirata-Kohno monotonicity (D#_i <= 2 D'_i), yields effective constant c_11_eff requiring C_0 >= (c_11_eff)^2.",
+      "enters_C0": true
+    },
+    "c_12": {
+      "section": "Sec 3.5 (Lemme de multiplicites)",
+      "page": 14,
+      "statement_ref": "Lemme 3.7, Eq. (22)",
+      "role": "EXPLICIT Philippon multiplicity constant: c_12 = 8^g * deg(G_0 x G) * prod_{i=1}^n deg(G_i). Lemme 4.1(2) requires C_0 >= c_12. CRITICAL AUDIT FINDING: K9 and K13 misread 8^g as 8*g (understating c_12 by 10.6 to 14.1 orders of magnitude).",
+      "enters_C0": true
+    },
+    "c_13": {
+      "section": "Sec 3.5 (Lemme de multiplicites)",
+      "page": "14-16",
+      "statement_ref": "Lemme 3.7 proof, below Eq. (24)",
+      "role": "EXPLICIT combinatorial projection constant in Lemme 3.7: c_13 = 2^g (g+1)! (dim pi(G'))! (dim G' - dim pi(G'))! / ((dim pi(G))! (dim G')!) * prod_{m notin kappa} (deg G_m / g_m!). Requires C_0 > c_13.",
+      "enters_C0": true
+    },
+    "c_14": {
+      "section": "Sec 3.5 (Lemme de multiplicites)",
+      "page": "15-16",
+      "statement_ref": "Lemme 3.7 proof, above Eq. (26) & Eq. (27)",
+      "role": "EXPLICIT multidegree ratio constant c_14 = (g+1)! (dim pi(G'))! / ((dim G'')! (dim pi(G))!). Proof requires C_0 > 2^g * c_13 / c_14 (p. 15 below Eq. (27)).",
+      "enters_C0": true
+    },
+    "c_15": {
+      "section": "Sec 3.6 (Poids de la droite affine)",
+      "page": 16,
+      "statement_ref": "Lemme 3.10, Eq. (30)",
+      "role": "Absolute constant >= 1 bounding the G_a weight aleph((delta_{D0^flat}(X; lambda_0))) of Matveev binomial polynomials. Proved unconditionally from first principles: c_15 = 4 for all D >= 1 (and c_15 = 3 for D = 5).",
+      "enters_C0": true
+    },
+    "c_16": {
+      "section": "Sec 3.6 (Poids de la droite affine)",
+      "page": 17,
+      "statement_ref": "Proof & remark below Lemme 3.10",
+      "role": "Reused symbol in Sec 3.6: (a) ultrametric factorial bound |lambda_0!|_{v0} >= c_16^{lambda_0} holds with exact c_16 = 1/2 (since v_p(n!) <= n/(p-1) <= n); (b) monomial basis weight (D0^flat = 1) aleph((X^{lambda_0})) <= c_16 * D_0 * (log S + (log e)/D) holds with c_16 = 3 (unused for Matveev basis). Note: Sec 3.7 Lemme 3.12 (Siegel lemma) has NO symbolic constant c_i (explicit d*log(d)).",
+      "enters_C0": false
+    },
+    "c_17": {
+      "section": "Sec 4.2.1 (Estimations ultrametriques)",
+      "page": "22-23",
+      "statement_ref": "Lemme 4.6 & Thm 4.7 (Raynaud)",
+      "role": "Uniform Bost-Raynaud formal-size bound chi_H <= c_17. Since G = A^{r+3} and H = ker(phi) are defined over k_0 = Q (ramification index e = 1 < p - 1 for all p >= 3), Raynaud Thm 4.7 forces R_{G,v}(H_hat_v) = 1 for all p nmid 2*disc(H_R), giving chi_H <= sum_{p | 2*disc(H_R)} (log p)/(p - 1) <= 2.20 < 3 = c_17.",
+      "enters_C0": true
+    },
+    "c_18": {
+      "section": "Sec 4.2.1 (Estimations ultrametriques)",
+      "page": 23,
+      "statement_ref": "Remarque 4.9",
+      "role": "Alternative expository constant chi_H <= c_18 * max{1, h(V)}. Since chi_H <= c_17 <= 3 and max{1, h(V)} >= 1, c_18 = c_17 = 3 holds unconditionally.",
+      "enters_C0": false
+    }
+  },
+  "c_15_matveev_verification": {
+    "c_15_universal_all_D": 4,
+    "c_15_exact_D5": 3,
+    "proved_coefficient_D5_50d": "2.4",
+    "proved_coefficient_all_D_50d": "4.0",
+    "max_psi_ratio_L_le_500_50d": "1.0388205776091298930081555627382465269336112084545",
+    "exact_integrality_checks_passed": 656,
+    "max_empirical_ratio_D5_50d": "2.3689457231621535534761242378140609512881335373343",
+    "max_empirical_ratio_D1_50d": "3.6440352464260950471735662934766971516474350925893"
+  },
+  "c_16_notes": {
+    "ultrametric_factorial_c16_exact": "1/2",
+    "monomial_basis_c16_ub": 3,
+    "siegel_lemma_sec37_symbolic_constant": "NONE (Lemme 3.12 is already explicit: sum h_{L2}(v_i) <= h(V) + d log(d))"
+  },
+  "strata_bounds": {
+    "4Theta_P15": {
+      "r4_g14": {
+        "rank_r": 4,
+        "n_factors": 7,
+        "g": 14,
+        "t": 2,
+        "level_L": 4,
+        "projective_dim_Ni": 15,
+        "deg_A": 32,
+        "deg_G0xG_exact_int": "351026165273591808000",
+        "c_8_exact": 2,
+        "c_8_citation": "Lange & Ruppert (1985, Invent. Math. 79), Prop. 2.2-2.3: complete biquadratic addition laws of bidegree (2, 2) for both 4*Theta and 3*Theta.",
+        "c_9_siegel_upper_50d": "29.020789827747485609505252122274491716545059969484",
+        "c_9_siegel_upper_const_50d": "1.1304408885329462787674669438997681638481812673179",
+        "c_9_upper_ceil_int": 30,
+        "c_10_exact_all_d": 32783,
+        "c_10_exact_G_tilde": 16398,
+        "c_10_log10_50d": "4.5156486937076318706906529523427952578253886442716",
+        "c_11_eq16_exact": 65566,
+        "c_11_eq16_log10_50d": "4.8166786893716130659043918470672882845935785257337",
+        "c_11_eff_Prop34_Tge1_ceil_int": "48983921717345155",
+        "c_11_eff_Prop34_Tge1_sq_ceil_int": "2399424586810998319089581401974025",
+        "c_11_eff_Prop34_Tge1_log10_sq_50d": "33.380107104738735619824251685587195309558546028893",
+        "c_11_eff_Prop34_Tge1_argmax": {
+          "lambda_tilde": 13,
+          "dim_G_tilde": 1
+        },
+        "c_11_eff_Prop34_Tge1e6_ceil_int": "251692127152059",
+        "c_11_eff_Prop34_Tge1e6_sq_ceil_int": "63348926870328235302107939481",
+        "c_11_eff_Prop34_Tge1e6_log10_sq_50d": "28.801739262341129168435914712648471213849855540638",
+        "c_12_exact_int": "53045574319944657227559027781556320075776000",
+        "c_12_exact_log10_50d": "43.724649155841425154303800169769028939509805961864",
+        "c_12_k9_k13_buggy_8g_int": "1350850726301769466200906006528000",
+        "c_12_k9_k13_buggy_log10_50d": "33.130607360624396566893938428830930115802162862628",
+        "c_12_bug_oom_gap_50d": "10.594041795217028587409861740938098823707643099236",
+        "c_13_max_ceil_int": "179725396620079005696000",
+        "c_13_max_log10_50d": "23.254609450690703879769555328503503119272894022441",
+        "c_13_argmax": {
+          "case_0": 0,
+          "h": 1,
+          "d_pi": 0,
+          "d_ker": 0
+        },
+        "c_14_min_exact_frac": "1/1",
+        "ratio_2g_c13_over_c14_ceil_int": "392616119763116590576435200",
+        "ratio_2g_c13_over_c14_log10_50d": "26.593968126594740565894349740840276238363803261644",
+        "ratio_2g_c13_over_c14_argmax": {
+          "case_0": 0,
+          "h": 1,
+          "d_pi": 1,
+          "d_ker": 0
+        },
+        "dominance_margin_c12_over_c11_sq_Tge1_oom": "10.3445420511",
+        "dominance_margin_c12_over_2g_c13_c14_oom": "17.1306810292"
+      },
+      "r5_g16": {
+        "rank_r": 5,
+        "n_factors": 8,
+        "g": 16,
+        "t": 2,
+        "level_L": 4,
+        "projective_dim_Ni": 15,
+        "deg_A": 32,
+        "deg_G0xG_exact_int": "1527665871270671548416000",
+        "c_8_exact": 2,
+        "c_8_citation": "Lange & Ruppert (1985, Invent. Math. 79), Prop. 2.2-2.3: complete biquadratic addition laws of bidegree (2, 2) for both 4*Theta and 3*Theta.",
+        "c_9_siegel_upper_50d": "29.020789827747485609505252122274491716545059969484",
+        "c_9_siegel_upper_const_50d": "1.1304408885329462787674669438997681638481812673179",
+        "c_9_upper_ceil_int": 30,
+        "c_10_exact_all_d": 131089,
+        "c_10_exact_G_tilde": 65552,
+        "c_10_log10_50d": "5.1175662505022103493525732088892925920751409707040",
+        "c_11_eq16_exact": 262178,
+        "c_11_eq16_log10_50d": "5.4185962461661915445663121036137856188433308521661",
+        "c_11_eff_Prop34_Tge1_ceil_int": "12350490653564263413",
+        "c_11_eff_Prop34_Tge1_sq_ceil_int": "152534619383778226425491150577250408569",
+        "c_11_eff_Prop34_Tge1_log10_sq_50d": "38.183368422705977173204050976173478998427450970585",
+        "c_11_eff_Prop34_Tge1_argmax": {
+          "lambda_tilde": 15,
+          "dim_G_tilde": 1
+        },
+        "c_11_eff_Prop34_Tge1e6_ceil_int": "28204486649180866",
+        "c_11_eff_Prop34_Tge1e6_sq_ceil_int": "795493067143821714565548780509956",
+        "c_11_eff_Prop34_Tge1e6_log10_sq_50d": "32.900636399049473645668598141789562678161190144677",
+        "c_12_exact_int": "472789687173937455624881948478122198978103607296000",
+        "c_12_exact_log10_50d": "50.674667994835341791905009063862733478112981088069",
+        "c_12_k9_k13_buggy_8g_int": "214999857768788140504003398963560448000",
+        "c_12_k9_k13_buggy_log10_50d": "38.332438172612112788141714380158519380617195948123",
+        "c_12_bug_oom_gap_50d": "12.342229822223229003763294683704214097495785139946",
+        "c_13_max_ceil_int": "3128659704362335331155968000",
+        "c_13_max_log10_50d": "27.495358328708789760447114170076770416962360215487",
+        "c_13_argmax": {
+          "case_0": 0,
+          "h": 1,
+          "d_pi": 0,
+          "d_ker": 0
+        },
+        "c_14_min_exact_frac": "1/1",
+        "ratio_2g_c13_over_c14_ceil_int": "24122334398245883325016178688000",
+        "ratio_2g_c13_over_c14_log10_50d": "31.382419333618196150540505486064814842014020821917",
+        "ratio_2g_c13_over_c14_argmax": {
+          "case_0": 0,
+          "h": 1,
+          "d_pi": 1,
+          "d_ker": 0
+        },
+        "dominance_margin_c12_over_c11_sq_Tge1_oom": "12.4912995721",
+        "dominance_margin_c12_over_2g_c13_c14_oom": "19.2922486612"
+      },
+      "r6_g18": {
+        "rank_r": 6,
+        "n_factors": 9,
+        "g": 18,
+        "t": 2,
+        "level_L": 4,
+        "projective_dim_Ni": 15,
+        "deg_A": 32,
+        "deg_G0xG_exact_int": "8359387647593114712932352000",
+        "c_8_exact": 2,
+        "c_8_citation": "Lange & Ruppert (1985, Invent. Math. 79), Prop. 2.2-2.3: complete biquadratic addition laws of bidegree (2, 2) for both 4*Theta and 3*Theta.",
+        "c_9_siegel_upper_50d": "29.020789827747485609505252122274491716545059969484",
+        "c_9_siegel_upper_const_50d": "1.1304408885329462787674669438997681638481812673179",
+        "c_9_upper_ceil_int": 30,
+        "c_10_exact_all_d": 524307,
+        "c_10_exact_G_tilde": 262162,
+        "c_10_log10_50d": "5.7195856559992075073433928810244481356096645851627",
+        "c_11_eq16_exact": 1048614,
+        "c_11_eq16_log10_50d": "6.0206156516631887025571317757489411623778544666248",
+        "c_11_eff_Prop34_Tge1_ceil_int": "3129645907263036723678",
+        "c_11_eff_Prop34_Tge1_sq_ceil_int": "9794683504848276260368273689895256525847684",
+        "c_11_eff_Prop34_Tge1_log10_sq_50d": "42.990990407220121120465983908077726869964039252154",
+        "c_11_eff_Prop34_Tge1_argmax": {
+          "lambda_tilde": 17,
+          "dim_G_tilde": 1
+        },
+        "c_11_eff_Prop34_Tge1e6_ceil_int": "3176487148424523526",
+        "c_11_eff_Prop34_Tge1e6_sq_ceil_int": "10090070604106160952905507920127472676",
+        "c_11_eff_Prop34_Tge1e6_log10_sq_50d": "37.003894205173127057961329551920317709170731882329",
+        "c_12_exact_int": "5298391384505929230703317037204039009911158659325362176000",
+        "c_12_exact_log10_50d": "57.724144035851194751451220661721781842755406257239",
+        "c_12_k9_k13_buggy_8g_int": "42353251981589113374164637568629699772416000",
+        "c_12_k9_k13_buggy_log10_50d": "43.626886762091459865354331732007361122746169912515",
+        "c_12_bug_oom_gap_50d": "14.097257273759734886096888929714420720009236344724",
+        "c_13_max_ceil_int": "68480103609082795728341827584000",
+        "c_13_max_log10_50d": "31.835564408748811963069675715415381540691076451497",
+        "c_13_argmax": {
+          "case_0": 0,
+          "h": 1,
+          "d_pi": 0,
+          "d_ker": 0
+        },
+        "c_14_min_exact_frac": "1/1",
+        "ratio_2g_c13_over_c14_ceil_int": "1889647187420989516148467373703168000",
+        "ratio_2g_c13_over_c14_log10_50d": "36.276380725411625710594381239423819731335554861883",
+        "ratio_2g_c13_over_c14_argmax": {
+          "case_0": 0,
+          "h": 1,
+          "d_pi": 1,
+          "d_ker": 0
+        },
+        "dominance_margin_c12_over_c11_sq_Tge1_oom": "14.7331536286",
+        "dominance_margin_c12_over_2g_c13_c14_oom": "21.4477633104"
+      }
+    },
+    "3Theta_P8": {
+      "r4_g14": {
+        "rank_r": 4,
+        "n_factors": 7,
+        "g": 14,
+        "t": 2,
+        "level_L": 3,
+        "projective_dim_Ni": 8,
+        "deg_A": 18,
+        "deg_G0xG_exact_int": "6254565964238592000",
+        "c_8_exact": 2,
+        "c_8_citation": "Lange & Ruppert (1985, Invent. Math. 79), Prop. 2.2-2.3: complete biquadratic addition laws of bidegree (2, 2) for both 4*Theta and 3*Theta.",
+        "c_9_siegel_upper_50d": "21.765592370810614207128939091705868787408794977113",
+        "c_9_siegel_upper_const_50d": "1.2597572257018739420896566433334562631874199805510",
+        "c_9_upper_ceil_int": 22,
+        "c_10_exact_all_d": 32783,
+        "c_10_exact_G_tilde": 16398,
+        "c_10_log10_50d": "4.5156486937076318706906529523427952578253886442716",
+        "c_11_eq16_exact": 65566,
+        "c_11_eq16_log10_50d": "4.8166786893716130659043918470672882845935785257337",
+        "c_11_eff_Prop34_Tge1_ceil_int": "48983921717345155",
+        "c_11_eff_Prop34_Tge1_sq_ceil_int": "2399424586810998319089581401974025",
+        "c_11_eff_Prop34_Tge1_log10_sq_50d": "33.380107104738735619824251685587195309558546028893",
+        "c_11_eff_Prop34_Tge1_argmax": {
+          "lambda_tilde": 13,
+          "dim_G_tilde": 1
+        },
+        "c_11_eff_Prop34_Tge1e6_ceil_int": "251692127152059",
+        "c_11_eff_Prop34_Tge1e6_sq_ceil_int": "63348926870328235302107939481",
+        "c_11_eff_Prop34_Tge1e6_log10_sq_50d": "28.801739262341129168435914712648471213849855540638",
+        "c_12_exact_int": "16840870286799243708587916257107378176000",
+        "c_12_exact_log10_50d": "40.226364530809026466595203356340648098094780797325",
+        "c_12_k9_k13_buggy_8g_int": "428867104374493304785993728000",
+        "c_12_k9_k13_buggy_log10_50d": "29.632322735591997879185341615402549274387137698089",
+        "c_12_bug_oom_gap_50d": "10.594041795217028587409861740938098823707643099236",
+        "c_13_max_ceil_int": "5693044931004727296000",
+        "c_13_max_log10_50d": "21.755344611391104442180156694177054187237883237638",
+        "c_13_argmax": {
+          "case_0": 0,
+          "h": 1,
+          "d_pi": 0,
+          "d_ker": 0
+        },
+        "c_14_min_exact_frac": "1/1",
+        "ratio_2g_c13_over_c14_ceil_int": "12436646419944193602355200",
+        "ratio_2g_c13_over_c14_log10_50d": "25.094703287295141128304951106513827306328792476841",
+        "ratio_2g_c13_over_c14_argmax": {
+          "case_0": 0,
+          "h": 1,
+          "d_pi": 1,
+          "d_ker": 0
+        },
+        "dominance_margin_c12_over_c11_sq_Tge1_oom": "6.84625742607",
+        "dominance_margin_c12_over_2g_c13_c14_oom": "15.1316612435"
+      },
+      "r5_g16": {
+        "rank_r": 5,
+        "n_factors": 8,
+        "g": 16,
+        "t": 2,
+        "level_L": 3,
+        "projective_dim_Ni": 8,
+        "deg_A": 18,
+        "deg_G0xG_exact_int": "15311177480456073216000",
+        "c_8_exact": 2,
+        "c_8_citation": "Lange & Ruppert (1985, Invent. Math. 79), Prop. 2.2-2.3: complete biquadratic addition laws of bidegree (2, 2) for both 4*Theta and 3*Theta.",
+        "c_9_siegel_upper_50d": "21.765592370810614207128939091705868787408794977113",
+        "c_9_siegel_upper_const_50d": "1.2597572257018739420896566433334562631874199805510",
+        "c_9_upper_ceil_int": 22,
+        "c_10_exact_all_d": 131089,
+        "c_10_exact_G_tilde": 65552,
+        "c_10_log10_50d": "5.1175662505022103493525732088892925920751409707040",
+        "c_11_eq16_exact": 262178,
+        "c_11_eq16_log10_50d": "5.4185962461661915445663121036137856188433308521661",
+        "c_11_eff_Prop34_Tge1_ceil_int": "12350490653564263413",
+        "c_11_eff_Prop34_Tge1_sq_ceil_int": "152534619383778226425491150577250408569",
+        "c_11_eff_Prop34_Tge1_log10_sq_50d": "38.183368422705977173204050976173478998427450970585",
+        "c_11_eff_Prop34_Tge1_argmax": {
+          "lambda_tilde": 15,
+          "dim_G_tilde": 1
+        },
+        "c_11_eff_Prop34_Tge1e6_ceil_int": "28204486649180866",
+        "c_11_eff_Prop34_Tge1e6_sq_ceil_int": "795493067143821714565548780509956",
+        "c_11_eff_Prop34_Tge1e6_log10_sq_50d": "32.900636399049473645668598141789562678161190144677",
+        "c_12_exact_int": "47492870932321399985613948285003488764624896000",
+        "c_12_exact_log10_50d": "46.676628423369743291666612705658869659352952328596",
+        "c_12_k9_k13_buggy_8g_int": "21597257242465911979531460149248000",
+        "c_12_k9_k13_buggy_log10_50d": "34.334398601146514287903318021954655561857167188650",
+        "c_12_bug_oom_gap_50d": "12.342229822223229003763294683704214097495785139946",
+        "c_13_max_ceil_int": "55746295964398289682432000",
+        "c_13_max_log10_50d": "25.746216016192590416592815763362579996254847633217",
+        "c_13_argmax": {
+          "case_0": 0,
+          "h": 1,
+          "d_pi": 0,
+          "d_ker": 0
+        },
+        "c_14_min_exact_frac": "1/1",
+        "ratio_2g_c13_over_c14_ceil_int": "429810500273271330897395712000",
+        "ratio_2g_c13_over_c14_log10_50d": "29.633277021101996806686207079350624421306508239648",
+        "ratio_2g_c13_over_c14_argmax": {
+          "case_0": 0,
+          "h": 1,
+          "d_pi": 1,
+          "d_ker": 0
+        },
+        "dominance_margin_c12_over_c11_sq_Tge1_oom": "8.49326000066",
+        "dominance_margin_c12_over_2g_c13_c14_oom": "17.0433514023"
+      },
+      "r6_g18": {
+        "rank_r": 6,
+        "n_factors": 9,
+        "g": 18,
+        "t": 2,
+        "level_L": 3,
+        "projective_dim_Ni": 8,
+        "deg_A": 18,
+        "deg_G0xG_exact_int": "47127804284843793358848000",
+        "c_8_exact": 2,
+        "c_8_citation": "Lange & Ruppert (1985, Invent. Math. 79), Prop. 2.2-2.3: complete biquadratic addition laws of bidegree (2, 2) for both 4*Theta and 3*Theta.",
+        "c_9_siegel_upper_50d": "21.765592370810614207128939091705868787408794977113",
+        "c_9_siegel_upper_const_50d": "1.2597572257018739420896566433334562631874199805510",
+        "c_9_upper_ceil_int": 22,
+        "c_10_exact_all_d": 524307,
+        "c_10_exact_G_tilde": 262162,
+        "c_10_log10_50d": "5.7195856559992075073433928810244481356096645851627",
+        "c_11_eq16_exact": 1048614,
+        "c_11_eq16_log10_50d": "6.0206156516631887025571317757489411623778544666248",
+        "c_11_eff_Prop34_Tge1_ceil_int": "3129645907263036723678",
+        "c_11_eff_Prop34_Tge1_sq_ceil_int": "9794683504848276260368273689895256525847684",
+        "c_11_eff_Prop34_Tge1_log10_sq_50d": "42.990990407220121120465983908077726869964039252154",
+        "c_11_eff_Prop34_Tge1_argmax": {
+          "lambda_tilde": 17,
+          "dim_G_tilde": 1
+        },
+        "c_11_eff_Prop34_Tge1e6_ceil_int": "3176487148424523526",
+        "c_11_eff_Prop34_Tge1e6_sq_ceil_int": "10090070604106160952905507920127472676",
+        "c_11_eff_Prop34_Tge1e6_log10_sq_50d": "37.003894205173127057961329551920317709170731882329",
+        "c_12_exact_int": "168402881352597430067389132210069330656977775230976000",
+        "c_12_exact_log10_50d": "53.226349517952396438683024758742435046650373902832",
+        "c_12_k9_k13_buggy_8g_int": "1346146245294279060728206145372553216000",
+        "c_12_k9_k13_buggy_log10_50d": "39.129092244192661552586135829028014326641137558108",
+        "c_12_bug_oom_gap_50d": "14.097257273759734886096888929714420720009236344724",
+        "c_13_max_ceil_int": "686348395913671742570102784000",
+        "c_13_max_log10_50d": "29.836544623016012712950477536313449631311062071761",
+        "c_13_argmax": {
+          "case_0": 0,
+          "h": 1,
+          "d_pi": 0,
+          "d_ker": 0
+        },
+        "c_14_min_exact_frac": "1/1",
+        "ratio_2g_c13_over_c14_ceil_int": "18939169884041427924662844653568000",
+        "ratio_2g_c13_over_c14_log10_50d": "34.277360939678826460475183060321887821955540482147",
+        "ratio_2g_c13_over_c14_argmax": {
+          "case_0": 0,
+          "h": 1,
+          "d_pi": 1,
+          "d_ker": 0
+        },
+        "dominance_margin_c12_over_c11_sq_Tge1_oom": "10.2353591107",
+        "dominance_margin_c12_over_2g_c13_c14_oom": "18.9489885783"
+      }
+    }
+  },
+  "curve_specific_bounds": {
+    "H_3": {
+      "curve": "H_3",
+      "R": "3",
+      "rank_r": 4,
+      "n_factors": 7,
+      "g": 14,
+      "D": 5,
+      "t": 2,
+      "disc_primes": [
+        2,
+        3,
+        5,
+        499
+      ],
+      "stoll_c_f_sharp_50d": "7.76418341386693",
+      "stoll_source": "wave_v150/k7_h3_cert/k7_index1_cert.json",
+      "c_5_stoll_4Theta_50d": "72.05673365546772",
+      "c_5_stoll_3Theta_50d": "64.292550241600790",
+      "c_5_pazuki_universal_50d": "2684431712.1021263891827160014813451205905952237946",
+      "c_17_chi_H_exact_ub_50d": "1.6572879156445965713860989731014569990015462637323",
+      "c_17_prime_terms": {
+        "2": "0.69314718055994530942",
+        "3": "0.54930614433405484570",
+        "5": "0.40235947810852509365",
+        "499": "0.012475112642071322621"
+      },
+      "c_17_certified_int": 3,
+      "c_18_certified_int": 3
+    },
+    "H_{3/2}": {
+      "curve": "H_{3/2}",
+      "R": "3/2",
+      "rank_r": 5,
+      "n_factors": 8,
+      "g": 16,
+      "D": 5,
+      "t": 2,
+      "disc_primes": [
+        2,
+        3,
+        5,
+        20789
+      ],
+      "stoll_c_f_sharp_50d": "4.282290367917972",
+      "stoll_source": "wave_v150/k1_h32_index1/step5_index1_unconditional_certificate.json",
+      "c_5_stoll_4Theta_50d": "58.129161471671888",
+      "c_5_stoll_3Theta_50d": "53.8468711037539160",
+      "c_5_pazuki_universal_50d": "2684433455.1003423964674807671944565321737185886113",
+      "c_17_chi_H_exact_ub_50d": "1.6452910683132644788087874841415760483195198658100",
+      "c_17_prime_terms": {
+        "2": "0.69314718055994530942",
+        "3": "0.54930614433405484570",
+        "5": "0.40235947810852509365",
+        "20789": "0.00047826531073923004374"
+      },
+      "c_17_certified_int": 3,
+      "c_18_certified_int": 3
+    },
+    "H_4": {
+      "curve": "H_4",
+      "R": "4",
+      "rank_r": 5,
+      "n_factors": 8,
+      "g": 16,
+      "D": 5,
+      "t": 2,
+      "disc_primes": [
+        2,
+        3,
+        5,
+        139,
+        349
+      ],
+      "stoll_c_f_sharp_50d": "5.3140748806237725608227022626442748585892985956127",
+      "stoll_source": "wave_v150/k11_h4_kill/step3_h4_index1_cert.py",
+      "c_5_stoll_4Theta_50d": "62.256299522495090243290809050577099434357194382451",
+      "c_5_stoll_3Theta_50d": "56.942224641871317682468106787932824575767895786838",
+      "c_5_pazuki_universal_50d": "2684433216.7477158681267006609401628300689095555882",
+      "c_17_chi_H_exact_ub_50d": "1.6973947798056531781341772069481565267689134891029",
+      "c_17_prime_terms": {
+        "2": "0.69314718055994530942",
+        "3": "0.54930614433405484570",
+        "5": "0.40235947810852509365",
+        "139": "0.035757057486454288096",
+        "349": "0.016824919316673641274"
+      },
+      "c_17_certified_int": 3,
+      "c_18_certified_int": 3
+    },
+    "H_6": {
+      "curve": "H_6",
+      "R": "6",
+      "rank_r": 6,
+      "n_factors": 9,
+      "g": 18,
+      "D": 5,
+      "t": 2,
+      "disc_primes": [
+        2,
+        3,
+        5,
+        7,
+        71,
+        2141
+      ],
+      "stoll_c_f_sharp_50d": "4.571281995769963",
+      "stoll_source": "wave_v150/k2_h6_index1/h6_index1_master_cert.json",
+      "c_5_stoll_4Theta_50d": "59.285127983079852",
+      "c_5_stoll_3Theta_50d": "54.7138459873098890",
+      "c_5_pazuki_universal_50d": "2684435036.3172338151301771025720284150446494485559",
+      "c_17_chi_H_exact_ub_50d": "2.0336102460720669598122295915073749970027138676624",
+      "c_17_prime_terms": {
+        "2": "0.69314718055994530942",
+        "3": "0.54930614433405484570",
+        "5": "0.40235947810852509365",
+        "7": "0.32431835817588555085",
+        "71": "0.060895426814875934590",
+        "2141": "0.0035836580787802256059"
+      },
+      "c_17_certified_int": 3,
+      "c_18_certified_int": 3
+    },
+    "H_{12}": {
+      "curve": "H_{12}",
+      "R": "12",
+      "rank_r": 6,
+      "n_factors": 9,
+      "g": 18,
+      "D": 5,
+      "t": 2,
+      "disc_primes": [
+        2,
+        3,
+        5,
+        11,
+        13,
+        71,
+        401
+      ],
+      "stoll_c_f_sharp_50d": "5.884813",
+      "stoll_source": "wave_v150/k8_h12_kill/k8_h12_stoll_minimal_cert.json",
+      "c_5_stoll_4Theta_50d": "64.539252",
+      "c_5_stoll_3Theta_50d": "58.6544390",
+      "c_5_pazuki_universal_50d": "2684436875.0825173563330622669958126094433806421562",
+      "c_17_chi_H_exact_ub_50d": "2.1742284404539660553974103612405496720870156548845",
+      "c_17_prime_terms": {
+        "2": "0.69314718055994530942",
+        "3": "0.54930614433405484570",
+        "5": "0.40235947810852509365",
+        "11": "0.23978952727983705441",
+        "13": "0.21374577978846139467",
+        "71": "0.060895426814875934590",
+        "401": "0.014984903568266422965"
+      },
+      "c_17_certified_int": 3,
+      "c_18_certified_int": 3
+    }
+  }
+}

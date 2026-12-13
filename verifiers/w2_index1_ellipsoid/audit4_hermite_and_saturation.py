@@ -9,6 +9,7 @@ Script 4: Independent verification of:
   4. Full saturation audit for EVERY prime ell <= floor(I_bound) (especially ell=2!)
   5. Kummer box coverage check: exp(c_f + lambda_0) vs B_K_scanned!
 """
+import os
 import json
 import math
 import numpy as np
@@ -16,6 +17,7 @@ import sympy as sp
 
 BASE = os.environ.get("ERDOS677_DATA_DIR", ".")
 OUT = f"{BASE}/wave_v151/w2_index1_audit"
+os.makedirs(OUT, exist_ok=True)
 
 # ----------------------------------------------------------------------
 # 1. Independent #J(F_p) via direct counting on C(F_p) and C(F_{p^2})

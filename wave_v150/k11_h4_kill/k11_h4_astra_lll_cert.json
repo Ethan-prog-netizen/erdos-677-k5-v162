@@ -1,0 +1,423 @@
+{
+  "wave": "v150",
+  "agent": "Wall-1 Extra Kill Agent K11",
+  "curve": "H_4",
+  "R": 4,
+  "rank": 5,
+  "author": "Ethan Cheung (@Ethan-prog-netizen)",
+  "date": "2026-12-09",
+  "c_inf_up_cert": {
+    "delta_l1_norms": [
+      3163336752,
+      2005300404,
+      6145795812,
+      278536248585
+    ],
+    "max_delta_l1": 278536248585,
+    "c_inf_up_rigorous": 8.784271
+  },
+  "astra_interface": {
+    "R": "4",
+    "y_scale_rel_to_astra": 1.0,
+    "t_lim": 1.3195079107728942,
+    "v_star": 15.761191,
+    "v_min_int": 16,
+    "t_min": 1.317234,
+    "astra_U4": 0.5676,
+    "astra_m4": 8.485,
+    "astra_K0": 0.066895,
+    "astra_K1": 0.088268,
+    "model_K_L2": 0.11075279160815767,
+    "c_k_in_V": 5.317542,
+    "c_k_in_v_ge_16": 5.833093,
+    "c_inf_up_rigorous": 8.784271,
+    "C_h_total_hhat_le_3lnv_plus_Ch": 14.617364
+  },
+  "regulator_R_G": 0.3369507793103704,
+  "U_red": [
+    [
+      1,
+      1,
+      1,
+      0,
+      0
+    ],
+    [
+      2,
+      2,
+      2,
+      1,
+      0
+    ],
+    [
+      -1,
+      0,
+      -1,
+      -1,
+      0
+    ],
+    [
+      -1,
+      -1,
+      -2,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      -1,
+      1
+    ]
+  ],
+  "U_red_inv": [
+    [
+      3,
+      -1,
+      -1,
+      1,
+      0
+    ],
+    [
+      -1,
+      1,
+      1,
+      0,
+      0
+    ],
+    [
+      -1,
+      0,
+      0,
+      -1,
+      0
+    ],
+    [
+      -2,
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      -2,
+      1,
+      0,
+      0,
+      1
+    ]
+  ],
+  "H_red": [
+    [
+      0.35829520842010565,
+      0.07379246339447876,
+      0.13795965699836799,
+      -0.1075060197447999,
+      0.02761640618912453
+    ],
+    [
+      0.07379246339447876,
+      1.1004640034523407,
+      -0.4251626929844833,
+      -0.5522261136133229,
+      -0.2209786926773465
+    ],
+    [
+      0.1379596569983682,
+      -0.4251626929844827,
+      1.2711136690732672,
+      0.5954326955703988,
+      0.4798557202245397
+    ],
+    [
+      -0.1075060197447999,
+      -0.5522261136133229,
+      0.595432695570399,
+      1.3322903175488843,
+      -0.1126649963820594
+    ],
+    [
+      0.02761640618912453,
+      -0.2209786926773465,
+      0.4798557202245398,
+      -0.1126649963820594,
+      1.3041608834363871
+    ]
+  ],
+  "lambda_min_orig": 0.053810249220832836,
+  "lambda_min_H_red": 0.25765371538886717,
+  "max_diag_H_red_inv": 3.267639287858514,
+  "period_shift_cm_sum": 3.1725988765317803,
+  "sheets": {
+    "Plim_neg_Erdos_sheet": {
+      "cascade": [
+        {
+          "label": "Plim_neg_Erdos_sheet step1 (580d, M_0=10^150)",
+          "M_in": "1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "C_exp": 580,
+          "swaps": 8187,
+          "time_s": 4.872,
+          "log10_b1": 165.578,
+          "k_max": 6,
+          "frac_dist": 0.14212673160626094,
+          "log10_ell_lb": 165.151,
+          "log10_L_lb": -414.849,
+          "h_hat_max": 1444.1552,
+          "M_new": 68.6948,
+          "M_new_floor": 68,
+          "success": true
+        },
+        {
+          "label": "Plim_neg_Erdos_sheet step2 (C=10^18)",
+          "M_in": "68",
+          "C_exp": 18,
+          "swaps": 290,
+          "time_s": 0.199,
+          "log10_b1": 5.043,
+          "k_max": 6,
+          "frac_dist": 0.0142730330661357,
+          "log10_ell_lb": 3.432,
+          "log10_L_lb": -14.637,
+          "h_hat_max": 61.871,
+          "M_new": 14.2187,
+          "M_new_floor": 14,
+          "success": true
+        },
+        {
+          "label": "Plim_neg_Erdos_sheet step3 (C=10^13)",
+          "M_in": "14",
+          "C_exp": 13,
+          "swaps": 214,
+          "time_s": 0.153,
+          "log10_b1": 3.571,
+          "k_max": 6,
+          "frac_dist": 0.007041585286980927,
+          "log10_ell_lb": 1.583,
+          "log10_L_lb": null,
+          "h_hat_max": null,
+          "M_new": null,
+          "M_new_floor": null,
+          "success": false
+        },
+        {
+          "label": "Plim_neg_Erdos_sheet step4 (C=10^11)",
+          "M_in": "14",
+          "C_exp": 11,
+          "swaps": 163,
+          "time_s": 0.129,
+          "log10_b1": 3.005,
+          "k_max": 6,
+          "frac_dist": 0.07954083354669603,
+          "log10_ell_lb": 2.207,
+          "log10_L_lb": -9.125,
+          "h_hat_max": 42.8349,
+          "M_new": 11.8308,
+          "M_new_floor": 11,
+          "success": true
+        },
+        {
+          "label": "Plim_neg_Erdos_sheet step5 (C=10^10)",
+          "M_in": "11",
+          "C_exp": 10,
+          "swaps": 149,
+          "time_s": 0.111,
+          "log10_b1": 2.779,
+          "k_max": 6,
+          "frac_dist": 0.07975531481682485,
+          "log10_ell_lb": 1.878,
+          "log10_L_lb": -9.237,
+          "h_hat_max": 43.2209,
+          "M_new": 11.884,
+          "M_new_floor": 11,
+          "success": true
+        },
+        {
+          "label": "Plim_neg_Erdos_sheet step6 (C=10^9)",
+          "M_in": "11",
+          "C_exp": 9,
+          "swaps": 147,
+          "time_s": 0.11,
+          "log10_b1": 2.487,
+          "k_max": 6,
+          "frac_dist": 0.08104943193364153,
+          "log10_ell_lb": 1.581,
+          "log10_L_lb": null,
+          "h_hat_max": null,
+          "M_new": null,
+          "M_new_floor": null,
+          "success": false
+        },
+        {
+          "label": "Plim_neg_Erdos_sheet step7 (C=10^8)",
+          "M_in": "11",
+          "C_exp": 8,
+          "swaps": 109,
+          "time_s": 0.089,
+          "log10_b1": 2.212,
+          "k_max": 6,
+          "frac_dist": 0.4676863336817557,
+          "log10_ell_lb": 1.939,
+          "log10_L_lb": -6.751,
+          "h_hat_max": 34.6345,
+          "M_new": 10.6383,
+          "M_new_floor": 10,
+          "success": true
+        }
+      ],
+      "best": {
+        "label": "Plim_neg_Erdos_sheet step7 (C=10^8)",
+        "M_in": "11",
+        "C_exp": 8,
+        "swaps": 109,
+        "time_s": 0.089,
+        "log10_b1": 2.212,
+        "k_max": 6,
+        "frac_dist": 0.4676863336817557,
+        "log10_ell_lb": 1.939,
+        "log10_L_lb": -6.751,
+        "h_hat_max": 34.6345,
+        "M_new": 10.6383,
+        "M_new_floor": 10,
+        "success": true
+      },
+      "ellipsoid_vol_est": 64015.9
+    },
+    "Plim_pos_control_sheet": {
+      "cascade": [
+        {
+          "label": "Plim_pos_control_sheet step1 (580d, M_0=10^150)",
+          "M_in": "1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "C_exp": 580,
+          "swaps": 8187,
+          "time_s": 5.17,
+          "log10_b1": 165.578,
+          "k_max": 6,
+          "frac_dist": 0.14212673160626094,
+          "log10_ell_lb": 165.151,
+          "log10_L_lb": -414.849,
+          "h_hat_max": 1444.1552,
+          "M_new": 68.6948,
+          "M_new_floor": 68,
+          "success": true
+        },
+        {
+          "label": "Plim_pos_control_sheet step2 (C=10^18)",
+          "M_in": "68",
+          "C_exp": 18,
+          "swaps": 290,
+          "time_s": 0.194,
+          "log10_b1": 5.043,
+          "k_max": 6,
+          "frac_dist": 0.014267773494077214,
+          "log10_ell_lb": 3.432,
+          "log10_L_lb": -14.637,
+          "h_hat_max": 61.8716,
+          "M_new": 14.2188,
+          "M_new_floor": 14,
+          "success": true
+        },
+        {
+          "label": "Plim_pos_control_sheet step3 (C=10^13)",
+          "M_in": "14",
+          "C_exp": 13,
+          "swaps": 214,
+          "time_s": 0.157,
+          "log10_b1": 3.571,
+          "k_max": 6,
+          "frac_dist": 0.006596350492681215,
+          "log10_ell_lb": 1.554,
+          "log10_L_lb": null,
+          "h_hat_max": null,
+          "M_new": null,
+          "M_new_floor": null,
+          "success": false
+        },
+        {
+          "label": "Plim_pos_control_sheet step4 (C=10^11)",
+          "M_in": "14",
+          "C_exp": 11,
+          "swaps": 163,
+          "time_s": 0.112,
+          "log10_b1": 3.005,
+          "k_max": 6,
+          "frac_dist": 0.07970801222246801,
+          "log10_ell_lb": 2.208,
+          "log10_L_lb": -9.123,
+          "h_hat_max": 42.828,
+          "M_new": 11.8299,
+          "M_new_floor": 11,
+          "success": true
+        },
+        {
+          "label": "Plim_pos_control_sheet step5 (C=10^10)",
+          "M_in": "11",
+          "C_exp": 10,
+          "swaps": 149,
+          "time_s": 0.131,
+          "log10_b1": 2.779,
+          "k_max": 6,
+          "frac_dist": 0.08020222149978035,
+          "log10_ell_lb": 1.881,
+          "log10_L_lb": -9.205,
+          "h_hat_max": 43.1092,
+          "M_new": 11.8687,
+          "M_new_floor": 11,
+          "success": true
+        },
+        {
+          "label": "Plim_pos_control_sheet step6 (C=10^9)",
+          "M_in": "11",
+          "C_exp": 9,
+          "swaps": 147,
+          "time_s": 0.115,
+          "log10_b1": 2.487,
+          "k_max": 6,
+          "frac_dist": 0.0844068911702691,
+          "log10_ell_lb": 1.598,
+          "log10_L_lb": null,
+          "h_hat_max": null,
+          "M_new": null,
+          "M_new_floor": null,
+          "success": false
+        },
+        {
+          "label": "Plim_pos_control_sheet step7 (C=10^8)",
+          "M_in": "11",
+          "C_exp": 8,
+          "swaps": 109,
+          "time_s": 0.109,
+          "log10_b1": 2.212,
+          "k_max": 6,
+          "frac_dist": 0.456430363211871,
+          "log10_ell_lb": 1.929,
+          "log10_L_lb": -6.808,
+          "h_hat_max": 34.8317,
+          "M_new": 10.6685,
+          "M_new_floor": 10,
+          "success": true
+        }
+      ],
+      "best": {
+        "label": "Plim_pos_control_sheet step7 (C=10^8)",
+        "M_in": "11",
+        "C_exp": 8,
+        "swaps": 109,
+        "time_s": 0.109,
+        "log10_b1": 2.212,
+        "k_max": 6,
+        "frac_dist": 0.456430363211871,
+        "log10_ell_lb": 1.929,
+        "log10_L_lb": -6.808,
+        "h_hat_max": 34.8317,
+        "M_new": 10.6685,
+        "M_new_floor": 10,
+        "success": true
+      },
+      "ellipsoid_vol_est": 64931.0
+    }
+  },
+  "h_hat_max_both_sheets": 34.8317,
+  "ellipsoid_vol_both_est": 64931.0,
+  "total_runtime_s": 11.79
+}

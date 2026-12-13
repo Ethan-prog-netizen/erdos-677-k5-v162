@@ -8,6 +8,7 @@ Script 5: Independent verification of:
   4. Exact algebraic verification of the negative sheet convention Y = 2*C_R(t)*V^2 + B_R(t) < 0
      for all separated-window solutions with v_orig >= 0 (V >= 3).
 """
+import os
 import json
 import math
 from fractions import Fraction
@@ -15,6 +16,7 @@ import numpy as np
 
 BASE = os.environ.get("ERDOS677_DATA_DIR", ".")
 OUT = f"{BASE}/wave_v151/w2_index1_audit"
+os.makedirs(OUT, exist_ok=True)
 
 def count_fincke_pohst(H, B):
     """

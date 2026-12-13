@@ -1,0 +1,1161 @@
+{
+  "wave": "v150",
+  "agent": "Wall-1 Extra Kill Agent K8",
+  "author": "Ethan Cheung (@Ethan-prog-netizen)",
+  "date": "2026-12-09",
+  "curve": "H_12",
+  "rank": 6,
+  "h_hat_certified_bound": 41.7841,
+  "h_hat_scanned_bound": 42.5,
+  "total_ellipsoid_points": 315057,
+  "half_space_points_scanned": 157529,
+  "pass_p1009": 334,
+  "pass_p1013": 44,
+  "pass_p1019": 44,
+  "cpp_enum_time_s": 5.30001,
+  "mod_p_false_positives": 0,
+  "verified_divisors_count": 44,
+  "unique_affine_t_coords": [
+    "-22",
+    "-106/5",
+    "-2",
+    "-20/11",
+    "-34/21",
+    "-1",
+    "-8/9",
+    "-34/43",
+    "-1/2",
+    "-1/7",
+    "0",
+    "1/2",
+    "1",
+    "15/11",
+    "38/27",
+    "8/5",
+    "129/76",
+    "2",
+    "52/17",
+    "4",
+    "12"
+  ],
+  "separated_window_solutions_found": 0,
+  "verified_points": [
+    {
+      "kind": "identity",
+      "t": null,
+      "y_model": null,
+      "n_red": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "n_orig": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "h_hat": 0.0,
+      "erdos_solutions": []
+    },
+    {
+      "kind": "affine_point",
+      "t": "0",
+      "t_float": 0.0,
+      "y_model": "-36",
+      "n_bal": 1,
+      "n_red": [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "n_orig": [
+        2,
+        2,
+        2,
+        0,
+        0,
+        0
+      ],
+      "h_hat": 2.554555,
+      "erdos_solutions": []
+    },
+    {
+      "kind": "affine_point",
+      "t": "1",
+      "t_float": 1.0,
+      "y_model": "-33",
+      "n_bal": 1,
+      "n_red": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "n_orig": [
+        0,
+        0,
+        -1,
+        0,
+        0,
+        0
+      ],
+      "h_hat": 0.976301,
+      "erdos_solutions": []
+    },
+    {
+      "kind": "affine_point",
+      "t": "-1",
+      "t_float": -1.0,
+      "y_model": "39",
+      "n_bal": 1,
+      "n_red": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "n_orig": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "h_hat": 2.054886,
+      "erdos_solutions": []
+    },
+    {
+      "kind": "affine_point",
+      "t": "2",
+      "t_float": 2.0,
+      "y_model": "60",
+      "n_bal": 1,
+      "n_red": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "n_orig": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "h_hat": 1.834746,
+      "erdos_solutions": []
+    },
+    {
+      "kind": "affine_point",
+      "t": "-22",
+      "t_float": -22.0,
+      "y_model": "-6108",
+      "n_bal": 1,
+      "n_red": [
+        -1,
+        3,
+        1,
+        0,
+        0,
+        0
+      ],
+      "n_orig": [
+        -1,
+        -2,
+        -4,
+        0,
+        1,
+        0
+      ],
+      "h_hat": 6.803149,
+      "erdos_solutions": []
+    },
+    {
+      "kind": "affine_point",
+      "t": "-8/9",
+      "t_float": -0.88888889,
+      "y_model": "9236/243",
+      "n_bal": 0,
+      "n_red": [
+        0,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "n_orig": [
+        0,
+        -2,
+        0,
+        0,
+        2,
+        0
+      ],
+      "h_hat": 5.527183,
+      "erdos_solutions": []
+    },
+    {
+      "kind": "affine_point",
+      "t": "-8/9",
+      "t_float": -0.88888889,
+      "y_model": "-9236/243",
+      "n_bal": 0,
+      "n_red": [
+        -1,
+        -1,
+        -2,
+        1,
+        0,
+        0
+      ],
+      "n_orig": [
+        -1,
+        2,
+        0,
+        0,
+        -2,
+        0
+      ],
+      "h_hat": 8.186586,
+      "erdos_solutions": []
+    },
+    {
+      "kind": "inf_diff",
+      "t": null,
+      "y_model": null,
+      "n_red": [
+        -1,
+        -1,
+        0,
+        1,
+        0,
+        0
+      ],
+      "n_orig": [
+        -1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "h_hat": 3.998172,
+      "erdos_solutions": []
+    },
+    {
+      "kind": "affine_point",
+      "t": "0",
+      "t_float": 0.0,
+      "y_model": "-36",
+      "n_bal": 0,
+      "n_red": [
+        1,
+        -1,
+        0,
+        1,
+        0,
+        0
+      ],
+      "n_orig": [
+        1,
+        2,
+        2,
+        0,
+        0,
+        0
+      ],
+      "h_hat": 2.17381,
+      "erdos_solutions": []
+    },
+    {
+      "kind": "affine_point",
+      "t": "1",
+      "t_float": 1.0,
+      "y_model": "-33",
+      "n_bal": 0,
+      "n_red": [
+        -1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "n_orig": [
+        -1,
+        0,
+        -1,
+        0,
+        0,
+        0
+      ],
+      "h_hat": 2.773454,
+      "erdos_solutions": []
+    },
+    {
+      "kind": "affine_point",
+      "t": "-1",
+      "t_float": -1.0,
+      "y_model": "39",
+      "n_bal": 0,
+      "n_red": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "n_orig": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "h_hat": 1.662581,
+      "erdos_solutions": []
+    },
+    {
+      "kind": "affine_point",
+      "t": "2",
+      "t_float": 2.0,
+      "y_model": "60",
+      "n_bal": 0,
+      "n_red": [
+        0,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "n_orig": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "h_hat": 2.111825,
+      "erdos_solutions": []
+    },
+    {
+      "kind": "affine_point",
+      "t": "-22",
+      "t_float": -22.0,
+      "y_model": "-6108",
+      "n_bal": 0,
+      "n_red": [
+        -2,
+        2,
+        1,
+        1,
+        0,
+        0
+      ],
+      "n_orig": [
+        -2,
+        -2,
+        -4,
+        0,
+        1,
+        0
+      ],
+      "h_hat": 7.057106,
+      "erdos_solutions": []
+    },
+    {
+      "kind": "affine_point",
+      "t": "-106/5",
+      "t_float": -21.2,
+      "y_model": "-94812/125",
+      "n_bal": 1,
+      "n_red": [
+        -2,
+        0,
+        -1,
+        -3,
+        1,
+        0
+      ],
+      "n_orig": [
+        -1,
+        -4,
+        -2,
+        1,
+        0,
+        0
+      ],
+      "h_hat": 11.876205,
+      "erdos_solutions": []
+    },
+    {
+      "kind": "affine_point",
+      "t": "-106/5",
+      "t_float": -21.2,
+      "y_model": "-94812/125",
+      "n_bal": 0,
+      "n_red": [
+        -3,
+        -1,
+        -1,
+        -2,
+        1,
+        0
+      ],
+      "n_orig": [
+        -2,
+        -4,
+        -2,
+        1,
+        0,
+        0
+      ],
+      "h_hat": 8.269511,
+      "erdos_solutions": []
+    },
+    {
+      "kind": "affine_point",
+      "t": "-2",
+      "t_float": -2.0,
+      "y_model": "12",
+      "n_bal": 1,
+      "n_red": [
+        0,
+        0,
+        -1,
+        -1,
+        1,
+        0
+      ],
+      "n_orig": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "h_hat": 2.936798,
+      "erdos_solutions": []
+    },
+    {
+      "kind": "affine_point",
+      "t": "12",
+      "t_float": 12.0,
+      "y_model": "-8580",
+      "n_bal": 1,
+      "n_red": [
+        0,
+        1,
+        0,
+        -1,
+        1,
+        0
+      ],
+      "n_orig": [
+        1,
+        -1,
+        -1,
+        1,
+        1,
+        0
+      ],
+      "h_hat": 4.157194,
+      "erdos_solutions": []
+    },
+    {
+      "kind": "affine_point",
+      "t": "-2",
+      "t_float": -2.0,
+      "y_model": "12",
+      "n_bal": 0,
+      "n_red": [
+        -1,
+        -1,
+        -1,
+        0,
+        1,
+        0
+      ],
+      "n_orig": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "h_hat": 2.16292,
+      "erdos_solutions": []
+    },
+    {
+      "kind": "affine_point",
+      "t": "8/5",
+      "t_float": 1.6,
+      "y_model": "-4524/125",
+      "n_bal": 1,
+      "n_red": [
+        1,
+        -1,
+        0,
+        0,
+        1,
+        0
+      ],
+      "n_orig": [
+        2,
+        1,
+        2,
+        1,
+        1,
+        0
+      ],
+      "h_hat": 2.525014,
+      "erdos_solutions": [
+        {
+          "u_orig": 5,
+          "v_orig": 2,
+          "U_center": 8,
+          "V_center": 5,
+          "gap_u_minus_v": 3,
+          "separated_ge_5": false,
+          "sheet_Y_sign": "-"
+        }
+      ]
+    },
+    {
+      "kind": "affine_point",
+      "t": "12",
+      "t_float": 12.0,
+      "y_model": "-8580",
+      "n_bal": 0,
+      "n_red": [
+        -1,
+        0,
+        0,
+        0,
+        1,
+        0
+      ],
+      "n_orig": [
+        0,
+        -1,
+        -1,
+        1,
+        1,
+        0
+      ],
+      "h_hat": 1.851681,
+      "erdos_solutions": []
+    },
+    {
+      "kind": "affine_point",
+      "t": "8/5",
+      "t_float": 1.6,
+      "y_model": "-4524/125",
+      "n_bal": 0,
+      "n_red": [
+        0,
+        -2,
+        0,
+        1,
+        1,
+        0
+      ],
+      "n_orig": [
+        1,
+        1,
+        2,
+        1,
+        1,
+        0
+      ],
+      "h_hat": 6.037948,
+      "erdos_solutions": [
+        {
+          "u_orig": 5,
+          "v_orig": 2,
+          "U_center": 8,
+          "V_center": 5,
+          "gap_u_minus_v": 3,
+          "separated_ge_5": false,
+          "sheet_Y_sign": "-"
+        }
+      ]
+    },
+    {
+      "kind": "affine_point",
+      "t": "129/76",
+      "t_float": 1.69736842,
+      "y_model": "-17603331/438976",
+      "n_bal": 1,
+      "n_red": [
+        -3,
+        1,
+        -2,
+        -1,
+        2,
+        0
+      ],
+      "n_orig": [
+        -1,
+        -2,
+        -4,
+        2,
+        0,
+        0
+      ],
+      "h_hat": 11.051583,
+      "erdos_solutions": []
+    },
+    {
+      "kind": "affine_point",
+      "t": "129/76",
+      "t_float": 1.69736842,
+      "y_model": "-17603331/438976",
+      "n_bal": 0,
+      "n_red": [
+        -4,
+        0,
+        -2,
+        0,
+        2,
+        0
+      ],
+      "n_orig": [
+        -2,
+        -2,
+        -4,
+        2,
+        0,
+        0
+      ],
+      "h_hat": 13.478878,
+      "erdos_solutions": []
+    },
+    {
+      "kind": "affine_point",
+      "t": "-1/7",
+      "t_float": -0.14285714,
+      "y_model": "-12225/343",
+      "n_bal": 1,
+      "n_red": [
+        -1,
+        1,
+        0,
+        0,
+        -1,
+        1
+      ],
+      "n_orig": [
+        -2,
+        -2,
+        -4,
+        -1,
+        -1,
+        1
+      ],
+      "h_hat": 4.810283,
+      "erdos_solutions": []
+    },
+    {
+      "kind": "affine_point",
+      "t": "-1/7",
+      "t_float": -0.14285714,
+      "y_model": "-12225/343",
+      "n_bal": 0,
+      "n_red": [
+        -2,
+        0,
+        0,
+        1,
+        -1,
+        1
+      ],
+      "n_orig": [
+        -3,
+        -2,
+        -4,
+        -1,
+        -1,
+        1
+      ],
+      "h_hat": 7.714463,
+      "erdos_solutions": []
+    },
+    {
+      "kind": "affine_point",
+      "t": "-34/43",
+      "t_float": -0.79069767,
+      "y_model": "2957460/79507",
+      "n_bal": 1,
+      "n_red": [
+        0,
+        1,
+        -1,
+        -2,
+        0,
+        1
+      ],
+      "n_orig": [
+        0,
+        -2,
+        -3,
+        0,
+        -1,
+        1
+      ],
+      "h_hat": 11.676005,
+      "erdos_solutions": []
+    },
+    {
+      "kind": "affine_point",
+      "t": "-34/43",
+      "t_float": -0.79069767,
+      "y_model": "2957460/79507",
+      "n_bal": 0,
+      "n_red": [
+        -1,
+        0,
+        -1,
+        -1,
+        0,
+        1
+      ],
+      "n_orig": [
+        -1,
+        -2,
+        -3,
+        0,
+        -1,
+        1
+      ],
+      "h_hat": 4.012811,
+      "erdos_solutions": []
+    },
+    {
+      "kind": "affine_point",
+      "t": "-1/2",
+      "t_float": -0.5,
+      "y_model": "285/8",
+      "n_bal": 1,
+      "n_red": [
+        1,
+        -1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "n_orig": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "h_hat": 2.565941,
+      "erdos_solutions": []
+    },
+    {
+      "kind": "affine_point",
+      "t": "4",
+      "t_float": 4.0,
+      "y_model": "-444",
+      "n_bal": 1,
+      "n_red": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "n_orig": [
+        1,
+        0,
+        -2,
+        0,
+        0,
+        1
+      ],
+      "h_hat": 4.783336,
+      "erdos_solutions": []
+    },
+    {
+      "kind": "affine_point",
+      "t": "38/27",
+      "t_float": 1.40740741,
+      "y_model": "209924/6561",
+      "n_bal": 1,
+      "n_red": [
+        -1,
+        0,
+        1,
+        0,
+        0,
+        1
+      ],
+      "n_orig": [
+        -1,
+        -3,
+        -3,
+        0,
+        1,
+        1
+      ],
+      "h_hat": 3.995749,
+      "erdos_solutions": []
+    },
+    {
+      "kind": "affine_point",
+      "t": "-34/21",
+      "t_float": -1.61904762,
+      "y_model": "-40612/1029",
+      "n_bal": 1,
+      "n_red": [
+        3,
+        0,
+        1,
+        0,
+        0,
+        1
+      ],
+      "n_orig": [
+        3,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "h_hat": 8.039188,
+      "erdos_solutions": []
+    },
+    {
+      "kind": "affine_point",
+      "t": "-1/2",
+      "t_float": -0.5,
+      "y_model": "285/8",
+      "n_bal": 0,
+      "n_red": [
+        0,
+        -2,
+        0,
+        1,
+        0,
+        1
+      ],
+      "n_orig": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "h_hat": 4.996444,
+      "erdos_solutions": []
+    },
+    {
+      "kind": "affine_point",
+      "t": "4",
+      "t_float": 4.0,
+      "y_model": "-444",
+      "n_bal": 0,
+      "n_red": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      "n_orig": [
+        0,
+        0,
+        -2,
+        0,
+        0,
+        1
+      ],
+      "h_hat": 2.8118,
+      "erdos_solutions": []
+    },
+    {
+      "kind": "affine_point",
+      "t": "38/27",
+      "t_float": 1.40740741,
+      "y_model": "209924/6561",
+      "n_bal": 0,
+      "n_red": [
+        -2,
+        -1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "n_orig": [
+        -2,
+        -3,
+        -3,
+        0,
+        1,
+        1
+      ],
+      "h_hat": 9.273533,
+      "erdos_solutions": []
+    },
+    {
+      "kind": "affine_point",
+      "t": "-34/21",
+      "t_float": -1.61904762,
+      "y_model": "-40612/1029",
+      "n_bal": 0,
+      "n_red": [
+        2,
+        -1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "n_orig": [
+        2,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "h_hat": 4.559139,
+      "erdos_solutions": []
+    },
+    {
+      "kind": "affine_point",
+      "t": "52/17",
+      "t_float": 3.05882353,
+      "y_model": "1024644/4913",
+      "n_bal": 1,
+      "n_red": [
+        -2,
+        -2,
+        -2,
+        -1,
+        1,
+        1
+      ],
+      "n_orig": [
+        -1,
+        -2,
+        -2,
+        1,
+        -1,
+        1
+      ],
+      "h_hat": 6.105621,
+      "erdos_solutions": []
+    },
+    {
+      "kind": "affine_point",
+      "t": "15/11",
+      "t_float": 1.36363636,
+      "y_model": "42081/1331",
+      "n_bal": 1,
+      "n_red": [
+        1,
+        -1,
+        -2,
+        -1,
+        1,
+        1
+      ],
+      "n_orig": [
+        2,
+        1,
+        0,
+        1,
+        -1,
+        1
+      ],
+      "h_hat": 8.450538,
+      "erdos_solutions": []
+    },
+    {
+      "kind": "affine_point",
+      "t": "1/2",
+      "t_float": 0.5,
+      "y_model": "-291/8",
+      "n_bal": 1,
+      "n_red": [
+        0,
+        0,
+        0,
+        -1,
+        1,
+        1
+      ],
+      "n_orig": [
+        1,
+        -2,
+        -2,
+        1,
+        1,
+        1
+      ],
+      "h_hat": 5.260772,
+      "erdos_solutions": []
+    },
+    {
+      "kind": "affine_point",
+      "t": "52/17",
+      "t_float": 3.05882353,
+      "y_model": "1024644/4913",
+      "n_bal": 0,
+      "n_red": [
+        -3,
+        -3,
+        -2,
+        0,
+        1,
+        1
+      ],
+      "n_orig": [
+        -2,
+        -2,
+        -2,
+        1,
+        -1,
+        1
+      ],
+      "h_hat": 11.864083,
+      "erdos_solutions": []
+    },
+    {
+      "kind": "affine_point",
+      "t": "15/11",
+      "t_float": 1.36363636,
+      "y_model": "42081/1331",
+      "n_bal": 0,
+      "n_red": [
+        0,
+        -2,
+        -2,
+        0,
+        1,
+        1
+      ],
+      "n_orig": [
+        1,
+        1,
+        0,
+        1,
+        -1,
+        1
+      ],
+      "h_hat": 5.439607,
+      "erdos_solutions": []
+    },
+    {
+      "kind": "affine_point",
+      "t": "1/2",
+      "t_float": 0.5,
+      "y_model": "-291/8",
+      "n_bal": 0,
+      "n_red": [
+        -1,
+        -1,
+        0,
+        0,
+        1,
+        1
+      ],
+      "n_orig": [
+        0,
+        -2,
+        -2,
+        1,
+        1,
+        1
+      ],
+      "h_hat": 3.577049,
+      "erdos_solutions": []
+    },
+    {
+      "kind": "affine_point",
+      "t": "-20/11",
+      "t_float": -1.81818182,
+      "y_model": "-43404/1331",
+      "n_bal": 1,
+      "n_red": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "n_orig": [
+        1,
+        0,
+        -2,
+        1,
+        1,
+        1
+      ],
+      "h_hat": 4.518259,
+      "erdos_solutions": []
+    },
+    {
+      "kind": "affine_point",
+      "t": "-20/11",
+      "t_float": -1.81818182,
+      "y_model": "-43404/1331",
+      "n_bal": 0,
+      "n_red": [
+        -1,
+        -1,
+        0,
+        2,
+        1,
+        1
+      ],
+      "n_orig": [
+        0,
+        0,
+        -2,
+        1,
+        1,
+        1
+      ],
+      "h_hat": 10.046268,
+      "erdos_solutions": []
+    }
+  ],
+  "total_runtime_s": 7.447
+}

@@ -10,6 +10,7 @@ Checks:
    Fincke-Pohst ellipsoid scans, and checks whether h_hat_scan strictly exceeds
    max(h_hat_max(pos), h_hat_max(neg))!
 """
+import os
 import json
 import math
 import mpmath as mp

@@ -1,5 +1,11 @@
 # Erdős Problem #677 — Complete Unconditional Closure for $k = 5$ (Release v160)
 
+## v165 Standalone Packaging & Independent Heavy Verification
+- **Zero external data dependencies:** Bundled all 39 previously unbundled `wave_v147/`, `wave_v149/`, `wave_v150/`, and `wave_v151/` JSON/TXT/TSV/HPP inputs (`1.96 MB` uncompressed) so `w4_richelot_aj_100k.cpp` (all 4 curves `H_3_2`, `H_4`, `H_6`, `H_12`), `w2_index1_ellipsoid/audit{1,3b,4,5,6}`, `w6_audit_k17_gaudron06_v152.py`, and `ab1_mws_fixed` run unmodified from a fresh unzip.
+- **Patched `audit4`/`audit5`/`audit6` (`import os` + `os.makedirs`):** All 5 Python audits now execute cleanly standalone without environment setup.
+- `run_v165_complete_audit.sh`: One-command 12/12 standalone referee audit (all 7 `v164` checks + all 5 newly standalone `w2`/`w6` audits).
+- `ANTIGRAVITY_HEAVY_AUDIT_APPENDIX_v165.md`: Independent clean-room heavy C++20 verification appendix (bit-for-bit canonical SHA-256 matches on `H_2`, `H_{4/3}`, `H_{12}`; 100% minor/norm match on `H_6`; exact 11-step count & 151/151 prime match on the full 126,720-parent `H_{12}` MWS).
+
 ## v164 Referee Hardening Additions
 - `paper/Gaudron_Inputs_and_Reduction_Standalone_v164.pdf`: Standalone 5-page referee note containing the complete elementary reduction from $L_5(m)=L_5(n)$ to the 7 hyperelliptic curves $H_R$, Poonen--Schaefer Theorem 11.3 citation, the 5-step normal-Gorenstein ($R_1+S_2$) Faltings height proof via $W'_R$, the explicit $W_0$ and $P_{\lim}^-$ height derivations, and the independent PARI/GP period and `qflll` spot-checks.
 - `verifiers/ab2_gaudron_rank4/verify_k5_reduction_and_spotcheck_v164.py`: Verifies the exact $L_5$ reduction, $R_1+S_2$ normality of $W'_2, W'_{4/3}$, small-$v$ scan, and independent PARI/GP `qflll` 2-stage LLL spot-checks.

@@ -1,0 +1,653 @@
+{
+  "metadata": {
+    "mission": "Wave v150 Wall-1 Extra Kill Agent K9: Explicit Numerical Instantiation of Gaudron (2007, arXiv:math/0410082) Constant C_0",
+    "problem": "Erdos Problem #677 (k = 5, R in {3/2, 3, 4, 6, 12})",
+    "author": "Ethan Cheung (@Ethan-prog-netizen)",
+    "date": "2026-12-09",
+    "primary_references": {
+      "Gaudron_2007": "E. Gaudron, Etude du cas rationnel de la theorie des formes lineaires de logarithmes, J. Number Theory 127(2) (2007), 220-261 (arXiv:math/0410082v2).",
+      "Gaudron_2006": "E. Gaudron, Formes lineaires de logarithmes effectives sur les varietes abeliennes, Ann. Sci. ENS 39(5) (2006), 699-773.",
+      "Bosser_Gaudron_2019": "V. Bosser & E. Gaudron, Logarithmes des points rationnels des varietes abeliennes, Canad. J. Math. 71(2) (2019), 247-298.",
+      "Gaudron_Remond_2014": "E. Gaudron & G. Remond, Theoreme des periodes et degres minimaux d'isogenies, Comment. Math. Helv. 89 (2014), 343-403 (arXiv:1105.1230).",
+      "Pazuki_2012": "F. Pazuki, Theta height and Faltings height, Bull. Soc. Math. France 140(1) (2012), 19-49.",
+      "Philippon_1996": "P. Philippon, Nouveaux lemmes de zeros dans les groupes algebriques commutatifs, Rocky Mountain J. Math. 26 (1996), 1069-1088.",
+      "BLR_Raynaud_1990": "S. Bosch, W. Lutkebohmert & M. Raynaud, Neron Models, Springer (1990), Sec 7.5 Thm 4.",
+      "Waldschmidt_2000": "M. Waldschmidt, Diophantine Approximation on Linear Algebraic Groups, Springer (2000), p. 269."
+    },
+    "structural_inputs_from_K6": {
+      "field_degree_D": 5,
+      "subgroup_avoidance": "Unconditional via End(J(H_R)) = Z and coeff(P_lim) = -1 != 0.",
+      "codimension_t": 2,
+      "abelian_surface_dim_g0": 2
+    }
+  },
+  "embeddings": {
+    "4Theta_P15": {
+      "H_3": {
+        "curve": "H_3",
+        "embedding": "4*Theta in P^15",
+        "deg_A": 32,
+        "rank_r": 4,
+        "n_factors": 7,
+        "G_dim": 14,
+        "codim_t": 2,
+        "field_degree_D": 5,
+        "beta_logB": 8.5,
+        "exponent_C0_total": 353,
+        "constants_breakdown": {
+          "c12_philippon_exact_int": "1350850726301769466200906006528000",
+          "c12_philippon_digits": 34,
+          "log10_c12_philippon": 33.1306,
+          "log10_2g_c13_over_c14_ub": 23.1793,
+          "c15_matveev_ub": 6.0,
+          "c_siegel_exact": 1.0,
+          "pazuki_2012_C1": 8517.39,
+          "pazuki_2012_C2": 1342199910.43,
+          "c9_theta_growth_ub": 22.6693,
+          "log_c8_general_pazuki_ub": 5368880545.29,
+          "c17_bost_raynaud_ub": 34.1769,
+          "log_c21_bad_primes_ub": 96.1138,
+          "log_c23_cauchy_arch_ub": 116.8578,
+          "C0_analytic_floor_general": 107377617198.44,
+          "log10_C0_analytic_floor_general": 11.03,
+          "c12_dominance_over_analytic_orders_of_mag": 22.1
+        },
+        "C0_tight": {
+          "definition": "10 * max(c_12, 8^g * deg(A)^n, C0_analytic_floor_general)",
+          "C0_exact_int": "13508507263017694662009060065280000",
+          "log10_C0": 34.1306,
+          "log10_C_eff": 12069.38,
+          "log10_M0": 6053.08,
+          "lll_step1_digits": 18210,
+          "est_flint_fplll_min": 3.14
+        },
+        "C0_explicit_stoll_height": {
+          "definition": "100 * 2^g * c_12 with certified Stoll height diff",
+          "C0_exact_int": "2213233829972819093423564401095475200000",
+          "log10_C0": 39.345,
+          "log10_C_eff": 13910.07,
+          "log10_M0": 6973.68,
+          "lll_step1_digits": 20972,
+          "est_flint_fplll_min": 4.35
+        },
+        "C0_explicit_pazuki_worstcase": {
+          "definition": "100 * 2^g * c_12 with general Pazuki (2012) C_2(2,4) = 1.345e9 ceiling",
+          "C0_exact_int": "2213233829972819093423564401095475200000",
+          "log10_C0": 39.345,
+          "log10_C_eff": 13963.52,
+          "log10_M0": 7000.42,
+          "lll_step1_digits": 21052,
+          "est_flint_fplll_min": 4.39
+        }
+      },
+      "H_{3/2}": {
+        "curve": "H_{3/2}",
+        "embedding": "4*Theta in P^15",
+        "deg_A": 32,
+        "rank_r": 5,
+        "n_factors": 8,
+        "G_dim": 16,
+        "codim_t": 2,
+        "field_degree_D": 5,
+        "beta_logB": 9.5,
+        "exponent_C0_total": 403,
+        "constants_breakdown": {
+          "c12_philippon_exact_int": "214999857768788140504003398963560448000",
+          "c12_philippon_digits": 39,
+          "log10_c12_philippon": 38.3324,
+          "log10_2g_c13_over_c14_ub": 26.4906,
+          "c15_matveev_ub": 6.0,
+          "c_siegel_exact": 1.0,
+          "pazuki_2012_C1": 8517.39,
+          "pazuki_2012_C2": 1342199910.43,
+          "c9_theta_growth_ub": 22.6693,
+          "log_c8_general_pazuki_ub": 5368882132.92,
+          "c17_bost_raynaud_ub": 37.3958,
+          "log_c21_bad_primes_ub": 106.7748,
+          "log_c23_cauchy_arch_ub": 119.6304,
+          "C0_analytic_floor_general": 107377649394.96,
+          "log10_C0_analytic_floor_general": 11.03,
+          "c12_dominance_over_analytic_orders_of_mag": 27.3
+        },
+        "C0_tight": {
+          "definition": "10 * max(c_12, 8^g * deg(A)^n, C0_analytic_floor_general)",
+          "C0_exact_int": "2149998577687881405040033989635604480000",
+          "log10_C0": 39.3324,
+          "log10_C_eff": 15875.38,
+          "log10_M0": 7958.69,
+          "lll_step1_digits": 27906,
+          "est_flint_fplll_min": 8.33
+        },
+        "C0_explicit_stoll_height": {
+          "definition": "100 * 2^g * c_12 with certified Stoll height diff",
+          "C0_exact_int": "1409023067873529957607036675447589752012800000",
+          "log10_C0": 45.1489,
+          "log10_C_eff": 18219.42,
+          "log10_M0": 9130.99,
+          "lll_step1_digits": 32009,
+          "est_flint_fplll_min": 11.36
+        },
+        "C0_explicit_pazuki_worstcase": {
+          "definition": "100 * 2^g * c_12 with general Pazuki (2012) C_2(2,4) = 1.345e9 ceiling",
+          "C0_exact_int": "1409023067873529957607036675447589752012800000",
+          "log10_C0": 45.1489,
+          "log10_C_eff": 18280.27,
+          "log10_M0": 9161.42,
+          "lll_step1_digits": 32115,
+          "est_flint_fplll_min": 11.45
+        }
+      },
+      "H_4": {
+        "curve": "H_4",
+        "embedding": "4*Theta in P^15",
+        "deg_A": 32,
+        "rank_r": 5,
+        "n_factors": 8,
+        "G_dim": 16,
+        "codim_t": 2,
+        "field_degree_D": 5,
+        "beta_logB": 9.5,
+        "exponent_C0_total": 403,
+        "constants_breakdown": {
+          "c12_philippon_exact_int": "214999857768788140504003398963560448000",
+          "c12_philippon_digits": 39,
+          "log10_c12_philippon": 38.3324,
+          "log10_2g_c13_over_c14_ub": 26.4906,
+          "c15_matveev_ub": 6.0,
+          "c_siegel_exact": 1.0,
+          "pazuki_2012_C1": 8517.39,
+          "pazuki_2012_C2": 1342199910.43,
+          "c9_theta_growth_ub": 22.6693,
+          "log_c8_general_pazuki_ub": 5368882072.51,
+          "c17_bost_raynaud_ub": 37.3958,
+          "log_c21_bad_primes_ub": 106.5757,
+          "log_c23_cauchy_arch_ub": 119.6304,
+          "C0_analytic_floor_general": 107377648182.88,
+          "log10_C0_analytic_floor_general": 11.03,
+          "c12_dominance_over_analytic_orders_of_mag": 27.3
+        },
+        "C0_tight": {
+          "definition": "10 * max(c_12, 8^g * deg(A)^n, C0_analytic_floor_general)",
+          "C0_exact_int": "2149998577687881405040033989635604480000",
+          "log10_C0": 39.3324,
+          "log10_C_eff": 15875.48,
+          "log10_M0": 7958.71,
+          "lll_step1_digits": 27906,
+          "est_flint_fplll_min": 8.33
+        },
+        "C0_explicit_stoll_height": {
+          "definition": "100 * 2^g * c_12 with certified Stoll height diff",
+          "C0_exact_int": "1409023067873529957607036675447589752012800000",
+          "log10_C0": 45.1489,
+          "log10_C_eff": 18219.52,
+          "log10_M0": 9131.02,
+          "lll_step1_digits": 32009,
+          "est_flint_fplll_min": 11.36
+        },
+        "C0_explicit_pazuki_worstcase": {
+          "definition": "100 * 2^g * c_12 with general Pazuki (2012) C_2(2,4) = 1.345e9 ceiling",
+          "C0_exact_int": "1409023067873529957607036675447589752012800000",
+          "log10_C0": 45.1489,
+          "log10_C_eff": 18280.27,
+          "log10_M0": 9161.4,
+          "lll_step1_digits": 32115,
+          "est_flint_fplll_min": 11.45
+        }
+      },
+      "H_6": {
+        "curve": "H_6",
+        "embedding": "4*Theta in P^15",
+        "deg_A": 32,
+        "rank_r": 6,
+        "n_factors": 9,
+        "G_dim": 18,
+        "codim_t": 2,
+        "field_degree_D": 5,
+        "beta_logB": 10.5,
+        "exponent_C0_total": 453,
+        "constants_breakdown": {
+          "c12_philippon_exact_int": "42353251981589113374164637568629699772416000",
+          "c12_philippon_digits": 44,
+          "log10_c12_philippon": 43.6269,
+          "log10_2g_c13_over_c14_ub": 29.802,
+          "c15_matveev_ub": 6.0,
+          "c_siegel_exact": 1.0,
+          "pazuki_2012_C1": 8517.39,
+          "pazuki_2012_C2": 1342199910.43,
+          "c9_theta_growth_ub": 22.6693,
+          "log_c8_general_pazuki_ub": 5368883758.83,
+          "c17_bost_raynaud_ub": 40.6147,
+          "log_c21_bad_primes_ub": 118.2014,
+          "log_c23_cauchy_arch_ub": 122.403,
+          "C0_analytic_floor_general": 107377682372.53,
+          "log10_C0_analytic_floor_general": 11.03,
+          "c12_dominance_over_analytic_orders_of_mag": 32.6
+        },
+        "C0_tight": {
+          "definition": "10 * max(c_12, 8^g * deg(A)^n, C0_analytic_floor_general)",
+          "C0_exact_int": "423532519815891133741646375686296997724160000",
+          "log10_C0": 44.6269,
+          "log10_C_eff": 20243.43,
+          "log10_M0": 10145.3,
+          "lll_step1_digits": 40632,
+          "est_flint_fplll_min": 19.43
+        },
+        "C0_explicit_stoll_height": {
+          "definition": "100 * 2^g * c_12 with certified Stoll height diff",
+          "C0_exact_int": "1110265088746169653635701475079086401714021990400000",
+          "log10_C0": 51.0454,
+          "log10_C_eff": 23151.03,
+          "log10_M0": 11599.41,
+          "lll_step1_digits": 46448,
+          "est_flint_fplll_min": 26.21
+        },
+        "C0_explicit_pazuki_worstcase": {
+          "definition": "100 * 2^g * c_12 with general Pazuki (2012) C_2(2,4) = 1.345e9 ceiling",
+          "C0_exact_int": "1110265088746169653635701475079086401714021990400000",
+          "log10_C0": 51.0454,
+          "log10_C_eff": 23219.36,
+          "log10_M0": 11633.58,
+          "lll_step1_digits": 46585,
+          "est_flint_fplll_min": 26.38
+        }
+      },
+      "H_{12}": {
+        "curve": "H_{12}",
+        "embedding": "4*Theta in P^15",
+        "deg_A": 32,
+        "rank_r": 6,
+        "n_factors": 9,
+        "G_dim": 18,
+        "codim_t": 2,
+        "field_degree_D": 5,
+        "beta_logB": 10.5,
+        "exponent_C0_total": 453,
+        "constants_breakdown": {
+          "c12_philippon_exact_int": "42353251981589113374164637568629699772416000",
+          "c12_philippon_digits": 44,
+          "log10_c12_philippon": 43.6269,
+          "log10_2g_c13_over_c14_ub": 29.802,
+          "c15_matveev_ub": 6.0,
+          "c_siegel_exact": 1.0,
+          "pazuki_2012_C1": 8517.39,
+          "pazuki_2012_C2": 1342199910.43,
+          "c9_theta_growth_ub": 22.6693,
+          "log_c8_general_pazuki_ub": 5368886612.96,
+          "c17_bost_raynaud_ub": 40.6147,
+          "log_c21_bad_primes_ub": 128.1053,
+          "log_c23_cauchy_arch_ub": 122.403,
+          "C0_analytic_floor_general": 107377739653.11,
+          "log10_C0_analytic_floor_general": 11.03,
+          "c12_dominance_over_analytic_orders_of_mag": 32.6
+        },
+        "C0_tight": {
+          "definition": "10 * max(c_12, 8^g * deg(A)^n, C0_analytic_floor_general)",
+          "C0_exact_int": "423532519815891133741646375686296997724160000",
+          "log10_C0": 44.6269,
+          "log10_C_eff": 20243.51,
+          "log10_M0": 10145.26,
+          "lll_step1_digits": 40632,
+          "est_flint_fplll_min": 19.43
+        },
+        "C0_explicit_stoll_height": {
+          "definition": "100 * 2^g * c_12 with certified Stoll height diff",
+          "C0_exact_int": "1110265088746169653635701475079086401714021990400000",
+          "log10_C0": 51.0454,
+          "log10_C_eff": 23151.11,
+          "log10_M0": 11599.37,
+          "lll_step1_digits": 46448,
+          "est_flint_fplll_min": 26.21
+        },
+        "C0_explicit_pazuki_worstcase": {
+          "definition": "100 * 2^g * c_12 with general Pazuki (2012) C_2(2,4) = 1.345e9 ceiling",
+          "C0_exact_int": "1110265088746169653635701475079086401714021990400000",
+          "log10_C0": 51.0454,
+          "log10_C_eff": 23219.36,
+          "log10_M0": 11633.5,
+          "lll_step1_digits": 46585,
+          "est_flint_fplll_min": 26.38
+        }
+      }
+    },
+    "3Theta_P8": {
+      "H_3": {
+        "curve": "H_3",
+        "embedding": "3*Theta in P^8",
+        "deg_A": 18,
+        "rank_r": 4,
+        "n_factors": 7,
+        "G_dim": 14,
+        "codim_t": 2,
+        "field_degree_D": 5,
+        "beta_logB": 8.5,
+        "exponent_C0_total": 353,
+        "constants_breakdown": {
+          "c12_philippon_exact_int": "428867104374493304785993728000",
+          "c12_philippon_digits": 30,
+          "log10_c12_philippon": 29.6323,
+          "log10_2g_c13_over_c14_ub": 21.4302,
+          "c15_matveev_ub": 6.0,
+          "c_siegel_exact": 1.0,
+          "pazuki_2012_C1": 8517.39,
+          "pazuki_2012_C2": 1342199910.43,
+          "c9_theta_growth_ub": 18.4663,
+          "log_c8_general_pazuki_ub": 5368880540.68,
+          "c17_bost_raynaud_ub": 34.1769,
+          "log_c21_bad_primes_ub": 88.0587,
+          "log_c23_cauchy_arch_ub": 99.4706,
+          "C0_analytic_floor_general": 107377616352.37,
+          "log10_C0_analytic_floor_general": 11.03,
+          "c12_dominance_over_analytic_orders_of_mag": 18.6
+        },
+        "C0_tight": {
+          "definition": "10 * max(c_12, 8^g * deg(A)^n, C0_analytic_floor_general)",
+          "C0_exact_int": "4288671043744933047859937280000",
+          "log10_C0": 30.6323,
+          "log10_C_eff": 10834.48,
+          "log10_M0": 5435.43,
+          "lll_step1_digits": 16357,
+          "est_flint_fplll_min": 2.46
+        },
+        "C0_explicit_stoll_height": {
+          "definition": "100 * 2^g * c_12 with certified Stoll height diff",
+          "C0_exact_int": "702655863807169830561372123955200000",
+          "log10_C0": 35.8467,
+          "log10_C_eff": 12675.17,
+          "log10_M0": 6356.07,
+          "lll_step1_digits": 19119,
+          "est_flint_fplll_min": 3.52
+        },
+        "C0_explicit_pazuki_worstcase": {
+          "definition": "100 * 2^g * c_12 with general Pazuki (2012) C_2(2,4) = 1.345e9 ceiling",
+          "C0_exact_int": "702655863807169830561372123955200000",
+          "log10_C0": 35.8467,
+          "log10_C_eff": 12728.63,
+          "log10_M0": 6382.8,
+          "lll_step1_digits": 19199,
+          "est_flint_fplll_min": 3.55
+        }
+      },
+      "H_{3/2}": {
+        "curve": "H_{3/2}",
+        "embedding": "3*Theta in P^8",
+        "deg_A": 18,
+        "rank_r": 5,
+        "n_factors": 8,
+        "G_dim": 16,
+        "codim_t": 2,
+        "field_degree_D": 5,
+        "beta_logB": 9.5,
+        "exponent_C0_total": 403,
+        "constants_breakdown": {
+          "c12_philippon_exact_int": "21597257242465911979531460149248000",
+          "c12_philippon_digits": 35,
+          "log10_c12_philippon": 34.3344,
+          "log10_2g_c13_over_c14_ub": 24.4916,
+          "c15_matveev_ub": 6.0,
+          "c_siegel_exact": 1.0,
+          "pazuki_2012_C1": 8517.39,
+          "pazuki_2012_C2": 1342199910.43,
+          "c9_theta_growth_ub": 18.4663,
+          "log_c8_general_pazuki_ub": 5368882128.31,
+          "c17_bost_raynaud_ub": 37.3958,
+          "log_c21_bad_primes_ub": 97.569,
+          "log_c23_cauchy_arch_ub": 102.2432,
+          "C0_analytic_floor_general": 107377648502.87,
+          "log10_C0_analytic_floor_general": 11.03,
+          "c12_dominance_over_analytic_orders_of_mag": 23.3
+        },
+        "C0_tight": {
+          "definition": "10 * max(c_12, 8^g * deg(A)^n, C0_analytic_floor_general)",
+          "C0_exact_int": "215972572424659119795314601492480000",
+          "log10_C0": 35.3344,
+          "log10_C_eff": 14264.17,
+          "log10_M0": 7152.86,
+          "lll_step1_digits": 25086,
+          "est_flint_fplll_min": 6.54
+        },
+        "C0_explicit_stoll_height": {
+          "definition": "100 * 2^g * c_12 with certified Stoll height diff",
+          "C0_exact_int": "141539785064224600749057377234111692800000",
+          "log10_C0": 41.1509,
+          "log10_C_eff": 16608.21,
+          "log10_M0": 8325.2,
+          "lll_step1_digits": 29189,
+          "est_flint_fplll_min": 9.22
+        },
+        "C0_explicit_pazuki_worstcase": {
+          "definition": "100 * 2^g * c_12 with general Pazuki (2012) C_2(2,4) = 1.345e9 ceiling",
+          "C0_exact_int": "141539785064224600749057377234111692800000",
+          "log10_C0": 41.1509,
+          "log10_C_eff": 16669.06,
+          "log10_M0": 8355.63,
+          "lll_step1_digits": 29295,
+          "est_flint_fplll_min": 9.3
+        }
+      },
+      "H_4": {
+        "curve": "H_4",
+        "embedding": "3*Theta in P^8",
+        "deg_A": 18,
+        "rank_r": 5,
+        "n_factors": 8,
+        "G_dim": 16,
+        "codim_t": 2,
+        "field_degree_D": 5,
+        "beta_logB": 9.5,
+        "exponent_C0_total": 403,
+        "constants_breakdown": {
+          "c12_philippon_exact_int": "21597257242465911979531460149248000",
+          "c12_philippon_digits": 35,
+          "log10_c12_philippon": 34.3344,
+          "log10_2g_c13_over_c14_ub": 24.4916,
+          "c15_matveev_ub": 6.0,
+          "c_siegel_exact": 1.0,
+          "pazuki_2012_C1": 8517.39,
+          "pazuki_2012_C2": 1342199910.43,
+          "c9_theta_growth_ub": 18.4663,
+          "log_c8_general_pazuki_ub": 5368882067.91,
+          "c17_bost_raynaud_ub": 37.3958,
+          "log_c21_bad_primes_ub": 97.3699,
+          "log_c23_cauchy_arch_ub": 102.2432,
+          "C0_analytic_floor_general": 107377647290.78,
+          "log10_C0_analytic_floor_general": 11.03,
+          "c12_dominance_over_analytic_orders_of_mag": 23.3
+        },
+        "C0_tight": {
+          "definition": "10 * max(c_12, 8^g * deg(A)^n, C0_analytic_floor_general)",
+          "C0_exact_int": "215972572424659119795314601492480000",
+          "log10_C0": 35.3344,
+          "log10_C_eff": 14264.27,
+          "log10_M0": 7152.89,
+          "lll_step1_digits": 25086,
+          "est_flint_fplll_min": 6.54
+        },
+        "C0_explicit_stoll_height": {
+          "definition": "100 * 2^g * c_12 with certified Stoll height diff",
+          "C0_exact_int": "141539785064224600749057377234111692800000",
+          "log10_C0": 41.1509,
+          "log10_C_eff": 16608.31,
+          "log10_M0": 8325.22,
+          "lll_step1_digits": 29189,
+          "est_flint_fplll_min": 9.22
+        },
+        "C0_explicit_pazuki_worstcase": {
+          "definition": "100 * 2^g * c_12 with general Pazuki (2012) C_2(2,4) = 1.345e9 ceiling",
+          "C0_exact_int": "141539785064224600749057377234111692800000",
+          "log10_C0": 41.1509,
+          "log10_C_eff": 16669.06,
+          "log10_M0": 8355.6,
+          "lll_step1_digits": 29295,
+          "est_flint_fplll_min": 9.3
+        }
+      },
+      "H_6": {
+        "curve": "H_6",
+        "embedding": "3*Theta in P^8",
+        "deg_A": 18,
+        "rank_r": 6,
+        "n_factors": 9,
+        "G_dim": 18,
+        "codim_t": 2,
+        "field_degree_D": 5,
+        "beta_logB": 10.5,
+        "exponent_C0_total": 453,
+        "constants_breakdown": {
+          "c12_philippon_exact_int": "1346146245294279060728206145372553216000",
+          "c12_philippon_digits": 40,
+          "log10_c12_philippon": 39.1291,
+          "log10_2g_c13_over_c14_ub": 27.5531,
+          "c15_matveev_ub": 6.0,
+          "c_siegel_exact": 1.0,
+          "pazuki_2012_C1": 8517.39,
+          "pazuki_2012_C2": 1342199910.43,
+          "c9_theta_growth_ub": 18.4663,
+          "log_c8_general_pazuki_ub": 5368883754.23,
+          "c17_bost_raynaud_ub": 40.6147,
+          "log_c21_bad_primes_ub": 107.8448,
+          "log_c23_cauchy_arch_ub": 105.0158,
+          "C0_analytic_floor_general": 107377681434.4,
+          "log10_C0_analytic_floor_general": 11.03,
+          "c12_dominance_over_analytic_orders_of_mag": 28.1
+        },
+        "C0_tight": {
+          "definition": "10 * max(c_12, 8^g * deg(A)^n, C0_analytic_floor_general)",
+          "C0_exact_int": "13461462452942790607282061453725532160000",
+          "log10_C0": 40.1291,
+          "log10_C_eff": 18205.93,
+          "log10_M0": 9126.31,
+          "lll_step1_digits": 36556,
+          "est_flint_fplll_min": 15.32
+        },
+        "C0_explicit_stoll_height": {
+          "definition": "100 * 2^g * c_12 with certified Stoll height diff",
+          "C0_exact_int": "35288416132642349009553487177254259025510400000",
+          "log10_C0": 46.5476,
+          "log10_C_eff": 21113.53,
+          "log10_M0": 10580.45,
+          "lll_step1_digits": 42372,
+          "est_flint_fplll_min": 21.34
+        },
+        "C0_explicit_pazuki_worstcase": {
+          "definition": "100 * 2^g * c_12 with general Pazuki (2012) C_2(2,4) = 1.345e9 ceiling",
+          "C0_exact_int": "35288416132642349009553487177254259025510400000",
+          "log10_C0": 46.5476,
+          "log10_C_eff": 21181.86,
+          "log10_M0": 10614.62,
+          "lll_step1_digits": 42509,
+          "est_flint_fplll_min": 21.5
+        }
+      },
+      "H_{12}": {
+        "curve": "H_{12}",
+        "embedding": "3*Theta in P^8",
+        "deg_A": 18,
+        "rank_r": 6,
+        "n_factors": 9,
+        "G_dim": 18,
+        "codim_t": 2,
+        "field_degree_D": 5,
+        "beta_logB": 10.5,
+        "exponent_C0_total": 453,
+        "constants_breakdown": {
+          "c12_philippon_exact_int": "1346146245294279060728206145372553216000",
+          "c12_philippon_digits": 40,
+          "log10_c12_philippon": 39.1291,
+          "log10_2g_c13_over_c14_ub": 27.5531,
+          "c15_matveev_ub": 6.0,
+          "c_siegel_exact": 1.0,
+          "pazuki_2012_C1": 8517.39,
+          "pazuki_2012_C2": 1342199910.43,
+          "c9_theta_growth_ub": 18.4663,
+          "log_c8_general_pazuki_ub": 5368886608.35,
+          "c17_bost_raynaud_ub": 40.6147,
+          "log_c21_bad_primes_ub": 117.7488,
+          "log_c23_cauchy_arch_ub": 105.0158,
+          "C0_analytic_floor_general": 107377738714.99,
+          "log10_C0_analytic_floor_general": 11.03,
+          "c12_dominance_over_analytic_orders_of_mag": 28.1
+        },
+        "C0_tight": {
+          "definition": "10 * max(c_12, 8^g * deg(A)^n, C0_analytic_floor_general)",
+          "C0_exact_int": "13461462452942790607282061453725532160000",
+          "log10_C0": 40.1291,
+          "log10_C_eff": 18206.01,
+          "log10_M0": 9126.27,
+          "lll_step1_digits": 36556,
+          "est_flint_fplll_min": 15.32
+        },
+        "C0_explicit_stoll_height": {
+          "definition": "100 * 2^g * c_12 with certified Stoll height diff",
+          "C0_exact_int": "35288416132642349009553487177254259025510400000",
+          "log10_C0": 46.5476,
+          "log10_C_eff": 21113.61,
+          "log10_M0": 10580.41,
+          "lll_step1_digits": 42372,
+          "est_flint_fplll_min": 21.34
+        },
+        "C0_explicit_pazuki_worstcase": {
+          "definition": "100 * 2^g * c_12 with general Pazuki (2012) C_2(2,4) = 1.345e9 ceiling",
+          "C0_exact_int": "35288416132642349009553487177254259025510400000",
+          "log10_C0": 46.5476,
+          "log10_C_eff": 21181.86,
+          "log10_M0": 10614.54,
+          "lll_step1_digits": 42509,
+          "est_flint_fplll_min": 21.5
+        }
+      }
+    }
+  },
+  "discriminant_factorizations": {
+    "H_3": {
+      "disc_abs": "347588603412480000000",
+      "prime_factors": {
+        "2": 24,
+        "3": 12,
+        "5": 7,
+        "499": 1
+      }
+    },
+    "H_{3/2}": {
+      "disc_abs": "57924003818373120000000",
+      "prime_factors": {
+        "2": 26,
+        "3": 12,
+        "5": 7,
+        "20789": 1
+      }
+    },
+    "H_4": {
+      "disc_abs": "47465453919928320000000",
+      "prime_factors": {
+        "2": 34,
+        "3": 6,
+        "5": 7,
+        "139": 1,
+        "349": 1
+      }
+    },
+    "H_6": {
+      "disc_abs": "20753725598985093120000000",
+      "prime_factors": {
+        "2": 26,
+        "3": 12,
+        "5": 7,
+        "7": 2,
+        "71": 1,
+        "2141": 1
+      }
+    },
+    "H_{12}": {
+      "disc_abs": "415278776007048214609920000000",
+      "prime_factors": {
+        "2": 34,
+        "3": 12,
+        "5": 7,
+        "11": 2,
+        "13": 2,
+        "71": 1,
+        "401": 1
+      }
+    }
+  }
+}

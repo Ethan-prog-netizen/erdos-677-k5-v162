@@ -15,6 +15,7 @@ import sympy as sp
 
 BASE = os.environ.get("ERDOS677_DATA_DIR", ".")
 OUT = f"{BASE}/wave_v151/w2_index1_audit"
+os.makedirs(OUT, exist_ok=True)
 
 # ----------------------------------------------------------------------
 # 1. Independent Cassels-Flynn Kummer surface K(k1,k2,k3,k4) from f(t)
