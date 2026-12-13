@@ -69,9 +69,13 @@ echo "[16/17] Negative-sheet LLL & ellipsoid sign audit (H_{3/2}, H_4, H_6, H_{1
 python3 verifiers/w2_index1_ellipsoid/audit6_negative_sheet_lll.py > /dev/null
 echo "  [PASS] audit6_negative_sheet_lll.py exited 0."
 
-echo "[17/17] 60-digit hostile Gaudron (2006) K17 audit across all 5 higher-rank curves..."
+echo "[17/18] 60-digit hostile Gaudron (2006) K17 audit across all 5 higher-rank curves..."
 python3 verifiers/w6_gaudron_audit/w6_audit_k17_gaudron06_v152.py > /dev/null
 echo "  [PASS] w6_audit_k17_gaudron06_v152.py exited 0."
+
+echo "[18/18] Independent PARI/GP H_2 reproduction (95d intnum AJ vs Richelot AGM + 6D qflll + mod-p torsion)..."
+python3 verifiers/ab5_h2_h43_closure/independent_h2_repro.py > /dev/null
+echo "  [PASS] independent_h2_repro.py exited 0."
 
 if [ "$HEAVY" -eq 1 ]; then
   echo "[HEAVY] Compiling & running H_2 and H_{4/3} 28,000-digit Richelot AGM + 6D exact-GS LLL + 4D box scans..."
@@ -98,5 +102,5 @@ PY
 fi
 
 echo "========================================================================"
-echo "  ALL 17/17 v165.1 STANDALONE REFEREE AUDIT CHECKS PASSED!"
+echo "  ALL 18/18 v165.2 STANDALONE REFEREE AUDIT CHECKS PASSED!"
 echo "========================================================================"

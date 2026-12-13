@@ -1,0 +1,42 @@
+{
+  "H_3_2": {
+    "k_match": "EXACT_MATCH (+1)",
+    "delta_origin": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "cantor_doubles_verified": 5
+  },
+  "H_6": {
+    "k_match": "EXACT_MATCH (+1)",
+    "delta_origin": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "cantor_doubles_verified": 5
+  },
+  "H_4": {
+    "k_match": "EXACT_MATCH (-1)",
+    "delta_origin": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "cantor_doubles_verified": 5
+  },
+  "H_12": {
+    "k_match": "EXACT_MATCH (+1)",
+    "delta_origin": [
+      0,
+      0,
+      0,
+      1
+    ],
+    "cantor_doubles_verified": 5
+  }
+}
