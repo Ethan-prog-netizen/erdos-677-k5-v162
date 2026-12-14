@@ -164,7 +164,7 @@
         "certified": true
       }
     },
-    "elapsed_s": 4.9
+    "elapsed_s": 5.0
   },
   "H_{4/3}": {
     "curve": "H_{4/3}",
@@ -338,6 +338,6 @@
         "certified": true
       }
     },
-    "elapsed_s": 4.74
+    "elapsed_s": 4.96
   }
 }

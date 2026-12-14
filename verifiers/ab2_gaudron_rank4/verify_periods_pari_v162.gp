@@ -137,6 +137,23 @@ verify_curve(name, f, R_val) =
   printf("  Siegel sym_err        = %.3e\n", best_sym);
   if(best_sym > 1e-75, error("Siegel symmetry error too large!"));
 
+  /* Convention & index-4 check:
+   * c12, c56 are purely imaginary A-periods; c23, c45 are B-periods with real parts +/- wR1, +/- wR2.
+   * Thus wR1, wR2 are HALF-PERIODS of (dx/y, x dx/y) spanning Re(Lambda) = Z*wR1 + Z*wR2.
+   * Checking which integer combinations m1*c23 + m2*c45 have imaginary part in Z*c12 + Z*c56
+   * directly determines the true real period lattice Lambda_R = Lambda \cap R^2! */
+  my(re_O1 = max(vecmax(abs(real(best_O1[,1]))), vecmax(abs(real(best_O1[,2])))));
+  if(re_O1 > 1e-80, error("Expected purely imaginary A-periods c12, c56!"));
+  my(idx23 = best_O1^(-1) * (I * imag(c23~)));
+  my(idx45 = best_O1^(-1) * (I * imag(c45~)));
+  my(im_chk = max(vecmax(abs(imag(idx23))), vecmax(abs(imag(idx45)))));
+  if(im_chk > 1e-80, error("Expected real coordinates for imaginary parts of B-periods!"));
+  idx23 = real(idx23); idx45 = real(idx45);
+  my(is_int_vec(v) = max(abs(v[1] - round(v[1])), abs(v[2] - round(v[2]))) < 1e-75);
+  if(!is_int_vec(2*idx23) || !is_int_vec(2*idx45), error("2*wR1 or 2*wR2 not in Lambda_R!"));
+  if(is_int_vec(idx23) || is_int_vec(idx45) || is_int_vec(idx23 + idx45), error("Unexpected index < 4 in Re(Lambda)!"));
+  print("  Full real period lattice Lambda_R = Z*(2*wR1) + Z*(2*wR2) (index 4 in Re(Lambda)) [VERIFIED]");
+
   my(det_im = matdet(imag(best_tau)));
   my(vol_dx_y = abs(matdet(best_O1))^2 * det_im);
   my(vol_dx_2y = vol_dx_y / 16);
@@ -148,6 +165,7 @@ verify_curve(name, f, R_val) =
   printf("  hF_Faltings_ub        = %.30f\n", hF_fal_ub);
   printf("  hF_Deligne_ub         = %.30f\n", hF_del_ub);
 
+  /* Half-periods wR1, wR2 generating Re(Lambda); true full real periods are W1 = 2*wR1, W2 = 2*wR2. */
   my(wR1 = [real(c23[1]), real(c23[2])]);
   my(wR2 = [real(c45[1]), real(c45[2])]);
   if(wR1[1] < 0, wR1 = -wR1);
@@ -156,6 +174,10 @@ verify_curve(name, f, R_val) =
   printf("  wR1[2] = %.65f\n", wR1[2]);
   printf("  wR2[1] = %.65f\n", wR2[1]);
   printf("  wR2[2] = %.65f\n", wR2[2]);
+  printf("  W1_full[1] = %.65f\n", 2*wR1[1]);
+  printf("  W1_full[2] = %.65f\n", 2*wR1[2]);
+  printf("  W2_full[1] = %.65f\n", 2*wR2[1]);
+  printf("  W2_full[2] = %.65f\n", 2*wR2[2]);
 
   my(zinf = real_aj_full(f));
   my(z_inf_diff = -zinf);

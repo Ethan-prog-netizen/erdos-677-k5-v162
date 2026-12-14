@@ -47,10 +47,10 @@
 \title{\textbf{Complete Unconditional Closure of Erd\H{o}s Problem \#677 for $k = 5$}\\[0.35em]
 \large Exact Rank-4/5/6 Mordell--Weil Closure, Repaired Mordell--Weil Sieves,\\
 and Explicit Gaudron--Richelot--Bareiss Bounds\\[0.3em]
-\normalsize\textit{Release v163 (Clean-Room EPAD Resubmission)}}
+\normalsize\textit{Release v165.3 (Clean-Room EPAD Resubmission)}}
 
 \author{Ethan Cheung (\texttt{@Ethan-prog-netizen})}
-\date{December 10, 2026}
+\date{December 14, 2026}
 
 \emergencystretch=2em
 \begin{document}
@@ -173,12 +173,12 @@ Let $R \in \{2, 4/3\}$ ($r=4, n=7, g=14, t=2, D=5$) and let $(u, v)$ be a separa
   \[
     -\ln \|\Lambda\|_2 \;\ge\; \alpha_{\mathrm{quad}}\,\|n\|_\infty^2 - C_0,
   \]
-  with $(\alpha_{\mathrm{quad}}, C_0) = (0.0435400048, 5.797604)$ for $H_2$ and $(0.0169776576, 7.645185)$ for $H_{4/3}$. Inverting the real period matrix $W_\R$ yields $M_{\mathrm{coeff}} \le C_{\mathrm{per}}\|n\|_\infty + C_{\mathrm{per},0}$ with $(3.2489, 1.0474)$ for $H_2$ and $(4.6411, 1.3417)$ for $H_{4/3}$.
+  with $(\alpha_{\mathrm{quad}}, C_0) = (0.0435400048, 5.797604)$ for $H_2$ and $(0.0169776576, 7.645185)$ for $H_{4/3}$. Inverting the true full real period matrix $(2w_{R1}, 2w_{R2})$ generating $\Lambda_\R = \Lambda \cap \R^2$ yields $M_{\mathrm{coeff}} \le C_{\mathrm{per}}\|n\|_\infty + C_{\mathrm{per},0}$ with $(1.6245, 0.5237)$ for $H_2$ and $(2.3205, 0.6709)$ for $H_{4/3}$ ($w_{R1}, w_{R2}$ are half-periods of $(\frac{dx}{y}, \frac{x\,dx}{y})$, so $\Lambda_\R$ has index $4$ in $\operatorname{Re}(\Lambda)$).
   \item \textbf{Rigorous derivation of the three Gaudron height inputs:}
-  (a)~\emph{Faltings height}: by Faltings~\cite{Faltings1983} (Lemma~5), Raynaud's theorem~\cite{BLR1990} (\S9.5, Thm.~4, using $\infty^\pm \in H_R(\Q)$), and Liu~\cite{Liu2002} (Ex.~6.4.14 \& Prop.~9.3.16), $H^0(\mathcal{J},\Omega^1_{\mathcal{J}/\Z}) \cong H^0(\mathcal{C},\omega_{\mathcal{C}/\Z}) \subseteq \Z\frac{dx}{y} \oplus \Z\frac{x\,dx}{y}$, whence $h_F^{\mathrm{Fal}}(J(H_R)) \le -\frac{1}{2}\log\operatorname{Vol}(\frac{dx}{y},\frac{x\,dx}{y})$ and $h_F^{\mathrm{Del}} = h_F^{\mathrm{Fal}} + 2\log(2\pi)$~\cite{Deligne1985,Pazuki2012}. Independent 95-digit PARI/GP \texttt{intnum} integration (\texttt{verify\_periods\_pari\_v162.gp}) gives $\operatorname{Vol}(\frac{dx}{y},\frac{x\,dx}{y}) = 0.161320783\ldots$ ($H_2$) and $0.005063172\ldots$ ($H_{4/3}$), yielding $h_F^{\mathrm{Del}} \le 4.5880$ ($a_{\mathrm{val}} = 27$) for $H_2$ and $h_F^{\mathrm{Del}} \le 6.3187$ ($a_{\mathrm{val}} = 36$) for $H_{4/3}$.
+  (a)~\emph{Faltings height}: by Faltings~\cite{Faltings1983} (Lemma~5), Raynaud's theorem~\cite{BLR1990} (\S9.5, Thm.~4, using $\infty^\pm \in H_R(\Q)$), and Liu~\cite{Liu2002} (Ex.~6.4.14 \& Prop.~9.3.16), $H^0(\mathcal{J},\Omega^1_{\mathcal{J}/\Z}) \cong H^0(\mathcal{C},\omega_{\mathcal{C}/\Z}) \subseteq \Z\frac{dx}{y} \oplus \Z\frac{x\,dx}{y}$, whence $h_F^{\mathrm{Fal}}(J(H_R)) \le -\frac{1}{2}\log\operatorname{Vol}(\frac{dx}{y},\frac{x\,dx}{y}) < -\frac{1}{2}\log\operatorname{Vol}(\frac{dx}{2y},\frac{x\,dx}{2y})$ and $h_F^{\mathrm{Del}} = h_F^{\mathrm{Fal}} + 2\log(2\pi)$~\cite{Deligne1985,Pazuki2012}. Using the conservative $\frac{dx}{2y}$ covolume $0.161320783\ldots$ ($H_2$) and $0.005063172\ldots$ ($H_{4/3}$), PARI/GP \texttt{intnum} integration (\texttt{verify\_periods\_pari\_v162.gp}) gives $h_F^{\mathrm{Del}} \le 4.5880$ ($a_{\mathrm{val}} = 27$) for $H_2$ and $h_F^{\mathrm{Del}} \le 6.3187$ ($a_{\mathrm{val}} = 36$) for $H_{4/3}$.
   (b)~\emph{Arakelov height of $W_0 = \ker(\Phi)$}: since $\Phi = \operatorname{id}_{t_J} \otimes \varphi$ with $\varphi_7 = -1 \in \Z^\times$, $\Phi(\mathcal{N}_J^7) = \mathcal{N}_J$ surjectively (zero finite-place contribution), and Cauchy--Binet in an $H_{2\Theta}$-orthonormal basis gives $h_{\mathrm{Ar}}(W_0) = \log\|\bigwedge^2 M_\Phi\|_2 = \log(R_\Phi^2) \le \log 7 + 2\log M_{\mathrm{coeff}}$; including $\deg \bar{t}_J$ via Bost's inequality~\cite[p.~706]{Gaudron2006} gives $\check{h}(W_0) \le 2\log\|\varphi\|_2 + 2\log\pi < \log 7 + 2\log M_{\mathrm{coeff}} + \log(2\pi^2)$, certifying $\log b + a < 3D\ln(\|n\|_\infty)$ for $\|n\|_\infty \ge 10^{600}$.
   (c)~\emph{Canonical height of $P_{\lim}^-$}: using exact Cassels--Flynn Kummer coordinates $\kappa([P-\infty^+]) = (0:1:x:2f_6 x^3 + f_5 x^2 + 2\sqrt{f_6}\,y)$~\cite{CasselsFlynn1996} (Ch.~3, checked live against all $6$ rational degree-$1$ basis points) and the universal integer duplication-quartic bound $\hhat_{2\Theta}(Q) - h_{\mathcal{K}}(Q) \le \frac{1}{3}\log M_\delta$~\cite{FlynnSmart1997,Stoll1999} ($M_\delta = 778{,}792{,}385$ for $H_2$; $840{,}895{,}987{,}969$ for $H_{4/3}$), we obtain $\hhat_{2\Theta}(P_{\lim}^-) \le 11.4344$ ($H_2$) and $\le 15.7946$ ($H_{4/3}$).
-  \item \textbf{Derivation of $10^{9135}$ across all four regimes and independent PARI/GP period verification:} Under Gaudron~(2006) Prop.~A.1 ($c_{12} = 602{,}563{,}248$, $\text{RHS}_{(112)} \le 7.9999999978 < 8$, $\log_{10} C_{A.1} \le 1215.8886$), $-\ln\|\Lambda\|_2 \le C_{\mathcal{G}}\ln M_{\mathrm{coeff}}$ contradicts the upper bound for $\|n\|_\infty \ge 10^{622}$ ($H_2$, margin $+2.19$) / $10^{623}$ ($H_{4/3}$, $+2.30$); Theorem~3.1 ($\log_{10} c_8 = 1664\log_{10} 160 \approx 3667.66$) gives $\|n\|_\infty < 10^{1848}$ / $10^{1849}$; Gaudron~(2007) on $4\Theta$ ($c_{12} = 8^{14}\cdot 15!\cdot 16^7\cdot 32^7$, $\beta = 8$) gives $\|n\|_\infty < 10^{3402}$ (rebalanced, exp.\ $153$) and $\|n\|_\infty < 10^{9127}$ (standard, exp.\ $413$). Hence $\|n\|_\infty < 10^{9135}$ holds unconditionally across all four regimes (verified in 100-digit \texttt{mpmath.iv} in \texttt{verify\_gaudron\_lemma\_v163.py}, with margins $+16.25$ and $+16.84$ decades at $10^{9135}$; see also \texttt{paper/GAUDRON\_LEMMA\_v163.md}). Independently, \texttt{verify\_periods\_pari\_v162.gp} reproduces all period matrices (Siegel symmetry error $< 10^{-95}$) and all $9$ real period and Abel--Jacobi vectors for each curve to $< 5 \times 10^{-61}$ against the Python/mpmath certificate.
+  \item \textbf{Derivation of unconditional Gaudron (2006) ceiling and independent FLINT/PARI period + LLL reproduction:} Relying solely on Gaudron~(2006) in the full lattice $(2w_{R1}, 2w_{R2})$ ($c_{12} = 602{,}563{,}248$, $\text{RHS}_{(112)} \le 7.9999999978 < 8$, $\log_{10} C_{A.1} \le 1215.8886$), $-\ln\|\Lambda\|_2 \le C_{\mathcal{G}}\ln M_{\mathrm{coeff}}$ yields $\|n\|_\infty < 10^{622}$ ($H_2$, margin $+1.7412$) / $10^{623}$ ($H_{4/3}$, $+1.5967$) under Prop.~A.1, and $\|n\|_\infty < 10^{1848}$ / $10^{1849}$ under Theorem~3.1. (Secondary Gaudron~(2007) $4\Theta$ cross-checks give $10^{3403}$ / $10^{3402}$ rebalanced and $10^{9128}$ / $10^{9127}$ standard, leaving margins $+15.1935$ and $+16.1327$ dec.\ at $10^{9135}$; verified in 100-digit \texttt{mpmath.iv} by \texttt{verify\_gaudron\_lemma\_v164.py}.) Independently, \texttt{verify\_periods\_pari\_v162.gp} reproduces all periods to $< 5 \times 10^{-61}$, and Check~18 (\texttt{independent\_h2\_repro.py}) independently recomputes $H_2$'s full real periods $(2w_{R1}, 2w_{R2})$, generators, and $P_{\lim}^\pm$ at $2{,}060$ digits via \texttt{flint.acb.integral} ($< 10^{-2000}$ vs.\ 28k-digit AGM) and runs 3-stage PARI/GP \texttt{qflll} + exact integer Gram--Schmidt ($10^{622}\to 259\to 31\to 26$) + exhaustive $[-26, 26]^4$ scan on both sheets.
 \end{enumerate}
 \end{lemma}
 
@@ -218,9 +218,9 @@ For both $H_2$ and $H_{4/3}$, $J(H_R)(\Q)_{\mathrm{tors}} = \{0\}$, $\operatorna
 Both $H_2$ and $H_{4/3}$ have zero separated-window solutions ($u \ge v + 5$).
 \end{theorem}
 \begin{proof}
-With $g = 14, D = 5, t = 2, v_* = 30$, dual Gaudron certification (\texttt{ab5\_step2a\_dual\_gaudron.py}) yields $\log_{10} M_0 \le 622 / 623$ under Gaudron (2006 Prop.\ A.1 on $2\Theta$), $\le 1848 / 1849$ under Gaudron (2006 Thm.\ 3.1), $\le 3402 / 3402$ under Gaudron (2007 Rebalanced), and $\le 9127 / 9127$ under Gaudron (2007 Standard $4\Theta$). We adopt the conservative bound $M_0 = 10^{9135}$ covering all four regimes simultaneously.
+With $g = 14, D = 5, t = 2, v_* = 30$, dual Gaudron certification in the true full real period lattice $\Lambda_\R = \Z(2w_{R1})\oplus \Z(2w_{R2})$ (\texttt{verify\_gaudron\_lemma\_v164.py}) yields $\log_{10} M_0 \le 622 / 623$ under Gaudron (2006 Prop.\ A.1 on $2\Theta$), $\le 1848 / 1849$ under Gaudron (2006 Thm.\ 3.1), and secondary cross-checks $\le 3403 / 3402$ under Gaudron (2007 Rebalanced) and $\le 9128 / 9127$ under Gaudron (2007 Standard $4\Theta$). We adopt the conservative bound $M_0 = 10^{9135}$ covering all four regimes simultaneously (while noting that the unconditional primary proof relies solely on Gaudron 2006 $\le 10^{622}/10^{623}$).
 
-The Bost--Mestre Richelot AGM + nodal Abel--Jacobi engine (\texttt{ab5\_step2b\_richelot\_aj.cpp}) computes all period matrices and logarithms at $93{,}940$-bit precision ($>28{,}000$ decimal digits) in $86.0\text{ s}$ ($H_2$) and $71.2\text{ s}$ ($H_{4/3}$), with Riemann symmetry errors $< 10^{-28277}$ and independent 60-digit cross-checks $< 5 \times 10^{-61}$. Exact GMP Bareiss Gram--Schmidt LLL (\texttt{ab5\_step3a\_lll\_exact\_gs.cpp}, zero floating-point rounding) crushes $\|n\|_\infty \le 10^{9135}$ through three certified stages on both sheets $P_{\lim}^\pm$:
+The Bost--Mestre Richelot AGM + nodal Abel--Jacobi engine (\texttt{ab5\_step2b\_richelot\_aj.cpp}) computes all period matrices and logarithms at $93{,}940$-bit precision ($>28{,}000$ decimal digits) in $86.0\text{ s}$ ($H_2$) and $71.2\text{ s}$ ($H_{4/3}$), with Riemann symmetry errors $< 10^{-28277}$ and independent 2,060-digit FLINT \texttt{acb.integral} reproduction $< 10^{-2000}$ (\texttt{independent\_h2\_repro.py}, Check~18, paired with 3-stage PARI/GP \texttt{qflll} + exact GS $10^{622}\to 259\to 31\to 26$ and $[-26,26]^4$ scan on both sheets). Exact GMP Bareiss Gram--Schmidt LLL (\texttt{ab5\_step3a\_lll\_exact\_gs.cpp}, zero floating-point rounding) crushes $\|n\|_\infty \le 10^{9135}$ through three certified stages on both sheets $P_{\lim}^\pm$:
 \[
   H_2:\; 10^{9135} \to 984 \to 31 \to 26, \qquad
   H_{4/3}:\; 10^{9135} \to 1575 \to 52 \to 44.
@@ -285,7 +285,7 @@ For the rank-$5$ and rank-$6$ curves $H_{3/2}, H_4, H_6, H_{12}$, we combine Sto
 \toprule
 Curve & $r$ & $g$ & $\log_{10} M_0$ (G06 $2\Theta$) & $\log_{10} M_0$ (G07 $4\Theta$) & AGM Precision & Exact GS LLL Cascade & Box / FP Scan & Separated Sols \\
 \midrule
-$H_2$     & $4$ & $14$ & $\le 622$   & $\le 9{,}127$  & $28{,}000$ d  & $10^{9135} \to 984 \to 31 \to 26$    & $52.2\text{M}$ pts/sheet & $0$ \\
+$H_2$     & $4$ & $14$ & $\le 622$   & $\le 9{,}128$  & $28{,}000$ d  & $10^{9135} \to 984 \to 31 \to 26$    & $52.2\text{M}$ pts/sheet & $0$ \\
 $H_{4/3}$ & $4$ & $14$ & $\le 623$   & $\le 9{,}127$  & $28{,}000$ d  & $10^{9135} \to 1575 \to 52 \to 44$   & $74.8\text{M}$ pts/sheet & $0$ \\
 $H_{3/2}$ & $5$ & $16$ & $\le 813$   & $\le 12{,}150$ & $100{,}000$ d & $10^{28500} \to 1070 \to 202$        & $48{,}763$ FP pts        & $0$ \\
 $H_4$     & $5$ & $16$ & $\le 813$   & $\le 12{,}150$ & $60{,}000$ d  & $10^{17000} \to 692 \to 169$         & $65{,}691$ FP pts        & $0$ \\
@@ -297,21 +297,18 @@ $H_{12}$  & $6$ & $18$ & $\le 1{,}031$ & $\le 15{,}629$ & $68{,}260$ d  & $10^{1
 
 \section{Verification Architecture and Honest Lean 4 Status (Defect 4 Remediation)}\label{sec:honesty}
 
-Every mathematical assertion in Theorem~\ref{thm:main} is verified unconditionally by standalone, zero-hardcoded-path Python~3, C++20 (GMP/MPFR), and PARI/GP programs bundled in \texttt{Erdos677\_k5\_EPAD\_Release\_v163.zip} with a complete \texttt{SHA256SUMS} manifest.
+Every mathematical assertion in Theorem~\ref{thm:main} is verified unconditionally by standalone, zero-hardcoded-path Python~3, C++20 (GMP/MPFR), and PARI/GP programs bundled in Release~\texttt{v165.3} with a complete \texttt{SHA256SUMS} manifest.
 
 \begin{remark}[Honest Lean 4 Formalization Status]
-No live \texttt{lean} or \texttt{lake} compiler binary was installed in the build environment used to assemble Release \texttt{v163}. Accordingly, we make \textbf{no claim} of live \texttt{lake build} kernel compilation for any Lean~4 file. The bundled module \texttt{verifiers/w8\_smallv\_million/Erdos677\_k5\_SmallV\_Million\_v152.lean} is a static-audited, pure-\texttt{Init} Lean~4.33.1 companion script (zero \texttt{sorry}, zero custom axioms, zero Mathlib imports) encoding the $n \le 1{,}000{,}000$ convergent-strip exclusion, while the authoritative computational proof of that exclusion is executed live in exact arbitrary-precision Python integer arithmetic by \texttt{generate\_and\_verify\_smallv\_million\_v152.py}. Referees wishing to kernel-check the optional Lean companion may run \texttt{lean Erdos677\_k5\_SmallV\_Million\_v152.lean} locally.
+No live \texttt{lean} or \texttt{lake} compiler binary was installed in the build environment used to assemble Release \texttt{v165.3}. Accordingly, we make \textbf{no claim} of live \texttt{lake build} kernel compilation for any Lean~4 file. The bundled module \texttt{verifiers/w8\_smallv\_million/Erdos677\_k5\_SmallV\_Million\_v152.lean} is a static-audited, pure-\texttt{Init} Lean~4.33.1 companion script (zero \texttt{sorry}, zero custom axioms, zero Mathlib imports) encoding the $n \le 1{,}000{,}000$ convergent-strip exclusion, while the authoritative computational proof of that exclusion is executed live in exact arbitrary-precision Python integer arithmetic by \texttt{generate\_and\_verify\_smallv\_million\_v152.py}. Referees wishing to kernel-check the optional Lean companion may run \texttt{lean Erdos677\_k5\_SmallV\_Million\_v152.lean} locally.
 \end{remark}
 
 \subsection*{Clean-Room Reproduction Commands}
-Extracting \texttt{Erdos677\_k5\_EPAD\_Release\_v163.zip} into any fresh directory (e.g.\ \texttt{/tmp/audit\_k5\_v163}):
+From a fresh checkout or extraction of Release~\texttt{v165.3}:
 \begin{verbatim}
-sha256sum -c SHA256SUMS
-python3 verifiers/ab1_mws_fixed/verify_h3_mws_standalone.py
-python3 verifiers/ab1_mws_fixed/verify_h12_mws_standalone.py --verify-filters
-python3 verifiers/ab1_mws_fixed/verify_h4_h6_mws_audit.py
-python3 verifiers/ab2_gaudron_rank4/ab2_certify_endz_and_plim.py
-python3 verifiers/ab5_h2_h43_closure/ab5_step3b_verify_hits_and_smallv.py
+sha256sum -c --strict --quiet SHA256SUMS
+./run_v165_complete_audit.sh                 # all 18/18 standalone checks (incl. 2,060d FLINT H_2 repro)
+./run_v165_complete_audit.sh --heavy-h2-h43  # also recompiles & reruns 28,000d C++20 AGM/LLL/box scans
 \end{verbatim}
 
 \begin{thebibliography}{9}

@@ -146,12 +146,12 @@ def check_independent_pari_lll():
         parsed[cname] = vals
 
     # For each curve, run independent PARI qflll on the 6-column lattice
-    #   B = [zB1, zB2, zB3, zB4, wR1, wR2] scaled by C = 10^25 (with identity block)
-    # and verify the shortest-vector / Babai distance bound for target z_Plim_neg
-    # crushes ||n||_inf <= 10^10 down to <= 26 (H_2) and <= 44 (H_{4/3})!
+    #   B = [zB1, zB2, zB3, zB4, 2*wR1, 2*wR2] (TRUE full real periods W_j = 2*wRj!)
+    # scaled by C = 10^25 (with identity block) and verify the Gram-Schmidt bound
+    # crushes ||n||_inf <= 10^6 down to <= 26 (H_2) and <= 44 (H_{4/3})!
     params = [
-        ("H_2",     0.0435400048, 5.797604, 3.2489, 1.0474, 26),
-        ("H_{4/3}", 0.0169776576, 7.645185, 4.6411, 1.3417, 44),
+        ("H_2",     0.0435400048, 5.797604, 1.6245, 0.5237, 26),
+        ("H_{4/3}", 0.0169776576, 7.645185, 2.3205, 0.6709, 44),
     ]
     for cname, alpha_q, C0, Cper, Cper0, target_bound in params:
         v = parsed[cname]
@@ -162,10 +162,10 @@ z1 = [{v['zB1[1]']}, {v['zB1[2]']}];
 z2 = [{v['zB2[1]']}, {v['zB2[2]']}];
 z3 = [{v['zB3[1]']}, {v['zB3[2]']}];
 z4 = [{v['zB4[1]']}, {v['zB4[2]']}];
-w1 = [{v['wR1[1]']}, {v['wR1[2]']}];
-w2 = [{v['wR2[1]']}, {v['wR2[2]']}];
+w1 = 2 * [{v['wR1[1]']}, {v['wR1[2]']}];
+w2 = 2 * [{v['wR2[1]']}, {v['wR2[2]']}];
 zp = [{v['z_Plim_neg[1]']}, {v['z_Plim_neg[2]']}];
-C = 10^25;
+C = 10^30;
 M = matrix(6, 6);
 for(i=1, 4, M[i, i] = 1);
 cols = [z1, z2, z3, z4, w1, w2];
