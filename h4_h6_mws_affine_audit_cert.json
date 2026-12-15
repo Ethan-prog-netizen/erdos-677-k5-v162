@@ -88,7 +88,7 @@
         "y": 89
       }
     ],
-    "runtime_secs": 3.887,
+    "runtime_secs": 3.941,
     "closure_architecture_in_k5_paper": "Unconditionally closed via W2 I=1 + Dual Gaudron (2006/2007) + W4 60k Exact GMP Bareiss GS LLL + Dual-Sheet Fincke-Pohst + W8 Lean 4.33.1 (NOT pure MWS).",
     "mws_bug_impact": "ZERO impact on k=5 proof (H_4 closure does not rely on MWS), and local allowed-set formula verified 100% 0/0-safe across all 299 good primes <= 2000."
   },
@@ -181,7 +181,7 @@
         "y": 11
       }
     ],
-    "runtime_secs": 3.895,
+    "runtime_secs": 3.875,
     "closure_architecture_in_k5_paper": "Unconditionally closed via W2 I=1 + Dual Gaudron (2006/2007) + K20 68k/W10/W4 Exact GMP Bareiss GS LLL + Dual-Sheet Fincke-Pohst + W8 Lean 4.33.1 (NOT pure MWS; pure MWS crossover audit in wave_v147/stage1_e6/h6_mws_crossover_audit.json shows peak stored cosets 10^16.66 / peak work 10^22.61, making pure MWS computationally infeasible without Gaudron).",
     "mws_bug_impact": "ZERO impact on k=5 proof (H_6 closure does not rely on MWS), and local allowed-set formula verified 100% 0/0-safe across all 298 good primes <= 2000."
   }

@@ -50,7 +50,7 @@
       ],
       "sum_static_cp": 6.0427719078654,
       "sum_dynamic_mu_p": 6.89412333366155,
-      "elapsed_s": 2.04
+      "elapsed_s": 2.01
     },
     "archimedean_cert": {
       "weights": [
@@ -61,7 +61,7 @@
       ],
       "L_certified_lower_bound": 0.05,
       "c_inf_w_upper_bound": 0.9985774245179969,
-      "elapsed_s": 0.4,
+      "elapsed_s": 0.41,
       "stdout": "Face 0: nodes=46738 ok=1\nFace 1: nodes=20964 ok=1\nFace 2: nodes=670 ok=1\nFace 3: nodes=41374 ok=1\nRESULT ok=1 L_target=0.05 total_nodes=109746 pruned_K=23858 certified_D=31143 max_depth=20\nCERTIFIED c_inf_w <= 0.998577424517997"
     },
     "c_f_sharp_w_upper": 7.892700758179547,
@@ -94,7 +94,7 @@
         }
       ],
       "nonzero_pts_below_h_lim": 0,
-      "elapsed_s": 0.19
+      "elapsed_s": 0.18
     },
     "saturated_primes": [
       2,
@@ -164,7 +164,7 @@
       ],
       "sum_static_cp": 10.7038284371375,
       "sum_dynamic_mu_p": 9.00529684437774,
-      "elapsed_s": 1.2
+      "elapsed_s": 1.09
     },
     "archimedean_cert": {
       "weights": [
@@ -175,7 +175,7 @@
       ],
       "L_certified_lower_bound": 0.012,
       "c_inf_w_upper_bound": 1.4742828763980456,
-      "elapsed_s": 0.67,
+      "elapsed_s": 0.65,
       "stdout": "Face 0: nodes=100182 ok=1\nFace 1: nodes=12972 ok=1\nFace 2: nodes=876 ok=1\nFace 3: nodes=77172 ok=1\nRESULT ok=1 L_target=0.012 total_nodes=191202 pruned_K=41496 certified_D=54233 max_depth=32\nCERTIFIED c_inf_w <= 1.47428287639805"
     },
     "c_f_sharp_w_upper": 10.479579720775787,
@@ -208,7 +208,7 @@
         }
       ],
       "nonzero_pts_below_h_lim": 0,
-      "elapsed_s": 2.3
+      "elapsed_s": 2.2
     },
     "saturated_primes": [
       2,
