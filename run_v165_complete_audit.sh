@@ -85,9 +85,13 @@ echo "[20/21] Independent higher-rank proved h_F^Del (normal-Gorenstein W'_R), p
 python3 verifiers/w6_gaudron_audit/independent_higher_rank_flint_audit.py
 echo "  [PASS] independent_higher_rank_flint_audit.py exited 0."
 
-echo "[21/21] Zero-JSON from-scratch H_2 height inputs (h_F^Del, K/delta, K_{L2}, C_h, P_lim^-, H_{4x4}, Sylvester lambda_min, & saturation)..."
+echo "[21/22] Zero-JSON from-scratch H_2 height inputs (h_F^Del, K/delta, K_{L2}, C_h, P_lim^-, H_{4x4}, Sylvester lambda_min, & PARI/GP cross-check)..."
 python3 verifiers/ab2_gaudron_rank4/verify_h2_height_inputs_from_scratch.py
 echo "  [PASS] verify_h2_height_inputs_from_scratch.py exited 0."
+
+echo "[22/22] 100% Standalone Zero-JSON 7-Curve Referee Verifier (H_2, H_{4/3}, H_3, H_{3/2}, H_4, H_6, H_{12} + 5-Attack Hostile Audit)..."
+python3 verifiers/ab2_gaudron_rank4/verify_k5_all7_curves_standalone.py
+echo "  [PASS] verify_k5_all7_curves_standalone.py exited 0."
 
 if [ "$HEAVY" -eq 1 ]; then
   echo "[HEAVY] Compiling & running H_2 and H_{4/3} 28,000-digit Richelot AGM + 6D exact-GS LLL + 4D box scans..."
@@ -114,5 +118,5 @@ PY
 fi
 
 echo "========================================================================"
-echo "  ALL 21/21 v165.5 STANDALONE REFEREE AUDIT CHECKS PASSED!"
+echo "  ALL 22/22 v165.7 STANDALONE REFEREE AUDIT CHECKS PASSED!"
 echo "========================================================================"
