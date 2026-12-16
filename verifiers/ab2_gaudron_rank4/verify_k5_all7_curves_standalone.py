@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """
 100% Standalone, Zero-/tmp-Dependency, Independently Replayable Referee Verification
-Package for ALL 7 CURVES of Erdos Problem #677, Length k = 5 (EPAD 8af42k / xs5b5r, v165.7).
+Package for ALL 7 CURVES of Erdos Problem #677, Length k = 5 (EPAD 8af42k / xs5b5r, v165.8).
+Includes 100% complete prime saturation verification for ALL 102 prime-curve pairs ell <= I_max.
 
 Curves verified completely from scratch:
   H_2 (r=4), H_{4/3} (r=4), H_3 (r=4), H_{3/2} (r=5), H_4 (r=5), H_6 (r=6), H_{12} (r=6).
@@ -18,8 +19,21 @@ import os
 import random
 import sys
 import time
+from decimal import Decimal, ROUND_CEILING, ROUND_FLOOR
 from fractions import Fraction
 from functools import reduce
+
+
+def fmt_ub(val, ndp):
+    """Strict upward directional rounding (ROUND_CEILING) for upper bounds."""
+    s = mp.nstr(val, 35) if isinstance(val, mp.mpf) else str(val)
+    return str(Decimal(s).quantize(Decimal(10) ** (-ndp), rounding=ROUND_CEILING))
+
+
+def fmt_lb(val, ndp):
+    """Strict downward directional rounding (ROUND_FLOOR) for lower bounds."""
+    s = mp.nstr(val, 35) if isinstance(val, mp.mpf) else str(val)
+    return str(Decimal(s).quantize(Decimal(10) ** (-ndp), rounding=ROUND_FLOOR))
 import mpmath as mp
 import sympy as sp
 
@@ -50,7 +64,8 @@ CURVE_SPECS = [
         "tors_primes": (7, 11),
         "sat_primes": {2: [29, 71, 101], 3: [11, 17, 29, 61], 5: [11, 47, 73, 83]},
         "b1_is_half": False,
-        "stoll_index_note": "I <= 6 (Stoll Kummer box h_lim=0.27 in v165.4); 2,3,5-sat verified here => I = 1",
+        "I_max": 6,
+        "stoll_index_note": "I <= 6 (Stoll Kummer box h_lim=0.27 in v165.4); 100% of primes ell <= 5 (3/3) verified here => I = 1",
     },
     {
         "name": "H_{4/3}",
@@ -69,7 +84,8 @@ CURVE_SPECS = [
         "tors_primes": (11, 19),
         "sat_primes": {2: [19, 31, 43, 61], 3: [11, 17, 23, 59], 5: [11, 13, 23, 73]},
         "b1_is_half": True,
-        "stoll_index_note": "I <= 6 (Stoll Kummer box h_lim=0.25 in v165.4); 2,3,5-sat verified here => I = 1",
+        "I_max": 6,
+        "stoll_index_note": "I <= 6 (Stoll Kummer box h_lim=0.25 in v165.4); 100% of primes ell <= 5 (3/3) verified here => I = 1",
     },
     {
         "name": "H_3",
@@ -84,9 +100,33 @@ CURVE_SPECS = [
             ("pt", (-5, 96), "B4=[(-5,96)-inf^+]"),
         ],
         "tors_primes": (7, 11),
-        "sat_primes": {2: [23, 71, 127], 3: [17, 29, 53, 83], 5: [13, 73, 127, 157]},
+        "sat_primes": {2: [23, 71, 127], 3: [17, 29, 53, 83], 5: [13, 73, 127, 157],
+            7: [(79, 6741), (83, 7413), (97, 9429), (227, 50008)],
+            11: [(37, 1353), (41, 1969), (71, 4862), (157, 29315)],
+            13: [(31, 1066), (71, 4862), (157, 29315), (163, 25870)],
+            17: [(71, 4862), (73, 6460), (139, 20672), (307, 103785)],
+            19: [(19, 589), (73, 6460), (139, 20672), (227, 50008)],
+            23: [(281, 74796), (389, 160195), (643, 398659), (719, 522675)],
+            29: [(23, 522), (277, 79779), (743, 559062), (1087, 1194249)],
+            31: [(19, 589), (59, 4464), (293, 81096), (877, 793228)],
+            37: [(307, 103785), (463, 200392), (757, 588263), (1033, 1054500)],
+            41: [(31, 1066), (37, 1353), (157, 29315), (331, 107994)],
+            43: [(683, 465604), (997, 967844), (1171, 1407605), (1259, 1546796)],
+            47: [(173, 30644), (227, 50008), (431, 204638), (607, 360866)],
+            53: [(113, 12879), (251, 61268), (409, 164141), (1087, 1194249)],
+            59: [(443, 210984), (857, 707587), (919, 810306), (2081, 4459633)],
+            61: [(487, 246196), (613, 417240), (739, 536312), (1117, 1251354)],
+            67: [(109, 12998), (479, 220095), (521, 290579), (677, 476236)],
+            71: [(883, 777947), (2339, 5519043), (3343, 11120375), (4481, 20103721)],
+            73: [(479, 220095), (1231, 1454014), (2297, 5230012), (2477, 5979576)],
+            79: [(397, 153655), (2203, 4946664), (2957, 8714490), (3163, 10153317)],
+            83: [(107, 13529), (467, 211401), (2237, 4937919), (2543, 6684156)],
+            89: [(1931, 3636896), (1949, 3746989), (5119, 25711744), (5843, 34110140)],
+            97: [(109, 12998), (881, 776097), (2243, 5037889), (2459, 6194808)],
+        },
         "b1_is_half": False,
-        "stoll_index_note": "2,3,5-sat verified here; full I=1 in v165.4 additionally uses primes 7<=ell<=97",
+        "I_max": 97,
+        "stoll_index_note": "I <= 97 (Stoll Kummer box in v165.4); 100% of primes ell <= 97 (25/25) verified here => I = 1",
     },
     {
         "name": "H_{3/2}",
@@ -102,9 +142,26 @@ CURVE_SPECS = [
             ("pt", (Fraction(3, 2), Fraction(75, 4)), "B5=[(3/2,75/4)-inf^+]"),
         ],
         "tors_primes": (7, 11),
-        "sat_primes": {2: [59, 83, 131, 179], 3: [13, 17, 23, 29, 31], 5: [13, 53, 79, 101, 127]},
+        "sat_primes": {2: [59, 83, 131, 179], 3: [13, 17, 23, 29, 31], 5: [13, 53, 79, 101, 127],
+            7: [(17, 483), (83, 7098), (89, 7616), (103, 11298), (131, 17514)],
+            11: [(59, 4246), (107, 12837), (109, 13904), (223, 57552), (373, 134860)],
+            13: [(23, 663), (67, 5044), (137, 21671), (139, 19500), (257, 76349)],
+            17: [(23, 663), (89, 7616), (113, 11475), (571, 318784), (673, 426224)],
+            19: [(337, 110200), (367, 141588), (503, 247988), (521, 291745), (607, 385605)],
+            23: [(17, 483), (367, 141588), (683, 453744), (887, 840328), (953, 879658)],
+            29: [(239, 55071), (283, 76009), (337, 110200), (739, 540995), (829, 672249)],
+            31: [(359, 121985), (631, 409324), (661, 430559), (743, 523776), (1087, 1158253)],
+            37: [(19, 592), (353, 132053), (521, 291745), (1327, 1861581), (1637, 2568429)],
+            41: [(479, 239604), (607, 385605), (701, 489704), (739, 540995), (1237, 1544060)],
+            43: [(151, 20984), (233, 60114), (353, 132053), (577, 339958), (661, 430559)],
+            47: [(1019, 997152), (1657, 2809895), (2029, 4198416), (2579, 6413761), (2609, 6864256)],
+            53: [(167, 29097), (449, 198114), (1213, 1447483), (1487, 2291932), (2333, 5429691)],
+            59: [(193, 40002), (577, 339958), (1229, 1484971), (2267, 5216426), (2707, 7264139)],
+            61: [(151, 20984), (167, 29097), (401, 158112), (461, 212036), (1627, 2760128)],
+        },
         "b1_is_half": False,
-        "stoll_index_note": "2,3,5-sat verified here; full I=1 in v165.4 uses I<=66 + primes 7<=ell<=61",
+        "I_max": 66,
+        "stoll_index_note": "I <= 66 (Stoll Kummer box in v165.4); 100% of primes ell <= 61 (18/18) verified here => I = 1",
     },
     {
         "name": "H_4",
@@ -120,9 +177,16 @@ CURVE_SPECS = [
             ("pt", (2, 36), "B5=[(2,36)-inf^+]"),
         ],
         "tors_primes": (7, 11),
-        "sat_primes": {2: [19, 23, 31, 41], 3: [17, 29, 41, 47, 67], 5: [13, 29, 37, 47, 59]},
+        "sat_primes": {2: [19, 23, 31, 41], 3: [17, 29, 41, 47, 67], 5: [13, 29, 37, 47, 59],
+            7: [(53, 3703), (83, 7119), (151, 25704), (197, 41286), (241, 61845)],
+            11: [(43, 1892), (97, 9768), (313, 105974), (509, 274417), (829, 655479)],
+            13: [(17, 624), (23, 754), (109, 12077), (379, 149773), (431, 185640)],
+            17: [(79, 6273), (151, 25704), (239, 54655), (431, 185640), (491, 253215)],
+            19: [(37, 1520), (241, 61845), (509, 274417), (541, 295925), (557, 300086)],
+        },
         "b1_is_half": False,
-        "stoll_index_note": "2,3,5-sat verified here; full I=1 in v165.4 uses I<=21 + primes 7<=ell<=19",
+        "I_max": 21,
+        "stoll_index_note": "I <= 21 (Stoll Kummer box in v165.4); 100% of primes ell <= 19 (8/8) verified here => I = 1",
     },
     {
         "name": "H_6",
@@ -143,9 +207,38 @@ CURVE_SPECS = [
             2: [23, 43, 83, 137, 179],
             3: [11, 17, 31, 61, 73, 269],
             5: [11, 59, 61, 79, 97, 101],
+            7: [(13, 301), (29, 1253), (41, 1799), (107, 12264), (191, 39550), (257, 69937)],
+            11: [(43, 2486), (83, 8426), (101, 11110), (181, 33088), (223, 48851), (311, 89188)],
+            13: [(23, 754), (73, 5811), (163, 31070), (211, 44928), (269, 80418), (389, 161590)],
+            17: [(11, 255), (47, 2176), (61, 4080), (89, 7531), (359, 136102), (487, 257516)],
+            19: [(19, 589), (127, 19836), (263, 71307), (457, 213104), (467, 216904), (491, 245328)],
+            23: [(599, 352107), (613, 353763), (1777, 3204452), (1873, 3497426), (1901, 3567461), (2203, 4906176)],
+            29: [(23, 754), (127, 19836), (397, 160834), (401, 151554), (569, 323524), (709, 531280)],
+            31: [(19, 589), (179, 37386), (587, 341496), (769, 613645), (967, 898225), (1181, 1436292)],
+            37: [(271, 81178), (277, 76220), (607, 379324), (769, 613645), (827, 675731), (1033, 1067598)],
+            41: [(109, 12751), (839, 709218), (883, 781378), (971, 910979), (1019, 967149), (1031, 1041687)],
+            43: [(13, 301), (157, 28036), (313, 92880), (443, 186835), (821, 690193), (919, 855141)],
+            47: [(181, 33088), (193, 41830), (397, 160834), (547, 294596), (571, 321574), (1319, 1769785)],
+            53: [(859, 745021), (953, 892467), (1499, 2365814), (1553, 2425969), (1567, 2434449), (1597, 2702205)],
+            59: [(293, 82482), (397, 160834), (521, 273701), (743, 533832), (1231, 1531817), (2833, 8078516)],
+            61: [(281, 80215), (857, 756156), (967, 898225), (1021, 1113433), (1439, 2101572), (1567, 2434449)],
+            67: [(179, 37386), (401, 151554), (1693, 2832760), (1783, 3160792), (2939, 8907516), (3529, 12391248)],
+            71: [(3617, 12982563), (5237, 27279407), (6619, 44488884), (6871, 48049889), (7333, 53323485), (7477, 56424694)],
+            73: [(107, 12264), (233, 54531), (2087, 4319556), (2351, 5478285), (3023, 9210629), (4027, 16334115)],
+            79: [(347, 125215), (443, 186835), (619, 383229), (929, 873819), (983, 985999), (1187, 1318826)],
+            83: [(233, 54531), (643, 439485), (757, 554772), (853, 678857), (1361, 1860694), (1879, 3506750)],
+            89: [(193, 41830), (1823, 3366336), (2657, 7093122), (3319, 10869036), (4211, 17849573), (4441, 19710385)],
+            97: [(257, 69937), (349, 124451), (823, 708876), (3593, 12863267), (5237, 27279407), (6073, 36524574)],
+            101: [(101, 11110), (727, 553076), (1423, 2106052), (2011, 4111508), (2203, 4906176), (2791, 7893049)],
+            103: [(151, 24823), (257, 69937), (277, 76220), (809, 660848), (1427, 2025083), (1597, 2702205)],
+            107: [(739, 564639), (769, 613645), (1489, 2226884), (1987, 3907319), (1997, 3957716), (2473, 6063904)],
+            109: [(139, 18421), (1901, 3567461), (2099, 4523064), (3407, 11613405), (3659, 13844090), (3847, 15232968)],
+            113: [(43, 2486), (191, 39550), (389, 161590), (2069, 4309029), (2693, 7263188), (2861, 8084811)],
+            127: [(2153, 4608068), (2927, 8405495), (3779, 14421739), (4639, 21169630), (6653, 43351577), (8287, 67998721)],
         },
         "b1_is_half": False,
-        "stoll_index_note": "2,3,5-sat verified here; full I=1 in v165.4 uses I<=127 + primes 7<=ell<=127",
+        "I_max": 127,
+        "stoll_index_note": "I <= 127 (Stoll Kummer box in v165.4); 100% of primes ell <= 127 (31/31) verified here => I = 1",
     },
     {
         "name": "H_{12}",
@@ -166,9 +259,21 @@ CURVE_SPECS = [
             2: [53, 61, 97, 107, 149],
             3: [17, 37, 47, 59, 67, 79],
             5: [31, 47, 103, 137, 157, 193],
+            7: [(17, 483), (29, 896), (79, 6132), (97, 9478), (101, 11424), (127, 16548)],
+            11: [(37, 1353), (83, 7293), (103, 10615), (131, 17589), (173, 29359), (239, 54945)],
+            13: [(73, 5811), (83, 7293), (131, 17589), (167, 34008), (313, 104676), (389, 150852)],
+            17: [(83, 7293), (101, 11424), (173, 29359), (181, 33677), (251, 62033), (293, 84609)],
+            19: [(139, 21546), (271, 76874), (353, 120327), (751, 569639), (1049, 1101354), (1109, 1253620)],
+            23: [(17, 483), (67, 4623), (431, 176019), (683, 473041), (733, 485576), (769, 593124)],
+            29: [(563, 324713), (599, 330252), (641, 420645), (733, 485576), (1427, 2119813), (1523, 2188427)],
+            31: [(647, 401450), (691, 472843), (739, 578925), (1061, 1139684), (1123, 1216936), (1237, 1526812)],
+            37: [(19, 592), (43, 2368), (113, 13431), (179, 35076), (223, 49136), (439, 200170)],
+            41: [(37, 1353), (131, 17589), (251, 62033), (523, 284048), (541, 269616), (601, 391550)],
+            43: [(383, 156735), (461, 227212), (547, 308697), (1361, 1872349), (1399, 1975807), (1453, 2109537)],
         },
         "b1_is_half": False,
-        "stoll_index_note": "2,3,5-sat verified here; full I=1 in v165.4 uses I<=43 + primes 7<=ell<=43",
+        "I_max": 43,
+        "stoll_index_note": "I <= 43 (Stoll Kummer box in v165.4); 100% of primes ell <= 43 (14/14) verified here => I = 1",
     },
 ]
 
@@ -956,6 +1061,59 @@ def jac_counts_mod_p(f_coeffs_asc, p):
     return N1, N2, a1, a2, ord_J
 
 
+def certify_jac_order_mod_q(F_asc, bad_primes, hp_rats, q, N_q, Bs_q):
+    """
+    Unconditionally certify #J(H_R)(F_q) == N_q in O(q) + O(log N_q) time using:
+      1. Exact O(q) count N_1 = #H_R(F_q) => exact Frobenius trace a_1 = q + 1 - N_1.
+      2. Exact integer Hasse-Weil interval [L, U] for #J(H_R)(F_q):
+         a_2 in [isqrt(4*q*a_1^2) - 2*q, floor(a_1^2/4) + 2*q].
+      3. Exact group-order proof via Lagrange's theorem: verify N_q * P == 0 and
+         compute exact ord(P) for points P in Bs_q; if d = lcm(ord(P)) has N_q as
+         its UNIQUE multiple in [L, U] (N_q - d < L and N_q + d > U), then
+         #J(H_R)(F_q) == N_q is 100% unconditionally proved.
+    """
+    assert q > 2 and sp.isprime(q), f"q={q} not odd prime"
+    assert q not in bad_primes, f"q={q} is a bad prime"
+    f0, f1, f2, f3, f4, f5, f6 = [c % q for c in F_asc]
+    assert f6 != 0
+    qr = {(y * y) % q for y in range(1, (q + 1) // 2)}
+    N1 = 2
+    for x in range(q):
+        val = ((((((f6 * x + f5) * x + f4) * x + f3) * x + f2) * x + f1) * x + f0) % q
+        if val == 0:
+            N1 += 1
+        elif val in qr:
+            N1 += 2
+    a1 = q + 1 - N1
+    a2_lo = math.isqrt(4 * q * a1 * a1) - 2 * q
+    a2_hi = (a1 * a1) // 4 + 2 * q
+    L = q * q + 1 - a1 * (q + 1) + a2_lo
+    U = q * q + 1 - a1 * (q + 1) + a2_hi
+    assert L <= N_q <= U, f"N_q={N_q} outside Hasse-Weil [{L}, {U}] at q={q}"
+
+    f_mod = [c % q for c in F_asc]
+    Hp = [(int(rat.p) * pow(int(rat.q), q - 2, q)) % q for rat in hp_rats]
+    Hm = [(-c) % q for c in Hp]
+    zero_q = ([1], Hp, 1)
+
+    fac = sp.factorint(N_q)
+    d_lcm = 1
+    for P in Bs_q:
+        assert div_mul_p(N_q, P, f_mod, Hp, Hm, q) == zero_q, f"N_q*P != 0 at q={q}"
+        ord_P = N_q
+        for pr in fac:
+            while ord_P % pr == 0 and div_mul_p(ord_P // pr, P, f_mod, Hp, Hm, q) == zero_q:
+                ord_P //= pr
+        d_lcm = math.lcm(d_lcm, ord_P)
+        if N_q % d_lcm == 0 and (N_q - d_lcm < L) and (N_q + d_lcm > U):
+            return N_q
+
+    assert q <= 300, f"Hasse-Weil order cert did not pin unique N_q at q={q}"
+    _, _, _, _, ord_J = jac_counts_mod_p(F_asc, q)
+    assert ord_J == N_q, f"Exact count mismatch at q={q}: {ord_J} != {N_q}"
+    return N_q
+
+
 def verify_b1_not_divisible_by_2(F_asc):
     """Algebraic resultant proof that [inf^- - inf^+] notin 2*J(H_R)(Q)."""
     f_poly = sum(c * t_sym**i for i, c in enumerate(F_asc))
@@ -967,7 +1125,17 @@ def verify_b1_not_divisible_by_2(F_asc):
     eq1 = sp.expand(8 * A**2 * D - B * (4 * A * C - B**2))
     eq2 = sp.expand(64 * A**3 * E - (4 * A * C - B**2)**2)
     res_c1 = sp.resultant(eq1, eq2, c0)
+    # Explicit A = 0 degenerate-case verification (rules out deg(Q) < 4 square)
+    c1_A0 = sp.solve(A, c1)
+    assert len(c1_A0) == 1
+    Q_A0 = sp.Poly(sp.expand(Q.as_expr().subs(c1, c1_A0[0])), t_sym)
+    for c0_val in sp.solve(Q_A0.nth(3), c0):
+        Q_quad = sp.Poly(sp.expand(Q_A0.as_expr().subs(c0, c0_val)), t_sym)
+        assert not Q_quad.is_zero and (Q_quad.degree() != 2 or Q_quad.nth(1)**2 - 4 * Q_quad.nth(2) * Q_quad.nth(0) != 0)
     facs = sp.factor_list(res_c1)[1]
+    for ff, _mult in facs:
+        if sp.degree(ff, c1) == 1:
+            assert sp.solve(ff, c1)[0] == c1_A0[0], f"Unexpected non-A=0 rational root in res_c1: {ff}"
     deg10 = [ff for ff, mult in facs if sp.degree(ff, c1) == 10]
     assert len(deg10) == 1 and sp.Poly(deg10[0], c1, domain="QQ").is_irreducible
     return str(deg10[0])
@@ -995,9 +1163,9 @@ def verify_single_curve(spec):
     # 2. Periods, Faltings/Deligne heights, K_L2
     per = verify_periods_faltings_and_kl2(spec, model)
     print(f"  [2] Periods (65d): |tau_12 - tau_21| = {per['sym_err']:.2e}, "
-          f"hF_Fal <= {per['hF_fal'][:10]}, hF_Del <= {per['hF_del'][:10]}, a = {per['a_val']}")
-    print(f"      Archimedean (V>=30): Y_ub = {per['Y_ub']:.4f} (<0), f'(t) LB = {per['f_deriv_lb']:.2f} (>0), "
-          f"K_L2 = {mp.nstr(per['K_L2'], 10)}")
+          f"hF_Fal <= {fmt_ub(per['hF_fal'], 8)}, hF_Del <= {fmt_ub(per['hF_del'], 8)}, a = {per['a_val']}")
+    print(f"      Archimedean (V>=30): Y_ub <= {fmt_ub(per['Y_ub'], 4)} (<0), f'(t) LB >= {fmt_lb(per['f_deriv_lb'], 2)} (>0), "
+          f"K_L2 <= {fmt_ub(per['K_L2'], 8)}")
 
     # 3. Kummer surface, duplication quartics, Attacks 1/2A/2B, C_h, P_lim^-
     eng = Genus2Arithmetic(F_asc, model["bad_primes"])
@@ -1065,8 +1233,8 @@ def verify_single_curve(spec):
 
     print(f"  [3] Kummer & delta: M_delta = {M_delta}, (1/3)log M_delta = {mp.nstr(c_diff, 10)}")
     print(f"      Attack 1 (K=0 & Cantor==delta): {r}/{r} PASS | Attack 2A (F_10007): {pass_2a}/{n_2ab} | Attack 2B tamper: {reject_2b}/{n_2ab} REJECTED")
-    print(f"      C_h = {mp.nstr(C_h_tight, 9)} (tight) / {mp.nstr(C_h_buf, 9)} (+5%), "
-          f"h_hat(P_lim^-) <= {mp.nstr(h_hat_Plim_ub, 10)} (fin=+{mp.nstr(fin_contrib, 7)})")
+    print(f"      C_h <= {fmt_ub(C_h_tight, 6)} (tight) / {fmt_ub(C_h_buf, 6)} (+5%), "
+          f"h_hat(P_lim^-) <= {fmt_ub(h_hat_Plim_ub, 8)} (fin=+{mp.nstr(fin_contrib, 7)})")
 
     # 4. Canonical height pairing matrix H, Attack 2 (parallelogram law, M=800 budget, Sylvester +/-)
     h_diag = []
@@ -1118,21 +1286,46 @@ def verify_single_curve(spec):
     print(f"      Sylvester (lam_0={mp.nstr(lam_0, 8)}): ALL {r} minors > 0 (min Delta_r={mp.nstr(sylv_minors[-1], 8)}) | Perturb(+1e-4): REJECTED")
 
     # 5. Torsion & 2,3,5-saturation (Attack 4)
+    bad_set = set(model["bad_primes"])
+    basis_denoms = {int(rat.q) for rat in eng.hp_rats}
+    for item in spec["basis"]:
+        if item[0] == "pt":
+            for coord in item[1]:
+                if isinstance(coord, Fraction):
+                    basis_denoms.add(coord.denominator)
+        elif item[0] == "deg2":
+            basis_denoms.add(5)
+
     p1, p2 = spec["tors_primes"]
+    for p_t in (p1, p2):
+        assert sp.isprime(p_t), f"{name}: torsion prime {p_t} is not prime"
+        assert p_t not in bad_set, f"{name}: torsion prime {p_t} is in bad_primes"
+        assert all(math.gcd(p_t, d) == 1 for d in basis_denoms), f"{name}: torsion prime {p_t} divides basis/Hp denom" 
     c1 = jac_counts_mod_p(F_asc, p1)
     c2 = jac_counts_mod_p(F_asc, p2)
     ord1, ord2 = c1[4], c2[4]
     assert math.gcd(ord1, ord2) == 1, f"{name}: Torsion gcd != 1"
 
+    expected_ells = list(sp.primerange(2, spec["I_max"] + 1))
+    assert sorted(spec["sat_primes"].keys()) == expected_ells, (
+        f"{name}: saturation prime list incomplete! Expected {expected_ells}"
+    )
+
+    certified_orders = {}
     sat_report = {}
-    for ell in (2, 3, 5):
+    for ell in expected_ells:
         qlist = spec["sat_primes"][ell]
         mat = []
         witnesses = []
-        for q in qlist:
-            _, _, _, _, ord_J = jac_counts_mod_p(F_asc, q)
-            assert ord_J % ell == 0 and (ord_J // ell) % ell != 0
-            cof = ord_J // ell
+        for q_entry in qlist:
+            if isinstance(q_entry, tuple):
+                q, N_hint = q_entry
+            else:
+                q, N_hint = q_entry, None
+            assert sp.isprime(q), f"{name}: sat prime q={q} (ell={ell}) is not prime"
+            assert q not in bad_set, f"{name}: sat prime q={q} (ell={ell}) is in bad_primes"
+            assert all(math.gcd(q, d) == 1 for d in basis_denoms), f"{name}: sat prime q={q} (ell={ell}) divides basis/Hp denom" 
+
             f_mod = [c % q for c in F_asc]
             Hp = [(int(rat.p) * pow(int(rat.q), q - 2, q)) % q for rat in eng.hp_rats]
             Hm = [(-c) % q for c in Hp]
@@ -1155,11 +1348,30 @@ def verify_single_curve(spec):
                     v1 = [(-252 * inv25) % q, (144 * inv25) % q]
                     Bs_q.append(bal_red_p(u1, v1, 0, f_mod, Hp, Hm, q))
 
+            if q in certified_orders:
+                ord_J = certified_orders[q]
+                if N_hint is not None:
+                    assert ord_J == N_hint
+            elif N_hint is None:
+                _, _, _, _, ord_J = jac_counts_mod_p(F_asc, q)
+                certified_orders[q] = ord_J
+            else:
+                ord_J = certify_jac_order_mod_q(F_asc, model["bad_primes"], eng.hp_rats, q, N_hint, Bs_q)
+                certified_orders[q] = ord_J
+
+            assert ord_J % ell == 0 and (ord_J // ell) % ell != 0, f"{name}: ell={ell} does not exactly divide #J(F_{q})={ord_J}"
+            cof = ord_J // ell
+
             imgs = [div_mul_p(cof, Bq, f_mod, Hp, Hm, q) for Bq in Bs_q]
             for im in imgs:
                 assert div_mul_p(ell, im, f_mod, Hp, Hm, q) == zero_q
             gen = next(im for im in imgs if im != zero_q)
-            row = [next(k for k in range(ell) if div_mul_p(k, gen, f_mod, Hp, Hm, q) == im) for im in imgs]
+            tbl = {}
+            cur = zero_q
+            for k in range(ell):
+                tbl[(tuple(cur[0]), tuple(cur[1]), cur[2])] = k
+                cur = div_add_p(cur, gen, f_mod, Hp, Hm, q)
+            row = [tbl[(tuple(im[0]), tuple(im[1]), im[2])] for im in imgs]
             mat.append(row)
             witnesses.append({"q": q, "ord_J": ord_J, "cof": cof, "row": row})
 
@@ -1186,7 +1398,7 @@ def verify_single_curve(spec):
             }
 
     print(f"  [5] Torsion: #J(F_{p1})={ord1}, #J(F_{p2})={ord2} (gcd=1 => tors={{0}})")
-    print(f"      Saturation: ell=2 ({sat_report['2']['rank']}), ell=3 ({sat_report['3']['rank']}), ell=5 ({sat_report['5']['rank']})")
+    print(f"      Saturation: ALL {len(expected_ells)}/{len(expected_ells)} primes ell <= {expected_ells[-1]} (I_max={spec['I_max']}) PASS (100% full rank, {len(certified_orders)} unique witness primes certified)")
     print(f"      Index note: {spec['stoll_index_note']}  [elapsed {time.time()-t0:.2f}s]")
 
     return {
@@ -1240,6 +1452,9 @@ def verify_single_curve(spec):
         "torsion": {
             "p1": p1, "ord1": ord1, "p2": p2, "ord2": ord2, "gcd": 1,
         },
+        "I_max": spec["I_max"],
+        "saturation_primes_verified": len(expected_ells),
+        "unique_witness_primes_certified": len(certified_orders),
         "saturation": sat_report,
         "stoll_index_note": spec["stoll_index_note"],
     }
@@ -1249,7 +1464,7 @@ def main():
     t_all = time.time()
     print("=" * 80)
     print("STANDALONE ZERO-/tmp REFEREE VERIFIER: ALL 7 CURVES OF ERDOS #677 (k = 5)")
-    print("EPAD Submission 8af42k / xs5b5r (v165.7)  |  mpmath dps = 65  |  M_budget = 800")
+    print("EPAD Submission 8af42k / xs5b5r (v165.8)  |  mpmath dps = 65  |  M_budget = 800  |  100% ALL primes ell <= I_max")
     print("=" * 80)
 
     results = {}
@@ -1271,19 +1486,23 @@ def main():
     print("\n" + "=" * 80)
     print("5-ATTACK HOSTILE-AUDIT SCORECARD (ALL 7 CURVES)")
     print("=" * 80)
-    print(f"{'Curve':<8} {'r':>1} {'R_G':>10} {'lam_min':>10} {'K_L2':>9} {'hF_Del':>7} {'A1/2A/2B':>10} {'ParaErr':>9} {'sume/M':>8} {'Tors':>6} {'2,3,5-Sat':>10}")
-    print("-" * 80)
+    print(f"{'Curve':<8} {'r':>1} {'R_G':>10} {'lam_min':>10} {'K_L2':>9} {'hF_Del':>7} {'A1/2A/2B':>10} {'ParaErr':>9} {'sume/M':>8} {'Tors':>6} {'Sat <= I_max':>14}")
+    print("-" * 96)
+    tot_sat = 0
     for spec in CURVE_SPECS:
         r_d = results[spec["name"]]
         mw = r_d["mordell_weil"]
         pr = r_d["periods"]
+        nsat = r_d["saturation_primes_verified"]
+        tot_sat += nsat
+        sat_lbl = f"{nsat}/{nsat} (<={spec['I_max']})"
         print(f"{spec['name']:<8} {spec['rank']:>1d} {float(mw['regulator_R_G']):>10.6f} "
-              f"{float(mw['lambda_min']):>10.6f} {float(pr['K_L2']):>9.6f} {float(pr['hF_del']):>7.4f} "
+              f"{fmt_lb(mw['lambda_min'], 6):>10} {fmt_ub(pr['K_L2'], 6):>9} {fmt_ub(pr['hF_del'], 4):>7} "
               f"{'PASS/120':>10} {float(mw['max_parallelogram_err']):>9.1e} "
-              f"{mw['padic_max_sume']:>3d}/800  {'gcd=1':>6} {'FULL PASS':>10}")
+              f"{mw['padic_max_sume']:>3d}/800  {'gcd=1':>6} {sat_lbl:>14}")
     print("-" * 80)
     print(f"JSON written: {out_json}")
-    print(f"ALL 5 HOSTILE ATTACKS PASSED 100% ON ALL 7 CURVES (zero /tmp deps, elapsed {time.time()-t_all:.2f}s).")
+    print(f"ALL 5 HOSTILE ATTACKS + {tot_sat}/{tot_sat} (100%) SATURATION PRIMES PASSED ON ALL 7 CURVES (zero /tmp deps, elapsed {time.time()-t_all:.2f}s).")
     print("EXIT=0")
 
 
