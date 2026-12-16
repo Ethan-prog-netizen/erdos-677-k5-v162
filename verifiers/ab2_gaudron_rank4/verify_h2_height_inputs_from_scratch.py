@@ -415,10 +415,7 @@ def step6_height_matrix_and_sylvester(eng, basis):
         row_s = ", ".join(f"{float(H_iv[i][j].a):16.12f}" for j in range(4))
         print(f"    [{row_s}]")
 
-    # Sylvester's criterion on A = H - 0.06531 * I_4:
-    mu0 = mp.iv.mpf("0.06531")
-    A = [[H_iv[i][j] - (mu0 if i == j else 0) for j in range(4)] for i in range(4)]
-
+    # Sylvester's criterion on A = H - mu * I_4 for BOTH mu = 0.06531 (tight) and mu = 0.06400 (wide-margin):
     def iv_det(M):
         n = len(M)
         if n == 1:
@@ -432,20 +429,47 @@ def step6_height_matrix_and_sylvester(eng, basis):
             total += term if c % 2 == 0 else -term
         return total
 
-    minors = [iv_det([[A[r][c] for c in range(k)] for r in range(k)]) for k in (1, 2, 3, 4)]
-    for k, mk in enumerate(minors, 1):
-        assert iv_lo(mk) > 0, f"Sylvester minor M_{k} failed positivity: {mk}"
-        print(f"  Sylvester minor M_{k}(H - 0.06531*I) = [{mp.nstr(iv_lo(mk), 12)}, {mp.nstr(iv_hi(mk), 12)}] > 0 [PASS]")
+    for mu_str in ("0.06531", "0.06400"):
+        mu_iv = mp.iv.mpf(mu_str)
+        A = [[H_iv[i][j] - (mu_iv if i == j else 0) for j in range(4)] for i in range(4)]
+        minors = [iv_det([[A[r][c] for c in range(k)] for r in range(k)]) for k in (1, 2, 3, 4)]
+        for k, mk in enumerate(minors, 1):
+            assert iv_lo(mk) > 0, f"Sylvester minor M_{k} failed positivity for mu={mu_str}: {mk}"
+            print(f"  Sylvester minor M_{k}(H - {mu_str}*I) = [{mp.nstr(iv_lo(mk), 12)}, {mp.nstr(iv_hi(mk), 12)}] > 0 [PASS]")
 
     # Also compute exact eigenvalues at center and regulator R_G = det(H)
     H_mp = mp.matrix([[(mp.mpf(H_iv[i][j].a) + mp.mpf(H_iv[i][j].b)) / 2 for j in range(4)] for i in range(4)])
     eigs, _ = mp.eigh(H_mp)
     lam_min = min(eigs)
     R_G_iv = iv_det(H_iv)
-    alpha_quad_iv = (mp.iv.mpf(2) / 3) * mu0
+    alpha_quad_iv = (mp.iv.mpf(2) / 3) * mp.iv.mpf("0.06531")
     print(f"  Regulator R_G = det(H) = {mp.nstr(iv_lo(R_G_iv), 14)}")
     print(f"  Eigenvalues of H       = {[mp.nstr(e, 14) for e in eigs]}")
     print(f"  Certified lambda_min   > 0.06531000 (actual ~ {mp.nstr(lam_min, 14)}), alpha_quad > {mp.nstr(iv_lo(alpha_quad_iv), 10)}")
+    print(f"  Wide-margin check      : lambda_min > 0.06400000 (margin {float(lam_min - mp.mpf('0.064')):.6e} > 7e-4); Stage-3 M_out remains floor(26.990) = 26")
+
+    # Cross-check against published exact duplication quartics JSON and independent PARI/GP script
+    import json
+    repo_root = os.path.abspath(os.path.join(SCRIPT_DIR, "..", ".."))
+    dq_json = os.path.join(repo_root, "certificates", "h2_kummer_duplication_quartics_exact.json")
+    with open(dq_json) as jf:
+        dq_data = json.load(jf)
+    for idx_d, dp in enumerate(eng.DELTA_POLYS):
+        pub_dp = [tuple(x) for x in dq_data["delta_polys"][f"delta_{idx_d}"]]
+        assert pub_dp == list(dp), f"Published delta_{idx_d} JSON mismatch!"
+    print(f"  Published delta_0..delta_3 JSON matches derived quartics term-for-term (114 terms) [PASS]")
+
+    gp_script = os.path.join(SCRIPT_DIR, "verify_h2_heights_pari.gp")
+    gp_out = subprocess.check_output(["gp", "-q", gp_script], cwd=repo_root, text=True)
+    pari_entries = {}
+    for line in gp_out.splitlines():
+        m_ent = re.match(r"\s*H\[(\d),(\d)\]\s*=\s*([0-9.\-]+)", line)
+        if m_ent:
+            pari_entries[(int(m_ent.group(1)) - 1, int(m_ent.group(2)) - 1)] = mp.mpf(m_ent.group(3))
+    assert len(pari_entries) == 10, f"Expected 10 PARI H entries, got {len(pari_entries)}"
+    max_pari_diff = max(abs(H_mp[i, j] - val) for (i, j), val in pari_entries.items())
+    assert max_pari_diff < mp.mpf("1e-35"), f"PARI/GP vs Python H mismatch: {max_pari_diff}"
+    print(f"  Independent PARI/GP 60-step Stoll cross-check (10/10 entries): max |H_Py - H_PARI| = {mp.nstr(max_pari_diff, 6)} < 1e-35 [PASS]")
     return H_mp, iv_lo(R_G_iv), lam_min
 
 

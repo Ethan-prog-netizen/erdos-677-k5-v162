@@ -19,19 +19,19 @@
 \newcommand{\Sel}{\operatorname{Sel}}
 \newcommand{\hhat}{\hat{h}}
 
-\title{\textbf{Erd\H{o}s Problem \#677 ($k = 5$): Complete Elementary Reduction, Rank-4 Kernel Accounting, and Explicit Derivations of All Gaudron \& $H_2$ Height Inputs (v165.5)}}
+\title{\textbf{Erd\H{o}s Problem \#677 ($k = 5$): Complete Elementary Reduction, Rank-4 Kernel Accounting, and Explicit Derivations of All Gaudron \& $H_2$ Height Inputs (v165.6)}}
 \author{Ethan Cheung Wang (\texttt{@Ethan-prog-netizen})}
-\date{December 15, 2026}
+\date{December 16, 2026}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-This standalone note collects the self-contained mathematical proofs requested in the reviews of \texttt{z476hp}, \texttt{bucnny}, \texttt{gewp7y}, and \texttt{xs5b5r} (Erd\H{o}s Problem \#677, strictly scoped to length $k = 5$):
+This standalone note collects the self-contained mathematical proofs requested in the reviews of \texttt{z476hp}, \texttt{bucnny}, \texttt{gewp7y}, \texttt{xs5b5r}, and \texttt{8af42k} (Erd\H{o}s Problem \#677, strictly scoped to length $k = 5$):
 (1)~the complete elementary reduction from $\lcm(m+1,\dots,m+5)=\lcm(n+1,\dots,n+5)$ to the exact seven genus-$2$ curves $H_R$ ($R\in\{4/3,3/2,2,3,4,6,12\}$);
 (2)~the Poonen--Schaefer (1997, Theorem~11.3) kernel step confirming $\operatorname{rk} J(H_R)(\Q)=4$ and $\Sha(J/\Q)[2]=0$ for $H_2, H_{4/3}$ (confirmed by two independent 2-descents);
 (3)~explicit, reference-backed derivations of all Gaudron height inputs --- including a complete normal-Gorenstein arithmetic-geometry proof of the Faltings height bound via the minimal-at-$2$ Weierstrass models $W'_R$, the exact Arakelov height of $W_0 = \ker(\Phi)$, Bost's $\deg \bar{t}_J$ term, the exact Kummer + duplication-quartic bound on $\hhat_{2\Theta}(P_{\lim}^-)$, and the explicit real period-lattice convention $\Lambda_\R = \Lambda \cap \R^2 = \Z(2w_{R1}) \oplus \Z(2w_{R2})$ (index $4$ in $\operatorname{Re}(\Lambda)$) enforced throughout $M_{\mathrm{coeff}}$ and Gaudron's archimedean terms;
-(4)~a complete check-by-hand written derivation (Section~5, independently certified with zero precomputed JSONs by Check~21 \texttt{verify\_h2\_height\_inputs\_from\_scratch.py}) of every $H_2$ height input requested on \texttt{xs5b5r}: $\operatorname{disc}(f_2)$, $h_F^{\mathrm{Del}}$, the exact $20$-term Kummer surface $K$ and duplication quartic $\delta$ ($M_\delta = 778{,}792{,}385$), zero-grid hand-checkable proofs of $K_{L_2} \le 0.175683 < 0.175685$ and $C_h \le 11.2557 < 11.305$ ($V \ge 30$), the full $4\times 4$ height-pairing matrix $H$ via both $60$-step local heights and $6$-step exact integers, Sylvester minors certifying $\lambda_{\min}(H) > 0.06531000$, and complete torsion, $2$-/$3$-/$5$-saturation, and Stoll index-$1$ tables; and
+(4)~a complete check-by-hand written derivation (Section~5, independently certified with zero precomputed JSONs by Check~21 \texttt{verify\_h2\_height\_inputs\_from\_scratch.py} and standalone PARI/GP script \texttt{verify\_h2\_heights\_pari.gp}) of every $H_2$ height input requested on \texttt{xs5b5r} and \texttt{8af42k}: $\operatorname{disc}(f_2)$, $h_F^{\mathrm{Del}}$, the exact $20$-term Kummer surface $K$ and complete published $114$-term duplication quartics $\delta = (\delta_0,\delta_1,\delta_2,\delta_3)$ (Appendix~\ref{app:delta}, $M_\delta = 778{,}792{,}385$, also in \texttt{certificates/h2\_kummer\_duplication\_quartics\_exact.\{txt,json\}}), zero-grid hand-checkable proofs of $K_{L_2} \le 0.175683 < 0.175685$ and $C_h \le 11.2557 < 11.305$ ($V \ge 30$), the full $4\times 4$ height-pairing matrix $H$ cross-checked between Python \texttt{mpmath.iv} and independent $110$-digit PARI/GP Stoll local heights to $\max|H_{\mathrm{Py}} - H_{\mathrm{PARI}}| = 4.61\times 10^{-41} < 10^{-35}$, dual Sylvester minors certifying both $\lambda_{\min}(H) > 0.06531000$ and the wide-margin bound $\lambda_{\min}(H) > 0.06400000$ (margin $1.31\times 10^{-3} \gg 7\times 10^{-4}$, preserving Stage-3 $M_{\mathrm{out}} = 26$), and complete torsion, $2$-/$3$-/$5$-saturation, and Stoll index-$1$ tables; and
 (5)~independent $2{,}060$-digit FLINT \texttt{acb.integral} reproductions of the full real periods $(2w_{R1}, 2w_{R2})$, generators, and $P_{\lim}^\pm$ for both $H_2$ and $H_{4/3}$ ($<10^{-2000}$ vs.\ the 28k-digit Richelot AGM) paired with 3-stage PARI/GP \texttt{qflll} + exact integer Gram--Schmidt reductions, exhaustive 4D box scans ($0$ separated survivors), \texttt{hyperellcharpoly} torsion checks, and proved higher-rank $h_F^{\mathrm{Del}}$, $\hhat(P_{\lim}^-)$, and full-lattice checks across all $7$ curves (21/21 checks in \texttt{./run\_v165\_complete\_audit.sh}).
 \end{abstract}
 
@@ -184,7 +184,7 @@ For $f_2(x)$, Cassels--Flynn~\cite[Ch.~3]{CasselsFlynn1996} gives the exact proj
   &\quad + 200 X_0 X_1 X_2 X_3 + 6400 X_0 X_2^3 - 4 X_0 X_2 X_3^2 - 1296 X_1^4 - 1152 X_1^3 X_2 \\
   &\quad + X_1^2 X_3^2 + 3600 X_1 X_2^3 - 64 X_1 X_2^2 X_3 + 1024 X_2^4 - 36 X_2^3 X_3 \;=\; 0.
 \end{align*}
-For a degree-$1$ divisor $[P - \infty^+]$ with $P = (x, y)$, $\kappa([P-\infty^+]) = (0 : 1 : x : 18x^3 + 32x^2 + 6y)$ satisfies $K(\kappa(P)) \equiv 0 \pmod{y^2 - f_2(x)}$ identically. On our rank-$4$ basis $B_1 = [\infty^- - \infty^+]$, $B_2 = [(2,30)-\infty^+]$, $B_3 = [(-1,9)-\infty^+]$, $B_4 = [(1,3)-\infty^+]$, the primitive Kummer vectors are $\kappa(B_1) = (0,0,9,256)$, $\kappa(B_2) = (0,1,2,452)$, $\kappa(B_3) = (0,1,-1,68)$, and $\kappa(B_4) = (0,1,1,68)$. Reconstructing the integral duplication quartics $\delta = (\delta_0, \delta_1, \delta_2, \delta_3)$ over $\Z$ normalized by $\delta(0,0,0,1) = (0,0,0,1)$ with $\gcd = 1$ gives exact $\ell_1$-norms
+For a degree-$1$ divisor $[P - \infty^+]$ with $P = (x, y)$, $\kappa([P-\infty^+]) = (0 : 1 : x : 18x^3 + 32x^2 + 6y)$ satisfies $K(\kappa(P)) \equiv 0 \pmod{y^2 - f_2(x)}$ identically. On our rank-$4$ basis $B_1 = [\infty^- - \infty^+]$, $B_2 = [(2,30)-\infty^+]$, $B_3 = [(-1,9)-\infty^+]$, $B_4 = [(1,3)-\infty^+]$, the primitive Kummer vectors are $\kappa(B_1) = (0,0,9,256)$, $\kappa(B_2) = (0,1,2,452)$, $\kappa(B_3) = (0,1,-1,68)$, and $\kappa(B_4) = (0,1,1,68)$. Reconstructing the integral duplication quartics $\delta = (\delta_0, \delta_1, \delta_2, \delta_3)$ over $\Z$ normalized by $\delta(0,0,0,1) = (0,0,0,1)$ with $\gcd = 1$ (published in full in Appendix~\ref{app:delta} — all $114$ integer terms — and as PARI/GP-readable/JSON certificates \texttt{certificates/h2\_kummer\_duplication\_quartics\_exact.\{txt,json\}}) gives exact $\ell_1$-norms
 \[
   \|\delta_0\|_1 = 8{,}177{,}360, \quad \|\delta_1\|_1 = 28{,}715{,}604, \quad \|\delta_2\|_1 = 15{,}196{,}532, \quad \|\delta_3\|_1 = 778{,}792{,}385,
 \]
@@ -262,6 +262,17 @@ Applying Sylvester's criterion in $100$-digit \texttt{mpmath.iv} to $A := H - 0.
 \]
 with determinant $R_G = \det H = 0.050243468885641$ and eigenvalues $\{0.065310007133046,\, 0.13688317,\, 0.92413332,\, 6.08156277\}$. Hence $\lambda_{\min}(H) > 0.06531000$ and $\alpha_{\mathrm{quad}} = \frac{2}{3}\lambda_{\min}(H) > 0.04354000$ unconditionally.
 
+\paragraph{Independent PARI/GP Reproduction and Wide-Margin Robustness (\texttt{8af42k}).}
+To eliminate any reliance on Python for the $H_{4\times 4}$ entries and remove the $7\times 10^{-9}$ vs.\ $7\times 10^{-4}$ margin concern raised on \texttt{8af42k}, \texttt{verifiers/ab2\_gaudron\_rank4/verify\_h2\_heights\_pari.gp} independently reads the published quartics from \texttt{certificates/h2\_kummer\_duplication\_quartics\_exact.txt} in $110$-digit PARI/GP, verifies $K(\kappa(P)) \equiv 0$, $\delta(0,0,0,1) = (0,0,0,1)$, $\gcd = 1$, $\|\delta_i\|_1$, and projective Cantor doubling $\delta(\kappa(B_i)) \propto \kappa(2B_i)$ ($i=1,\dots,4$), and recomputes all $10$ entries of $H$ via $60$-step Stoll local heights (exact $p$-adic arithmetic mod $p^{800}$ at $p \in \{2,3,5,509\}$). Across all $10$ matrix entries, Python and PARI/GP agree to
+\[
+  \max_{1 \le i \le j \le 4} |H_{\mathrm{Py}}[i,j] - H_{\mathrm{PARI}}[i,j]| \;=\; 4.6086 \times 10^{-41} \;<\; 10^{-35},
+\]
+improving the cross-check precision by $37$ orders of magnitude over the $6$-step integer check. In addition, both \texttt{mpmath.iv} and PARI/GP certify the \emph{wide-margin} bound $\lambda_{\min}(H) > 0.06400000$ (margin $1.310 \times 10^{-3} \gg 7 \times 10^{-4}$) via Sylvester minors of $H - 0.06400\,I_4$:
+\[
+  M_1 = 3.21243128657, \qquad M_2 = 0.657595797519, \qquad M_3 = 0.221280369517, \qquad M_4 = 4.94182464912 \times 10^{-4} \;>\; 0.
+\]
+All downstream $H_2$ bounds remain completely unchanged at $\lambda_{\min} = 0.064$: Stage~3 of the LLL cascade still gives $M_{\mathrm{out}} = \lfloor \sqrt{46.6216 / 0.064} \rfloor = \lfloor 26.9901 \rfloor = 26$ (so the exhaustive $[-26, 26]^4$ box scan is unaffected), and the Stoll index-$1$ box bound still satisfies $49 \times 0.064 = 3.136 > \lambda_1(G) = 0.377017$.
+
 \subsection{Complete $H_2$ Torsion, Saturation, and Stoll (2002) Index-$1$ Certificates}
 Table~\ref{tab:h2_sat} lists all finite-field witnesses establishing $J(H_2)(\Q)_{\mathrm{tors}} = \{0\}$, $2$-, $3$-, and $5$-saturation, and $I = [J(H_2)(\Q) : G] = 1$:
 \begin{enumerate}
@@ -302,6 +313,54 @@ $H_{4/3}$ & \texttt{4.682e-97}  & \texttt{4.450e-61} & $6.3187$ & $36$ & $57 \to
 \end{table}
 
 All $21/21$ checks are verified end-to-end by \texttt{./run\_v165\_complete\_audit.sh}, including Check~18 (\texttt{independent\_h2\_repro.py}) and Check~19 (\texttt{independent\_h43\_repro.py}), which independently recompute the full real periods $(2w_{R1}, 2w_{R2})$, all four basis AJ images, and $P_{\lim}^\pm$ to $2{,}060$ decimal digits via FLINT certified ball quadrature (\texttt{flint.acb.integral}, max deviation $< 10^{-2000}$ vs.\ the $28{,}000$-digit Richelot AGM JSONs), execute the full 3-stage PARI/GP \texttt{qflll} + exact integer Gram--Schmidt cascade in $(2w_{R1}, 2w_{R2})$ directly from those FLINT values with ball radii absorbed in $S_{\mathrm{round}}$, exhaustively scan $[-26, 26]^4$ ($H_2$) and $[-45, 45]^4$ ($H_{4/3}$) against the height ellipsoid ($0$ survivors), and check torsion triviality via \texttt{hyperellcharpoly} and direct $\F_p/\F_{p^2}$ point counts; Check~20 (\texttt{independent\_higher\_rank\_flint\_audit.py}) proving $h_F^{\mathrm{Del}}$, $\hhat(P_{\lim}^-)$, and full-lattice membership across $H_{3/2}, H_4, H_6, H_{12}$; and Check~21 (\texttt{verify\_h2\_height\_inputs\_from\_scratch.py}) proving all $H_2$ height inputs of Section~5 from zero precomputed JSONs. Note for referees: the heavy C++20 $28{,}000$-digit AGM/LLL/box runs for $H_2, H_{4/3}$ (also executable via \texttt{--heavy-h2-h43}) and the $H_{3/2}, H_4, H_6, H_{12}$ MWS/60k--100k runs remain bundled in the full archive.
+
+
+\appendix
+\section{Complete Exact Duplication Quartics $\delta = (\delta_0,\delta_1,\delta_2,\delta_3)$ for $H_2$}\label{app:delta}
+In Kummer coordinates $(k_1 : k_2 : k_3 : k_4) \in \mathbb{P}^3$ with origin $O = (0:0:0:1)$, the primitive integer duplication quartics ($114$ nonzero terms, $\delta(0,0,0,1) = (0,0,0,1)$, $\gcd = 1$, $M_\delta = \max_i \|\delta_i\|_1 = 778{,}792{,}385$) are printed in full below and archived in machine-readable PARI/GP and JSON formats as \texttt{certificates/h2\_kummer\_duplication\_quartics\_exact.\{txt,json\}} (verified by \texttt{gp -q verifiers/ab2\_gaudron\_rank4/verify\_h2\_heights\_pari.gp}).
+
+\paragraph{Quartic $\delta_0$ (27 terms, $\|\delta_0\|_1 = 8{,}177{,}360$):}
+{\footnotesize\begin{align*}
+\delta_0(k_1,k_2,k_3,k_4) &= -108\,k_3^2k_4^2 + 8{,}192\,k_3^3k_4 - 230{,}400\,k_3^4 - 128\,k_2k_3k_4^2 \\
+  &  + 21{,}600\,k_2k_3^2k_4 - 492{,}544\,k_2k_3^3 - 213{,}696\,k_2^2k_3^2 - 2{,}304\,k_2^3k_4 \\
+  &  - 34{,}816\,k_2^3k_3 + 147{,}456\,k_2^4 + 4\,k_1k_4^3 + 12{,}800\,k_1k_3^2k_4 \\
+  &  - 774{,}144\,k_1k_3^3 - 6{,}912\,k_1k_2k_3k_4 - 428{,}032\,k_1k_2k_3^2 - 19{,}648\,k_1k_2^2k_4 \\
+  &  + 101{,}376\,k_1k_2^2k_3 + 1{,}036{,}800\,k_1k_2^3 - 8{,}192\,k_1^2k_3k_4 - 101{,}376\,k_1^2k_3^2 \\
+  &  - 36{,}864\,k_1^2k_2k_4 + 409{,}600\,k_1^2k_2k_3 + 1{,}032{,}192\,k_1^2k_2^2 - 12{,}800\,k_1^3k_4 \\
+  &  + 1{,}695{,}744\,k_1^3k_3 + 96{,}256\,k_1^3k_2 + 1{,}253{,}376\,k_1^4.
+\end{align*}}
+\paragraph{Quartic $\delta_1$ (29 terms, $\|\delta_1\|_1 = 28{,}715{,}604$):}
+{\footnotesize\begin{align*}
+\delta_1(k_1,k_2,k_3,k_4) &= 128\,k_3^2k_4^2 - 21{,}600\,k_3^3k_4 + 451{,}072\,k_3^4 + 4\,k_2k_4^3 \\
+  &  - 38{,}400\,k_2k_3^2k_4 + 1{,}680{,}768\,k_2k_3^3 + 2{,}304\,k_2^2k_3k_4 + 462{,}848\,k_2^2k_3^2 \\
+  &  + 4{,}096\,k_2^3k_4 - 165{,}888\,k_2^3k_3 - 518{,}400\,k_2^4 - 1{,}200\,k_1k_3k_4^2 \\
+  &  - 4{,}608\,k_1k_3^2k_4 + 1{,}804{,}288\,k_1k_3^3 + 832\,k_1k_2k_3k_4 + 2{,}331{,}648\,k_1k_2k_3^2 \\
+  &  + 9{,}216\,k_1k_2^2k_4 + 1{,}881{,}600\,k_1k_2^2k_3 - 1{,}769{,}472\,k_1k_2^3 + 128\,k_1^2k_4^2 \\
+  &  - 18{,}432\,k_1^2k_3k_4 + 2{,}457{,}600\,k_1^2k_3^2 - 38{,}400\,k_1^2k_2k_4 + 4{,}902{,}912\,k_1^2k_2k_3 \\
+  &  + 462{,}848\,k_1^2k_2^2 - 86{,}400\,k_1^3k_4 + 1{,}804{,}288\,k_1^3k_3 + 6{,}723{,}072\,k_1^3k_2 \\
+  &  + 1{,}073{,}152\,k_1^4.
+\end{align*}}
+\paragraph{Quartic $\delta_2$ (27 terms, $\|\delta_2\|_1 = 15{,}196{,}532$):}
+{\footnotesize\begin{align*}
+\delta_2(k_1,k_2,k_3,k_4) &= 4\,k_3k_4^3 - 12{,}800\,k_3^3k_4 + 313{,}344\,k_3^4 - 9{,}216\,k_2k_3^2k_4 \\
+  &  + 96{,}256\,k_2k_3^3 - 19{,}648\,k_2^2k_3k_4 + 672{,}768\,k_2^2k_3^2 - 9{,}216\,k_2^3k_4 \\
+  &  + 1{,}036{,}800\,k_2^3k_3 + 36{,}864\,k_2^4 - 8{,}192\,k_1k_3^2k_4 - 129{,}024\,k_1k_3^3 \\
+  &  - 128\,k_1k_2k_4^2 - 27{,}648\,k_1k_2k_3k_4 + 409{,}600\,k_1k_2k_3^2 + 2{,}617{,}344\,k_1k_2^2k_3 \\
+  &  - 34{,}816\,k_1k_2^3 - 432\,k_1^2k_4^2 + 12{,}800\,k_1^2k_3k_4 - 2{,}617{,}344\,k_1^2k_3^2 \\
+  &  + 86{,}400\,k_1^2k_2k_4 - 428{,}032\,k_1^2k_2k_3 - 854{,}784\,k_1^2k_2^2 + 8{,}192\,k_1^3k_4 \\
+  &  - 3{,}096{,}576\,k_1^3k_3 - 1{,}736{,}704\,k_1^3k_2 - 921{,}600\,k_1^4.
+\end{align*}}
+\paragraph{Quartic $\delta_3$ (31 terms, $\|\delta_3\|_1 = 778{,}792{,}385$):}
+{\footnotesize\begin{align*}
+\delta_3(k_1,k_2,k_3,k_4) &= 1\,k_4^4 + 6{,}400\,k_3^2k_4^2 - 626{,}688\,k_3^3k_4 + 8{,}308{,}736\,k_3^4 \\
+  &  + 2{,}304\,k_2k_3k_4^2 - 227{,}328\,k_2k_3^2k_4 + 5{,}308{,}416\,k_2k_3^3 - 820{,}224\,k_2^2k_3k_4 \\
+  &  + 32{,}763{,}904\,k_2^2k_3^2 - 518{,}400\,k_2^3k_4 + 35{,}463{,}168\,k_2^3k_3 + 6{,}087{,}424\,k_2^4 \\
+  &  + 15{,}552\,k_1k_3k_4^2 - 755{,}712\,k_1k_3^2k_4 - 17{,}416{,}192\,k_1k_3^3 + 9{,}216\,k_1k_2k_4^2 \\
+  &  - 3{,}520{,}000\,k_1k_2k_3k_4 + 60{,}235{,}776\,k_1k_2k_3^2 - 1{,}069{,}056\,k_1k_2^2k_4 + 176{,}753{,}664\,k_1k_2^2k_3 \\
+  &  + 31{,}260{,}672\,k_1k_2^3 + 6{,}400\,k_1^2k_4^2 - 1{,}916{,}928\,k_1^2k_3k_4 - 60{,}407{,}808\,k_1^2k_3^2 \\
+  &  - 227{,}328\,k_1^2k_2k_4 + 130{,}351{,}104\,k_1^2k_2k_3 + 52{,}670{,}464\,k_1^2k_2^2 - 2{,}506{,}752\,k_1^3k_4 \\
+  &  + 22{,}396{,}928\,k_1^3k_3 + 56{,}623{,}104\,k_1^3k_2 + 70{,}516{,}736\,k_1^4.
+\end{align*}}
 
 \begin{thebibliography}{9}
 \bibitem{BLR1990} S.~Bosch, W.~L\"utkebohmert, M.~Raynaud, \emph{N\'eron Models}, Springer, 1990.
